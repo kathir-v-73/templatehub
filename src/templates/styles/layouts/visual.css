@@ -1,0 +1,25 @@
+/* Layout 4: Visual — Full-screen immersive hero, bold contrast & motion */
+.th-tpl[data-layout='visual'] .th-hero-section {
+  min-height: 78vh;
+  display: flex;
+  align-items: center;
+  background: radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--th-primary) 28%, transparent), transparent 55%),
+              radial-gradient(circle at 85% 80%, color-mix(in srgb, var(--th-accent) 26%, transparent), transparent 55%),
+              var(--th-secondary);
+  color: #ffffff;
+}
+
+.th-tpl[data-layout='visual'] .th-hero-section h1,
+.th-tpl[data-layout='visual'] .th-hero-section .th-hero-title {
+  color: #ffffff;
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+}
+
+.th-tpl[data-layout='visual'] .th-hero-section .th-hero-desc {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.th-tpl[data-layout='visual'] .th-hero-section .th-eyebrow {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}

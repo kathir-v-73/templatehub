@@ -1,0 +1,58 @@
+/* ==========================================================================
+   TemplateHub Scoped Animations & Hover Effects
+   ========================================================================== */
+
+.th-tpl[data-anim-speed='fast'] { --th-anim-duration: 0.35s; }
+.th-tpl[data-anim-speed='normal'] { --th-anim-duration: 0.65s; }
+.th-tpl[data-anim-speed='slow'] { --th-anim-duration: 1.05s; }
+
+@keyframes thFadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes thFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes thSlideLeft {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes thSlideRight {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes thZoomIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.th-anim-fade-up { animation: thFadeUp var(--th-anim-duration) cubic-bezier(0.22, 1, 0.36, 1) both; }
+.th-anim-fade-in { animation: thFadeIn var(--th-anim-duration) ease both; }
+.th-anim-slide-left { animation: thSlideLeft var(--th-anim-duration) cubic-bezier(0.22, 1, 0.36, 1) both; }
+.th-anim-slide-right { animation: thSlideRight var(--th-anim-duration) cubic-bezier(0.22, 1, 0.36, 1) both; }
+.th-anim-zoom-in { animation: thZoomIn var(--th-anim-duration) cubic-bezier(0.22, 1, 0.36, 1) both; }
+.th-anim-stagger { animation: thFadeUp var(--th-anim-duration) cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Hover effects controlled by data-hover on .th-tpl */
+.th-tpl[data-hover='lift'] .th-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 36px -14px rgba(15, 23, 42, 0.18);
+}
+
+.th-tpl[data-hover='scale'] .th-card:hover {
+  transform: scale(1.025);
+}
+
+.th-tpl[data-hover='glow'] .th-card:hover {
+  border-color: var(--th-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--th-primary) 20%, transparent), 0 14px 28px -10px color-mix(in srgb, var(--th-primary) 35%, transparent);
+}
+
+.th-tpl[data-hover='border'] .th-card:hover {
+  border-color: var(--th-primary);
+}

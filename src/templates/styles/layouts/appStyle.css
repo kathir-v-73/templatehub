@@ -1,0 +1,26 @@
+/* Layout 5: App Style — Mobile-first, tactile rounded cards, bottom navigation */
+.th-tpl[data-layout='app-style'] {
+  --th-radius: 20px;
+  --th-section-py: 48px;
+}
+
+.th-tpl[data-layout='app-style'] .th-container {
+  max-width: 980px;
+}
+
+.th-tpl[data-layout='app-style'] .th-card {
+  border-radius: 22px;
+  padding: 22px;
+}
+
+.th-tpl[data-layout='app-style'] .th-btn {
+  border-radius: 999px;
+  padding: 12px 24px;
+}
+
+.th-tpl[data-layout='app-style'] .th-hero-grid {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--th-primary) 12%, var(--th-surface)), var(--th-surface));
+  border: 1px solid var(--th-border);
+  border-radius: 28px;
+  padding: 32px;
+}

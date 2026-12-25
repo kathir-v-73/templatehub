@@ -1,0 +1,31 @@
+/* Layout 3: Editorial — Minimal, large typography, generous whitespace */
+.th-tpl[data-layout='editorial'] {
+  --th-section-py: 92px;
+  --th-radius: 4px;
+}
+
+.th-tpl[data-layout='editorial'] .th-hero-grid {
+  grid-template-columns: 1fr;
+  text-align: left;
+  gap: 36px;
+}
+
+.th-tpl[data-layout='editorial'] .th-hero-title {
+  font-size: clamp(2.6rem, 5.8vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  max-width: 900px;
+}
+
+.th-tpl[data-layout='editorial'] .th-hero-media {
+  aspect-ratio: 16 / 7;
+}
+
+.th-tpl[data-layout='editorial'] .th-card {
+  box-shadow: none;
+  border: none;
+  border-top: 1px solid var(--th-border);
+  border-radius: 0;
+  padding: 28px 0;
+  background: transparent;
+}

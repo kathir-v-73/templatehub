@@ -1,0 +1,9 @@
+/* Layout 1: Corporate — Trustworthy, structured enterprise authority */
+.th-tpl[data-layout='corporate'] .th-hero-section {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--th-primary) 7%, var(--th-bg)) 0%, var(--th-bg) 100%);
+  border-bottom: 1px solid var(--th-border);
+}
+
+.th-tpl[data-layout='corporate'] .th-card {
+  border-top: 3px solid color-mix(in srgb, var(--th-primary) 45%, var(--th-border));
+}

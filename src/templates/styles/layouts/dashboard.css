@@ -1,0 +1,25 @@
+/* Layout 2: Dashboard — Workspace-first, compact KPI header, operational cards */
+.th-tpl[data-layout='dashboard'] {
+  --th-section-py: 36px;
+}
+
+.th-tpl[data-layout='dashboard'] .th-container {
+  max-width: 1280px;
+}
+
+.th-tpl[data-layout='dashboard'] .th-hero-section {
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+
+.th-tpl[data-layout='dashboard'] .th-hero-grid {
+  background: var(--th-surface);
+  border: 1px solid var(--th-border);
+  border-radius: var(--th-radius);
+  padding: 28px;
+  box-shadow: var(--th-shadow);
+}
+
+.th-tpl[data-layout='dashboard'] .th-hero-title {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
