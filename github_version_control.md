@@ -123,3 +123,11 @@ Primary Branch: `main`
   - `src/templates/studio/universalSite.css` — Fixed heading contrast specificity (`color: var(--u-text) !important`).
   - `src/templates/manufacturing/manufacturingData.ts` — Expanded to 25 distinct brand variants (`getManufacturingConfig(domainId, layoutId)`).
   - `src/templates/manufacturing/ManufacturingTemplate.tsx` — Implemented 5 structurally distinct Home UI architectures.
+
+---
+
+## Release 11 — Web-Researched Domain UX Widgets & HomePage-Inspired 5-Layout Architecture Across All 250 Templates
+- **Problem Solved:** Brought the clean, high-craft rhythm of `HomePage.tsx` (Hero + 4-step workflow + interactive feature widget + collections + featured cards) to every template across all 50 domains, differentiated all 5 base layouts (`corporate`, `dashboard`, `editorial`, `visual`, `app-style`) structurally across every domain, and integrated real-world 2026 UX features discovered via web research.
+- **Files Added / Changed:**
+  - `src/templates/studio/domainWidgets.tsx` — Industry-specific interactive widgets (`technology`: Live Sandbox & Annual/Seat Pricing; `finance`: Transparent Scenario Simulator; `healthcare`: Symptom/Care Triage Wizard; `real-estate`: Instant Affordability & HOA Estimator; `food-restaurant`: Live Table Slot Picker; `fitness`: Daily Calorie & Goal Calculator; `travel`/`education`/`ecommerce`: Custom Package & Budget Planner).
+  - `src/templates/studio/UniversalSiteTemplate.tsx` — Added 5 distinct Home hero architectures (`corporate` split hero, `dashboard` live ops workspace, `editorial` centered serif + 21:9 banner, `visual` full-bleed overlay hero, `app-style` instant search & pill-filter app) plus the HomePage-inspired 4-step domain workflow + `DomainInteractiveWidget`.

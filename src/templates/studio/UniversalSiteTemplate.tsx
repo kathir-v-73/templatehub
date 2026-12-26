@@ -5,6 +5,7 @@ import { CATEGORY_LAYOUT_IMAGES } from '../../data/presets';
 import { NavigationShell } from '../NavigationShell';
 import { SectionRenderer } from '../sections/SectionRenderer';
 import { LAYOUT_BRAND_THEMES } from './layoutThemes';
+import { DomainInteractiveWidget } from './domainWidgets';
 import './universalSite.css';
 
 type SitePageId =
@@ -237,12 +238,15 @@ export const UniversalSiteTemplate: React.FC<UniversalSiteTemplateProps> = ({ do
     '--u-muted': layoutTheme.palette.muted,
     '--u-border': layoutTheme.palette.border,
     '--u-accent': accentColor,
-    '--u-on-accent': layoutTheme.palette.onPrimary,
+    '--u-on-accent': '#FFFFFF',
     '--u-radius': `${layoutTheme.radius}px`,
     '--u-btn-radius': `${layoutTheme.btnRadius}px`,
     '--u-border-w': `${layoutTheme.borderWidth}px`,
     '--u-heading': layoutTheme.fontHeading,
     '--u-body': layoutTheme.fontBody,
+    '--th-text': layoutTheme.palette.text,
+    '--th-bg': layoutTheme.palette.bg,
+    '--th-surface': layoutTheme.palette.surface,
   } as React.CSSProperties;
 
   const navItems = [
@@ -362,30 +366,149 @@ export const UniversalSiteTemplate: React.FC<UniversalSiteTemplateProps> = ({ do
         {/* PAGE 1: HOME */}
         {page === 'home' && (
           <div className="th-u-container" style={{ display: 'flex', flexDirection: 'column', gap: 52 }}>
-            <section className="th-u-hero">
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-                <span style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--u-accent)' }}>
-                  {heroSec?.content?.badge || doc.brandName}
-                </span>
-                <h1 style={{ fontSize: 'clamp(2.1rem, 4.2vw, 3.4rem)', fontWeight: 800, lineHeight: 1.08, margin: 0 }}>
-                  {heroSec?.content?.headline || doc.brandName}
-                </h1>
-                <p style={{ fontSize: '1.04rem', color: 'var(--u-muted)', lineHeight: 1.6, margin: 0 }}>
-                  {heroSec?.content?.subheadline || domain?.tagline}
-                </p>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, paddingTop: 6 }}>
-                  <button type="button" onClick={() => setPage('collections')} className="th-u-btn-primary">
-                    View Collections
-                  </button>
-                  <button type="button" onClick={() => { setSelectedCategory('All'); setPage('explore'); }} className="th-u-btn-outline">
-                    {heroSec?.content?.secondaryCta || 'Explore All'}
+            {doc.layoutId === 'corporate' && (
+              <section className="th-u-hero">
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+                  <span style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--u-accent)' }}>
+                    {heroSec?.content?.badge || doc.brandName}
+                  </span>
+                  <h1 style={{ fontSize: 'clamp(2.1rem, 4.2vw, 3.4rem)', fontWeight: 800, lineHeight: 1.08, margin: 0 }}>
+                    {heroSec?.content?.headline || doc.brandName}
+                  </h1>
+                  <p style={{ fontSize: '1.04rem', color: 'var(--u-muted)', lineHeight: 1.6, margin: 0 }}>
+                    {heroSec?.content?.subheadline || domain?.tagline}
+                  </p>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, paddingTop: 6 }}>
+                    <button type="button" onClick={() => setPage('collections')} className="th-u-btn-primary">
+                      View Collections
+                    </button>
+                    <button type="button" onClick={() => { setSelectedCategory('All'); setPage('explore'); }} className="th-u-btn-outline">
+                      {heroSec?.content?.secondaryCta || 'Explore All'}
+                    </button>
+                  </div>
+                </div>
+                <div className="th-u-hero-media">
+                  <img src={heroSec?.content?.image || imgPool[0]} alt={doc.brandName} />
+                </div>
+              </section>
+            )}
+
+            {doc.layoutId === 'dashboard' && (
+              <section className="th-u-card" style={{ padding: 26, borderLeft: '4px solid var(--u-accent)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
+                  <div style={{ maxWidth: 660 }}>
+                    <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--u-accent)', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
+                      ● LIVE {domain?.name.toUpperCase()} WORKSPACE · {doc.brandName}
+                    </span>
+                    <h1 style={{ fontSize: '1.95rem', fontWeight: 800, margin: '6px 0 4px' }}>
+                      {heroSec?.content?.headline || doc.brandName}
+                    </h1>
+                    <p style={{ fontSize: '0.92rem', color: 'var(--u-muted)', margin: 0 }}>
+                      {heroSec?.content?.subheadline || domain?.tagline}
+                    </p>
+                  </div>
+                  <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                    <button type="button" onClick={() => setPage('explore')} className="th-u-btn-primary">
+                      Open {domain?.name} Hub
+                    </button>
+                    <button type="button" onClick={() => setPage('collections')} className="th-u-btn-outline">
+                      Collections
+                    </button>
+                  </div>
+                </div>
+              </section>
+            )}
+
+            {doc.layoutId === 'editorial' && (
+              <>
+                <section style={{ textAlign: 'center', maxWidth: 840, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 16 }}>
+                  <span style={{ fontSize: '0.76rem', fontWeight: 700, letterSpacing: '0.18em', color: 'var(--u-accent)', textTransform: 'uppercase' }}>
+                    {heroSec?.content?.badge || doc.brandName}
+                  </span>
+                  <h1 style={{ fontSize: 'clamp(2.3rem, 5vw, 3.9rem)', fontWeight: 700, lineHeight: 1.06, margin: 0 }}>
+                    {heroSec?.content?.headline || doc.brandName}
+                  </h1>
+                  <p style={{ fontSize: '1.06rem', color: 'var(--u-muted)', maxWidth: 620, margin: '0 auto' }}>
+                    {heroSec?.content?.subheadline || domain?.tagline}
+                  </p>
+                  <div style={{ display: 'flex', justifyContent: 'center', gap: 12, paddingTop: 6 }}>
+                    <button type="button" onClick={() => setPage('collections')} className="th-u-btn-primary">
+                      Explore Collections
+                    </button>
+                    <button type="button" onClick={() => setPage('about')} className="th-u-btn-outline">
+                      Our Story
+                    </button>
+                  </div>
+                </section>
+                <div style={{ borderRadius: 'var(--u-radius)', overflow: 'hidden', aspectRatio: '21 / 9', border: '1px solid var(--u-border)' }}>
+                  <img src={heroSec?.content?.image || imgPool[0]} alt={doc.brandName} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                </div>
+              </>
+            )}
+
+            {doc.layoutId === 'visual' && (
+              <section style={{ position: 'relative', borderRadius: 20, overflow: 'hidden', minHeight: 410, display: 'flex', alignItems: 'flex-end', border: '1px solid var(--u-border)' }}>
+                <img src={heroSec?.content?.image || imgPool[0]} alt={doc.brandName} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+                <div style={{ position: 'relative', zIndex: 2, width: '100%', padding: 36, background: 'linear-gradient(180deg, rgba(18,16,22,0.15) 0%, rgba(18,16,22,0.92) 70%)' }}>
+                  <span style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.16em', color: 'var(--u-accent)', textTransform: 'uppercase' }}>
+                    {heroSec?.content?.badge || doc.brandName}
+                  </span>
+                  <h1 style={{ fontSize: 'clamp(2rem, 4.4vw, 3.3rem)', fontWeight: 800, margin: '8px 0', color: '#FFFFFF' }}>
+                    {heroSec?.content?.headline || doc.brandName}
+                  </h1>
+                  <p style={{ color: '#D1D5DB', maxWidth: 640, margin: '0 0 18px' }}>
+                    {heroSec?.content?.subheadline || domain?.tagline}
+                  </p>
+                  <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+                    <button type="button" onClick={() => setPage('collections')} className="th-u-btn-primary">
+                      Explore {domain?.name}
+                    </button>
+                    <button type="button" onClick={() => setPage('showcase')} className="th-u-btn-outline" style={{ color: '#FFFFFF', borderColor: 'rgba(255,255,255,0.35)' }}>
+                      Showcase
+                    </button>
+                  </div>
+                </div>
+              </section>
+            )}
+
+            {doc.layoutId === 'app-style' && (
+              <section className="th-u-card" style={{ padding: 26, background: 'linear-gradient(135deg, color-mix(in srgb, var(--u-accent) 10%, var(--u-surface)), var(--u-surface))' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14, marginBottom: 16 }}>
+                  <div>
+                    <span style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--u-accent)', textTransform: 'uppercase' }}>
+                      {heroSec?.content?.badge || doc.brandName}
+                    </span>
+                    <h1 style={{ fontSize: '1.85rem', fontWeight: 800, margin: '4px 0' }}>
+                      {heroSec?.content?.headline || doc.brandName}
+                    </h1>
+                  </div>
+                  <button type="button" onClick={() => setPage('explore')} className="th-u-btn-primary">
+                    {doc.ctaLabel} →
                   </button>
                 </div>
-              </div>
-              <div className="th-u-hero-media">
-                <img src={heroSec?.content?.image || imgPool[0]} alt={doc.brandName} />
-              </div>
-            </section>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+                  {categories.map((cat) => (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => { setSelectedCategory(cat); setPage('explore'); }}
+                      className="th-u-nav-btn"
+                      style={{ border: '1px solid var(--u-border)', background: 'var(--u-surface)' }}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                  <input
+                    className="th-u-input"
+                    style={{ maxWidth: 260, marginLeft: 'auto' }}
+                    placeholder={`Search ${domain?.name.toLowerCase()}...`}
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === 'Enter') setPage('explore'); }}
+                  />
+                </div>
+              </section>
+            )}
 
             {/* Stats */}
             {statsSec?.content?.items && (
@@ -398,6 +521,39 @@ export const UniversalSiteTemplate: React.FC<UniversalSiteTemplateProps> = ({ do
                 ))}
               </section>
             )}
+
+            {/* Domain-Specific 4-Step Workflow + Web-Researched Interactive Widget (HomePage-inspired) */}
+            <section className="th-u-grid-2" style={{ alignItems: 'center' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--u-accent)' }}>
+                  How {doc.brandName} Works
+                </span>
+                <h2 style={{ fontSize: '1.85rem', fontWeight: 800, margin: 0 }}>
+                  Built for Effortless {domain?.name} Outcomes.
+                </h2>
+                <div className="th-u-grid-2" style={{ gap: 12, marginTop: 6 }}>
+                  {[
+                    { step: '01', title: 'Discover', desc: `Explore ${domain?.name.toLowerCase()} options with live filters.` },
+                    { step: '02', title: 'Simulate', desc: 'Use our instant interactive planner & calculator.' },
+                    { step: '03', title: 'Personalize', desc: 'Save favorites and tailor your exact request.' },
+                    { step: '04', title: 'Confirm', desc: 'Submit in 1 click with instant confirmation.' },
+                  ].map((w) => (
+                    <div key={w.step} className="th-u-card" style={{ padding: 14 }}>
+                      <div style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--u-accent)' }}>{w.step}</div>
+                      <strong style={{ display: 'block', marginTop: 2 }}>{w.title}</strong>
+                      <span style={{ fontSize: '0.78rem', color: 'var(--u-muted)' }}>{w.desc}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <DomainInteractiveWidget
+                categoryId={doc.categoryId}
+                domainName={domain?.name || doc.name}
+                brandName={doc.brandName}
+                onAction={(msg) => notify(msg)}
+              />
+            </section>
 
             {/* Collections Preview */}
             <section>
