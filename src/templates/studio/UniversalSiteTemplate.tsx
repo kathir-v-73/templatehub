@@ -329,63 +329,21 @@ export const UniversalSiteTemplate: React.FC<UniversalSiteTemplateProps> = ({ do
         if (id === 'interactive') setPage('bag');
         else setPage(id as SitePageId);
       }}
+      extraActions={
+        <button
+          type="button"
+          onClick={() => setPage('saved')}
+          className="th-btn th-btn-secondary"
+          style={{ padding: '7px 12px', fontSize: '0.8rem' }}
+        >
+          ♡ {savedIds.length}
+        </button>
+      }
     >
       <div className="th-u" data-u-layout={doc.layoutId} style={cssVars}>
         {/* Brand Announcement Bar */}
         <div className="th-u-announce">
           {heroSec?.content?.badge || doc.brandName} · {domain?.tagline || doc.name}
-        </div>
-
-        {/* Store/Portal Inner Header */}
-        <div className="th-u-header">
-          <div className="th-u-header-inner">
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <strong style={{ fontFamily: 'var(--u-heading)', fontSize: '1.2rem' }}>{doc.brandName}</strong>
-              <span style={{ fontSize: '0.75rem', color: 'var(--u-muted)' }} className="hidden sm:inline">
-                {layoutTheme.label} Edition
-              </span>
-            </div>
-
-            <nav className="th-u-nav">
-              {(
-                [
-                  ['home', 'Home'],
-                  ['collections', 'Collections'],
-                  ['explore', 'Explore'],
-                  ['showcase', 'Showcase'],
-                  ['about', 'About'],
-                  ['help', 'Help'],
-                ] as const
-              ).map(([id, label]) => (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => {
-                    if (id === 'explore') setSelectedCategory('All');
-                    setPage(id);
-                  }}
-                  className={`th-u-nav-btn ${page === id ? 'is-active' : ''}`}
-                >
-                  {label}
-                </button>
-              ))}
-              <button
-                type="button"
-                onClick={() => setPage('saved')}
-                className={`th-u-nav-btn ${page === 'saved' ? 'is-active' : ''}`}
-              >
-                ♡ ({savedIds.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => setPage('bag')}
-                className="th-u-btn-primary"
-                style={{ padding: '7px 14px', fontSize: '0.8rem' }}
-              >
-                Requests ({bagCount})
-              </button>
-            </nav>
-          </div>
         </div>
 
         {toast && (

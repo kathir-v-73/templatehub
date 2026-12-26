@@ -259,64 +259,20 @@ export const FashionTemplate: React.FC<FashionTemplateProps> = ({ doc }) => {
         if (id === 'interactive') setPage('cart');
         else setPage(id as FashionPageId);
       }}
+      extraActions={
+        <button
+          type="button"
+          onClick={() => setPage('wishlist')}
+          className="th-btn th-btn-secondary"
+          style={{ padding: '7px 12px', fontSize: '0.8rem' }}
+        >
+          ♡ {wishlist.length}
+        </button>
+      }
     >
       <div className="th-fashion" data-fashion-brand={brand.brandSlug} style={fashionStyle}>
         {/* Announcement Bar */}
         <div className="th-f-announcement">{brand.announcement}</div>
-
-        {/* Store Header with Inner Page Tabs + Bag & Wishlist */}
-        <div className="th-f-header">
-          <div className="th-f-header-inner">
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <strong style={{ fontFamily: 'var(--f-heading)', fontSize: '1.25rem', letterSpacing: '0.03em' }}>
-                {brand.brandName}
-              </strong>
-              <span style={{ fontSize: '0.75rem', color: 'var(--f-muted)' }} className="hidden sm:inline">
-                {brand.tagline}
-              </span>
-            </div>
-
-            <nav className="th-f-nav">
-              {(
-                [
-                  ['home', 'Home'],
-                  ['collections', 'Collections'],
-                  ['shop', 'Shop'],
-                  ['lookbook', 'Lookbook'],
-                  ['about', 'About'],
-                  ['help', 'Help'],
-                ] as const
-              ).map(([id, label]) => (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => {
-                    if (id === 'shop') setSelectedCollectionId('all');
-                    setPage(id);
-                  }}
-                  className={`th-f-nav-btn ${page === id ? 'is-active' : ''}`}
-                >
-                  {label}
-                </button>
-              ))}
-              <button
-                type="button"
-                onClick={() => setPage('wishlist')}
-                className={`th-f-nav-btn ${page === 'wishlist' ? 'is-active' : ''}`}
-              >
-                ♡ ({wishlist.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => setPage('cart')}
-                className="th-f-btn-primary"
-                style={{ padding: '7px 14px', fontSize: '0.8rem' }}
-              >
-                Bag ({cartCount})
-              </button>
-            </nav>
-          </div>
-        </div>
 
         {/* Toast Notification */}
         {toast && (

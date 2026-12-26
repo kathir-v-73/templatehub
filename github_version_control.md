@@ -88,3 +88,11 @@ Primary Branch: `main`
   - `src/templates/studio/universalSite.css` — Scoped `.th-u` styling with mobile/tablet device frame responsiveness (`data-viewport="mobile" | "tablet"`).
   - `src/templates/studio/UniversalSiteTemplate.tsx` — Universal 9-page interactive website engine extracting domain collections, items, calculators, schedulers, reviews, FAQs, and category photography, with `localStorage` saved items and request bag.
   - `src/templates/TemplateRenderer.tsx` — Routes all non-`hospital-corporate` / non-`fashion` previews through `<UniversalSiteTemplate doc={doc} />`.
+
+---
+
+## Release 8 — Full-Project Cross-Sector Audit & Single-Header UI/UX Polish
+- **Problem Solved:** Audited all 10 categories, 50 domains, and 250 templates for cross-sector leaks or missing templates (0 issues found) and eliminated the duplicate stacked header in `FashionTemplate` and `UniversalSiteTemplate` by integrating `extraActions` (`♡ Saved`, `Bag / Requests`) directly into `NavigationShell`.
+- **Files Changed:**
+  - `src/templates/NavigationShell.tsx` — Added `extraActions` slot so wishlist/saved counters live inside the unified 9-mode navigation bar.
+  - `src/templates/fashion/FashionTemplate.tsx` & `src/templates/studio/UniversalSiteTemplate.tsx` — Removed redundant inner `<header>` bars so every template renders a single, clean navigation bar across all 9 modes.

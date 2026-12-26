@@ -10,6 +10,7 @@ interface NavigationShellProps {
   ctaLabel: string;
   activeNavId?: string;
   onNavigate?: (navId: string) => void;
+  extraActions?: React.ReactNode;
   children: React.ReactNode;
 }
 
@@ -21,6 +22,7 @@ export const NavigationShell: React.FC<NavigationShellProps> = ({
   ctaLabel,
   activeNavId,
   onNavigate,
+  extraActions,
   children,
 }) => {
   const [expanded, setExpanded] = useState(false);
@@ -159,17 +161,20 @@ export const NavigationShell: React.FC<NavigationShellProps> = ({
               </nav>
             )}
 
-            <a
-              href="#sec-cta"
-              onClick={(e) => {
-                e.preventDefault();
-                navigateTo('interactive', '#sec-cta');
-              }}
-              className="th-btn th-btn-primary"
-              style={{ padding: '9px 16px', fontSize: '0.86rem' }}
-            >
-              {ctaLabel}
-            </a>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              {extraActions}
+              <a
+                href="#sec-cta"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateTo('interactive', '#sec-cta');
+                }}
+                className="th-btn th-btn-primary"
+                style={{ padding: '9px 16px', fontSize: '0.86rem' }}
+              >
+                {ctaLabel}
+              </a>
+            </div>
           </div>
         </header>
       )}
