@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Monitor, Tablet, Smartphone, Pencil } from 'lucide-react';
 import { getTemplateDocument } from '../data';
 import { loadTemplateEdit } from '../engine/storage';
@@ -10,12 +10,15 @@ import { ViewportMode } from '../types/editor';
 
 export const PreviewPage: React.FC = () => {
   const { templateId = 'hospital-corporate' } = useParams();
+  const [searchParams] = useSearchParams();
   const baseDoc = useMemo(() => {
     return loadTemplateEdit(templateId) || getTemplateDocument(templateId);
   }, [templateId]);
 
   const [viewport, setViewport] = useState<ViewportMode>('desktop');
-  const [navOverride, setNavOverride] = useState<NavMode | null>(null);
+  const [navOverride, setNavOverride] = useState<NavMode | null>(
+    (searchParams.get('nav') as NavMode) || null
+  );
 
   if (!baseDoc) {
     return (
@@ -102,7 +105,7 @@ export const PreviewPage: React.FC = () => {
         <div
           className={`${widthClass} max-w-full bg-white rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-300`}
         >
-          <TemplateRenderer doc={doc} />
+          <TemplateRenderer doc={doc} viewport={viewport} />
         </div>
       </div>
     </div>

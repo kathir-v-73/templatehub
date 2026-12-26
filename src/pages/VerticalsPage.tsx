@@ -2,13 +2,15 @@ import React, { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Search, ArrowLeft, Layers, Eye, Pencil } from 'lucide-react';
 import { CATEGORIES, getCategoryById, getDomainById, getTemplatesForDomain } from '../data';
-import { BASE_LAYOUTS } from '../data/layouts';
+import { BASE_LAYOUTS, NAV_MODES } from '../data/layouts';
+import { NavMode } from '../types/template';
 import { TemplateThumbnail } from '../templates/TemplateThumbnail';
 
 export const VerticalsPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState('');
   const [layoutFilter, setLayoutFilter] = useState<string>('all');
+  const [cardNavMode, setCardNavMode] = useState<Record<string, NavMode>>({});
 
   const selectedCategoryId = searchParams.get('category') || '';
   const selectedDomainId = searchParams.get('domain') || '';
@@ -139,8 +141,10 @@ export const VerticalsPage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {domainTemplates.map((doc) => {
-              const meta = BASE_LAYOUTS.find((l) => l.id === doc.layoutId)!;
+            {domainTemplates.map((rawDoc) => {
+              const meta = BASE_LAYOUTS.find((l) => l.id === rawDoc.layoutId)!;
+              const activeNav = cardNavMode[rawDoc.id] || rawDoc.navMode;
+              const doc = { ...rawDoc, navMode: activeNav };
               return (
                 <div
                   key={doc.id}
@@ -156,7 +160,20 @@ export const VerticalsPage: React.FC = () => {
                         >
                           {meta.name}
                         </span>
-                        <span className="text-xs text-slate-500">Default: {doc.navMode}</span>
+                        <select
+                          value={activeNav}
+                          onChange={(e) =>
+                            setCardNavMode((prev) => ({ ...prev, [doc.id]: e.target.value as NavMode }))
+                          }
+                          aria-label="Switch navigation style"
+                          className="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-[11px] font-semibold text-slate-700 dark:text-slate-200"
+                        >
+                          {NAV_MODES.map((m) => (
+                            <option key={m.id} value={m.id}>
+                              Nav: {m.label}
+                            </option>
+                          ))}
+                        </select>
                       </div>
                       <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white mt-2">
                         {meta.name} — {selectedDomain.name}
@@ -165,13 +182,13 @@ export const VerticalsPage: React.FC = () => {
                     </div>
                     <div className="flex gap-2.5">
                       <Link
-                        to={`/preview/${doc.id}`}
+                        to={`/preview/${doc.id}?nav=${activeNav}`}
                         className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-brand-500"
                       >
                         <Eye className="w-3.5 h-3.5" /> Preview
                       </Link>
                       <Link
-                        to={`/editor/${doc.id}`}
+                        to={`/editor/${doc.id}?nav=${activeNav}`}
                         className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold"
                       >
                         <Pencil className="w-3.5 h-3.5" /> Customize

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { getTemplateDocument } from '../data';
 import { deleteTemplateEdit, loadTemplateEdit, saveTemplateEdit } from '../engine/storage';
 import { SectionType, TemplateDocument, TemplateSection } from '../types/template';
@@ -133,6 +133,7 @@ function createNewSection(type: SectionType): TemplateSection {
 
 export const EditorPage: React.FC = () => {
   const { templateId = 'hospital-corporate' } = useParams();
+  const [searchParams] = useSearchParams();
 
   const [past, setPast] = useState<TemplateDocument[]>([]);
   const [doc, setDoc] = useState<TemplateDocument | null>(null);
@@ -152,11 +153,13 @@ export const EditorPage: React.FC = () => {
 
   useEffect(() => {
     const initial = loadTemplateEdit(templateId) || getTemplateDocument(templateId);
-    setDoc(initial);
+    const navParam = searchParams.get('nav') as any;
+    const withNav = initial && navParam ? { ...initial, navMode: navParam } : initial;
+    setDoc(withNav);
     setPast([]);
     setFuture([]);
-    setSelected(initial?.sections[0] ? { sectionId: initial.sections[0].id, elementType: 'section', label: initial.sections[0].label } : null);
-  }, [templateId]);
+    setSelected(withNav?.sections[0] ? { sectionId: withNav.sections[0].id, elementType: 'section', label: withNav.sections[0].label } : null);
+  }, [templateId, searchParams]);
 
   const commitDoc = useCallback((updater: (prev: TemplateDocument) => TemplateDocument) => {
     setDoc((prev) => {
@@ -298,6 +301,7 @@ export const EditorPage: React.FC = () => {
             >
               <TemplateRenderer
                 doc={doc}
+                viewport={viewport}
                 editable
                 selected={selected}
                 onSelect={setSelected}

@@ -8,6 +8,8 @@ interface NavigationShellProps {
   logoIcon: string;
   navItems: NavItem[];
   ctaLabel: string;
+  activeNavId?: string;
+  onNavigate?: (navId: string) => void;
   children: React.ReactNode;
 }
 
@@ -17,15 +19,38 @@ export const NavigationShell: React.FC<NavigationShellProps> = ({
   logoIcon,
   navItems,
   ctaLabel,
+  activeNavId,
+  onNavigate,
   children,
 }) => {
   const [expanded, setExpanded] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [megaOpenId, setMegaOpenId] = useState<string | null>(null);
-  const [activeId, setActiveId] = useState(navItems[0]?.id || '');
+  const [internalActiveId, setInternalActiveId] = useState(navItems[0]?.id || 'home');
+
+  const currentActiveId = activeNavId || internalActiveId;
+
+  const navigateTo = (id: string, href?: string) => {
+    setInternalActiveId(id);
+    setDrawerOpen(false);
+    setMegaOpenId(null);
+    if (onNavigate) {
+      onNavigate(id);
+    } else if (href) {
+      const target = document.querySelector(href);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   const Brand = (
-    <a href="#top" className="th-brand">
+    <a
+      href="#top"
+      onClick={(e) => {
+        e.preventDefault();
+        navigateTo(navItems[0]?.id || 'home', '#top');
+      }}
+      className="th-brand"
+    >
       <span
         className="th-brand-mark"
         dangerouslySetInnerHTML={{ __html: renderIconSvg(logoIcon, 18) }}
@@ -40,12 +65,9 @@ export const NavigationShell: React.FC<NavigationShellProps> = ({
       href={item.href}
       onClick={(e) => {
         e.preventDefault();
-        setActiveId(item.id);
-        setDrawerOpen(false);
-        const target = document.querySelector(item.href);
-        if (target) target.scrollIntoView({ behavior: 'smooth' });
+        navigateTo(item.id, item.href);
       }}
-      className={`th-nav-link ${activeId === item.id ? 'is-active' : ''}`}
+      className={`th-nav-link ${currentActiveId === item.id ? 'is-active' : ''}`}
       title={item.label}
     >
       <span dangerouslySetInnerHTML={{ __html: renderIconSvg(item.icon, 16) }} />
@@ -137,7 +159,15 @@ export const NavigationShell: React.FC<NavigationShellProps> = ({
               </nav>
             )}
 
-            <a href="#sec-cta" className="th-btn th-btn-primary" style={{ padding: '9px 16px', fontSize: '0.86rem' }}>
+            <a
+              href="#sec-cta"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo('interactive', '#sec-cta');
+              }}
+              className="th-btn th-btn-primary"
+              style={{ padding: '9px 16px', fontSize: '0.86rem' }}
+            >
               {ctaLabel}
             </a>
           </div>

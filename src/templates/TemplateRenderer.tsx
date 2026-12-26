@@ -1,9 +1,10 @@
-import React, { useEffect, useMemo } from 'react';
-import { TemplateDocument } from '../types/template';
-import { SelectedElement } from '../types/editor';
+import React, { useEffect, useMemo, useState } from 'react';
+import { TemplateDocument, TemplateSection } from '../types/template';
+import { SelectedElement, ViewportMode } from '../types/editor';
 import { ensureGoogleFontsLoaded } from '../engine/fontLoader';
 import { NavigationShell } from './NavigationShell';
 import { SectionRenderer } from './sections/SectionRenderer';
+import { ApexMedicalCenterTemplate } from './apexMedical/ApexMedicalCenterTemplate';
 
 import './styles/base.css';
 import './styles/animations.css';
@@ -16,6 +17,7 @@ import './styles/layouts/appStyle.css';
 
 interface TemplateRendererProps {
   doc: TemplateDocument;
+  viewport?: ViewportMode;
   editable?: boolean;
   selected?: SelectedElement | null;
   onSelect?: (sel: SelectedElement) => void;
@@ -38,14 +40,64 @@ function shadowVar(shadow: TemplateDocument['theme']['shadow']): string {
   }
 }
 
+function getPageSections(sections: TemplateSection[], activePage: string): TemplateSection[] {
+  if (activePage === 'all') return sections;
+  const footer = sections.filter((s) => s.type === 'footer');
+  const cta = sections.filter((s) => s.type === 'cta');
+
+  switch (activePage) {
+    case 'features': {
+      const matched = sections.filter((s) => s.type === 'features' || s.type === 'stats');
+      return [...matched, ...cta, ...footer];
+    }
+    case 'interactive': {
+      const domainTypes = new Set([
+        'directory-finder',
+        'booking-scheduler',
+        'catalog-grid',
+        'menu-pricing',
+        'calculator',
+        'schedule-itinerary',
+        'showcase-gallery',
+        'spec-matrix',
+      ]);
+      const matched = sections.filter((s) => domainTypes.has(s.type));
+      return [...matched, ...cta, ...footer];
+    }
+    case 'reviews': {
+      const matched = sections.filter((s) => s.type === 'testimonials' || s.type === 'stats');
+      return [...matched, ...cta, ...footer];
+    }
+    case 'faq': {
+      const matched = sections.filter((s) => s.type === 'faq');
+      return [...matched, ...cta, ...footer];
+    }
+    case 'home':
+    default: {
+      // Home shows Hero, Stats, Highlights (Features), 1st Interactive preview, CTA, Footer
+      const hero = sections.filter((s) => s.type === 'hero');
+      const stats = sections.filter((s) => s.type === 'stats');
+      const features = sections.filter((s) => s.type === 'features').slice(0, 1);
+      return [...hero, ...stats, ...features, ...cta, ...footer];
+    }
+  }
+}
+
 export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
   doc,
+  viewport = 'desktop',
   editable = false,
   selected,
   onSelect,
   onUpdateText,
   onTriggerMediaPicker,
 }) => {
+  const [activePage, setActivePage] = useState<string>(editable ? 'all' : 'home');
+
+  useEffect(() => {
+    setActivePage(editable ? 'all' : 'home');
+  }, [doc.id, editable]);
+
   useEffect(() => {
     ensureGoogleFontsLoaded([doc.theme.fontHeading, doc.theme.fontBody]);
   }, [doc.theme.fontHeading, doc.theme.fontBody]);
@@ -75,11 +127,15 @@ export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
   // Scope user custom CSS safely under the unique template instance id
   const scopeId = `th-scope-${doc.id}`;
 
+  const visibleSections = getPageSections(doc.sections, activePage);
+  const activeNavMeta = doc.navItems.find((n) => n.id === activePage);
+
   return (
     <div
       id={scopeId}
       className="th-tpl"
       data-layout={doc.layoutId}
+      data-viewport={viewport}
       data-anim-speed={doc.theme.animationSpeed}
       data-hover={doc.theme.hoverEffect}
       style={cssVars}
@@ -87,26 +143,66 @@ export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
       {doc.customCss && (
         <style>{`#${scopeId} { ${doc.customCss} }`}</style>
       )}
-      <NavigationShell
-        navMode={doc.navMode}
-        brandName={doc.brandName}
-        logoIcon={doc.logoIcon}
-        navItems={doc.navItems}
-        ctaLabel={doc.ctaLabel}
-      >
-        {doc.sections.map((section) => (
-          <SectionRenderer
-            key={section.id}
-            section={section}
-            doc={doc}
-            editable={editable}
-            selected={selected}
-            onSelect={onSelect}
-            onUpdateText={onUpdateText}
-            onTriggerMediaPicker={onTriggerMediaPicker}
-          />
-        ))}
-      </NavigationShell>
+      {doc.id === 'hospital-corporate' ? (
+        <ApexMedicalCenterTemplate doc={doc} />
+      ) : (
+        <NavigationShell
+          navMode={doc.navMode}
+          brandName={doc.brandName}
+          logoIcon={doc.logoIcon}
+          navItems={doc.navItems}
+          ctaLabel={doc.ctaLabel}
+          activeNavId={activePage}
+          onNavigate={(id) => setActivePage(id)}
+        >
+          {activePage !== 'home' && activePage !== 'all' && (
+            <div
+              style={{
+                borderBottom: '1px solid var(--th-border)',
+                background: 'var(--th-surface)',
+                padding: '12px 24px',
+                fontSize: '0.84rem',
+                color: 'var(--th-muted)',
+              }}
+            >
+              <div className="th-container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, padding: 0 }}>
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => setActivePage('home')}
+                    style={{ background: 'none', border: 'none', color: 'var(--th-primary)', fontWeight: 600, cursor: 'pointer', padding: 0, fontFamily: 'inherit' }}
+                  >
+                    {doc.brandName}
+                  </button>
+                  <span style={{ margin: '0 8px' }}>/</span>
+                  <strong style={{ color: 'var(--th-text)' }}>{activeNavMeta?.label || activePage}</strong>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActivePage('home')}
+                  className="th-btn th-btn-secondary"
+                  style={{ padding: '5px 12px', fontSize: '0.78rem' }}
+                >
+                  ← Back to Home
+                </button>
+              </div>
+            </div>
+          )}
+
+          {visibleSections.map((section) => (
+            <SectionRenderer
+              key={section.id}
+              section={section}
+              doc={doc}
+              editable={editable}
+              selected={selected}
+              onSelect={onSelect}
+              onUpdateText={onUpdateText}
+              onTriggerMediaPicker={onTriggerMediaPicker}
+            />
+          ))}
+        </NavigationShell>
+      )}
     </div>
   );
 };

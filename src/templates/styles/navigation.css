@@ -286,3 +286,58 @@
     max-height: none;
   }
 }
+
+/* Mobile device frame navigation adaptation (inside 390px Preview/Editor frame) */
+.th-tpl[data-viewport='mobile'] .th-shell[data-nav='left-sidebar'],
+.th-tpl[data-viewport='mobile'] .th-shell[data-nav='right-sidebar'],
+.th-tpl[data-viewport='mobile'] .th-shell[data-nav='expandable-sidebar'] {
+  flex-direction: column;
+}
+
+.th-tpl[data-viewport='mobile'] .th-sidebar:not(.is-rail) {
+  width: 100%;
+  position: relative;
+  max-height: none;
+  border-right: none;
+  border-left: none;
+  border-bottom: 1px solid var(--th-border);
+  padding: 12px 14px;
+  gap: 10px;
+}
+
+.th-tpl[data-viewport='mobile'] .th-sidebar-links {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.th-tpl[data-viewport='mobile'] .th-sidebar-links .th-nav-link {
+  width: auto;
+  padding: 6px 10px;
+  font-size: 0.78rem;
+}
+
+.th-tpl[data-viewport='mobile'] .th-nav-top-inner {
+  padding: 10px 14px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.th-tpl[data-viewport='mobile'] .th-nav-links-row {
+  order: 3;
+  width: 100%;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  padding-bottom: 2px;
+}
+
+.th-tpl[data-viewport='mobile'] .th-nav-link {
+  padding: 6px 9px;
+  font-size: 0.78rem;
+}
+
+.th-tpl[data-viewport='mobile'] .th-floating-dock {
+  max-width: 96%;
+  padding: 6px 8px;
+  gap: 4px;
+}

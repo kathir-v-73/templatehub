@@ -6,6 +6,7 @@ import {
   TemplateThemeTokens,
 } from '../types/template';
 import { getLayoutMeta } from '../data/layouts';
+import { CATEGORY_LAYOUT_IMAGES } from '../data/presets';
 
 const DEFAULT_TOKENS: TemplateThemeTokens = {
   primary: '#0284c7',
@@ -98,6 +99,16 @@ export function buildTemplateDocument(
     theme.fontHeading = "'Playfair Display', Georgia, serif";
   }
 
+  const pool = CATEGORY_LAYOUT_IMAGES[domain.categoryId] || [];
+  const layoutIdx = ['corporate', 'dashboard', 'editorial', 'visual', 'app-style'].indexOf(layoutId);
+  const domainHash = domain.id.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+  const uniqueHeroImage =
+    layoutIdx === 0
+      ? domain.hero.image
+      : pool.length > 0
+      ? pool[(domainHash + layoutIdx) % pool.length]
+      : domain.hero.image;
+
   const baseSections: TemplateSection[] = [
     {
       id: 'sec-hero',
@@ -105,7 +116,7 @@ export function buildTemplateDocument(
       label: 'Hero Banner',
       visible: true,
       variant: layoutId,
-      content: { ...domain.hero },
+      content: { ...domain.hero, image: uniqueHeroImage },
     },
     {
       id: 'sec-stats',

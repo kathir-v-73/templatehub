@@ -1,0 +1,235 @@
+/* ==========================================================================
+   Apex Medical Center — Scoped Styles (.th-apex)
+   Inherits --th-* design tokens from TemplateRenderer so Editor controls
+   (colors, fonts, radius, spacing, shadows, animations, custom CSS) apply live.
+   ========================================================================== */
+
+.th-apex {
+  background: var(--th-bg);
+  color: var(--th-text);
+  font-family: var(--th-font-body);
+  font-size: var(--th-font-size);
+}
+
+.th-apex-utility {
+  background: var(--th-secondary);
+  color: #f8fafc;
+  font-size: 0.78rem;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.th-apex-utility-inner {
+  max-width: var(--th-container-w);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.th-apex-emergency-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #dc2626;
+  color: #ffffff;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+}
+
+.th-apex-searchbar {
+  background: var(--th-surface);
+  border-bottom: 1px solid var(--th-border);
+  padding: 10px 0;
+}
+
+.th-apex-searchbar-inner {
+  max-width: var(--th-container-w);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.th-apex-breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--th-muted);
+}
+
+.th-apex-breadcrumbs button {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--th-primary);
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.th-apex-search-box {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+}
+
+.th-apex-search-results {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--th-surface);
+  border: 1px solid var(--th-border);
+  border-radius: var(--th-radius);
+  box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.25);
+  z-index: 60;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.th-apex-search-item {
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--th-border);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: var(--th-text);
+  font-family: inherit;
+  font-size: 0.84rem;
+}
+
+.th-apex-search-item:hover {
+  background: color-mix(in srgb, var(--th-primary) 8%, transparent);
+}
+
+.th-apex-submenu {
+  background: color-mix(in srgb, var(--th-primary) 6%, var(--th-surface));
+  border-bottom: 1px solid var(--th-border);
+  padding: 8px 0;
+}
+
+.th-apex-submenu-inner {
+  max-width: var(--th-container-w);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.th-apex-subtab {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--th-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.18s ease;
+}
+
+.th-apex-subtab:hover,
+.th-apex-subtab.is-active {
+  background: var(--th-primary);
+  color: #ffffff;
+}
+
+.th-apex-demo-banner {
+  background: color-mix(in srgb, #f59e0b 14%, var(--th-surface));
+  border: 1px solid color-mix(in srgb, #f59e0b 45%, var(--th-border));
+  color: var(--th-text);
+  padding: 10px 14px;
+  border-radius: calc(var(--th-radius) * 0.75);
+  font-size: 0.84rem;
+  margin-bottom: 20px;
+}
+
+.th-apex-map-box {
+  position: relative;
+  height: 290px;
+  border-radius: var(--th-radius);
+  border: 1px solid var(--th-border);
+  background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--th-primary) 16%, var(--th-surface)), var(--th-bg));
+  overflow: hidden;
+}
+
+.th-apex-map-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  background: var(--th-primary);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+}
+
+.th-apex-map-pin.is-active {
+  background: #dc2626;
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.th-apex-az-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.th-apex-az-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--th-border);
+  background: var(--th-surface);
+  color: var(--th-text);
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.th-apex-az-btn.is-active {
+  background: var(--th-primary);
+  color: #ffffff;
+  border-color: var(--th-primary);
+}
+
+.th-apex-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--th-primary);
+  flex-shrink: 0;
+}
+
+.th-apex-state-box {
+  padding: 40px 24px;
+  text-align: center;
+  border: 1px dashed var(--th-border);
+  border-radius: var(--th-radius);
+  color: var(--th-muted);
+}
