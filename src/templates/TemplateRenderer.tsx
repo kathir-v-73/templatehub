@@ -7,6 +7,7 @@ import { NavigationShell } from './NavigationShell';
 import { SectionRenderer } from './sections/SectionRenderer';
 import { ApexMedicalCenterTemplate } from './apexMedical/ApexMedicalCenterTemplate';
 import { FashionTemplate } from './fashion/FashionTemplate';
+import { ManufacturingTemplate } from './manufacturing/ManufacturingTemplate';
 import { UniversalSiteTemplate } from './studio/UniversalSiteTemplate';
 
 import './styles/base.css';
@@ -176,6 +177,8 @@ export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
         <ApexMedicalCenterTemplate doc={doc} />
       ) : doc.domainId === 'fashion' ? (
         <FashionTemplate doc={doc} />
+      ) : doc.categoryId === 'manufacturing' ? (
+        <ManufacturingTemplate doc={doc} />
       ) : !editable ? (
         <UniversalSiteTemplate doc={doc} />
       ) : (

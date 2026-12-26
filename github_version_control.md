@@ -96,3 +96,18 @@ Primary Branch: `main`
 - **Files Changed:**
   - `src/templates/NavigationShell.tsx` — Added `extraActions` slot so wishlist/saved counters live inside the unified 9-mode navigation bar.
   - `src/templates/fashion/FashionTemplate.tsx` & `src/templates/studio/UniversalSiteTemplate.tsx` — Removed redundant inner `<header>` bars so every template renders a single, clean navigation bar across all 9 modes.
+
+---
+
+## Release 9 — 25 Production-Grade B2B Manufacturing Templates (`manufacturing`)
+- **Problem Solved:** Upgraded all 5 Manufacturing domains × 5 base layouts (**25 templates**) into authentic B2B industrial portals with field-specific SKU catalogs, tolerance/grade/MOQ/lead-time specs, interactive RFQ/sample/demo/cost-estimator desks, QA certifications, and `localStorage` Saved Specs + Consolidated RFQ Quote Carts.
+- **The 5 Manufacturing Domains (25 Templates):**
+  1. **Automobile Parts (`automobile-parts-*`)** — *TorqueForge Precision* (IATF 16949, EV thermal plates, rotor shafts, forged control arms, OEM RFQ Desk)
+  2. **Textiles (`textiles-*`)** — *LoomCraft Technical Mills* (GOTS & OEKO-TEX 100, 380 GSM French Terry, recycled ripstop, Belgian flax, Mill Sample & Lab Dip Order)
+  3. **Machinery (`machinery-*`)** — *Kinetics Heavy Systems* (CE & UL, 5-axis CNC, 12kW fiber laser, 6-axis palletizers, Live Factory Cutting Demo)
+  4. **Chemicals (`chemicals-*`)** — *ChemPure Industrial* (ISO 9001 & SEMI C41, electronic-grade IPA, bio-resins, ultrapure DI water, Bulk Supply & SDS/COA Inquiry)
+  5. **Packaging (`packaging-*`)** — *EcoBox & Pack Solutions* (100% FSC recycled, E-flute mailers, magnetic boxes, compostable pouches, molded fiber, Interactive Volume Cost Estimator)
+- **Files Added / Changed:**
+  - `src/templates/manufacturing/manufacturingData.ts`
+  - `src/templates/manufacturing/ManufacturingTemplate.tsx`
+  - `src/templates/TemplateRenderer.tsx`
