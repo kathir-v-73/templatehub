@@ -1,0 +1,145 @@
+/* ==========================================================================
+   Extracted Morphism Archetypes & Surface Patterns (Scoped under .th-tpl)
+   ========================================================================== */
+
+.th-tpl {
+  --th-blur: 0px;
+}
+
+/* Surface Patterns */
+.th-tpl[data-pattern='pat-brushed'] {
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 1px, transparent 1px, transparent 3px),
+    linear-gradient(135deg, color-mix(in srgb, var(--th-primary) 6%, transparent) 0%, transparent 45%);
+}
+.th-tpl[data-pattern='pat-hexgrid'] {
+  background-image:
+    radial-gradient(circle at 50% 0, color-mix(in srgb, var(--th-primary) 12%, transparent) 2px, transparent 2.5px),
+    linear-gradient(30deg, color-mix(in srgb, var(--th-primary) 5%, transparent) 12%, transparent 12.5%, transparent 87%, color-mix(in srgb, var(--th-primary) 5%, transparent) 87.5%);
+  background-size: 24px 42px;
+}
+.th-tpl[data-pattern='pat-topo'] {
+  background-image:
+    repeating-radial-gradient(ellipse at 18% 22%, transparent 0, transparent 16px, color-mix(in srgb, var(--th-primary) 7%, transparent) 17px, transparent 18px),
+    repeating-radial-gradient(ellipse at 85% 80%, transparent 0, transparent 22px, color-mix(in srgb, var(--th-accent) 6%, transparent) 23px, transparent 24px);
+}
+.th-tpl[data-pattern='pat-iso'] {
+  background-image:
+    linear-gradient(30deg, color-mix(in srgb, var(--th-primary) 6%, transparent) 12%, transparent 12.5%, transparent 87%, color-mix(in srgb, var(--th-primary) 6%, transparent) 87.5%),
+    linear-gradient(150deg, color-mix(in srgb, var(--th-primary) 6%, transparent) 12%, transparent 12.5%, transparent 87%, color-mix(in srgb, var(--th-primary) 6%, transparent) 87.5%);
+  background-size: 26px 45px;
+}
+.th-tpl[data-pattern='pat-artdeco'] {
+  background-image:
+    radial-gradient(circle at 50% 100%, transparent 18px, color-mix(in srgb, var(--th-primary) 8%, transparent) 19px, transparent 20px),
+    radial-gradient(circle at 50% 100%, transparent 32px, color-mix(in srgb, var(--th-accent) 6%, transparent) 33px, transparent 34px);
+  background-size: 40px 28px;
+}
+.th-tpl[data-pattern='pat-halftone'] {
+  background-image: radial-gradient(color-mix(in srgb, var(--th-primary) 16%, transparent) 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
+}
+.th-tpl[data-pattern='pat-ribbon'] {
+  background-image: repeating-linear-gradient(-35deg, color-mix(in srgb, var(--th-primary) 6%, transparent) 0px, color-mix(in srgb, var(--th-primary) 6%, transparent) 10px, transparent 10px, transparent 24px);
+}
+.th-tpl[data-pattern='pat-crosshatch'] {
+  background-image:
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--th-primary) 5%, transparent) 0, color-mix(in srgb, var(--th-primary) 5%, transparent) 1px, transparent 1px, transparent 10px),
+    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--th-primary) 5%, transparent) 0, color-mix(in srgb, var(--th-primary) 5%, transparent) 1px, transparent 1px, transparent 10px);
+}
+.th-tpl[data-pattern='pat-dualorb'] {
+  background-image:
+    radial-gradient(circle at 12% 15%, color-mix(in srgb, var(--th-primary) 18%, transparent), transparent 48%),
+    radial-gradient(circle at 88% 85%, color-mix(in srgb, var(--th-accent) 18%, transparent), transparent 52%);
+}
+.th-tpl[data-pattern='pat-hairline'] {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--th-primary) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--th-primary) 7%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Morphism & Style Archetypes */
+.th-tpl[data-archetype='polymorphism'] .th-stat-card:nth-child(odd),
+.th-tpl[data-archetype='polymorphism'] .th-card:nth-child(odd) {
+  border-radius: 26px 8px 26px 8px;
+}
+.th-tpl[data-archetype='polymorphism'] .th-stat-card:nth-child(even),
+.th-tpl[data-archetype='polymorphism'] .th-card:nth-child(even) {
+  border-radius: 8px 26px 8px 26px;
+  border-left: 4px solid var(--th-primary);
+}
+.th-tpl[data-archetype='polymorphism'] .th-card:hover {
+  border-radius: 14px;
+  transform: translateY(-3px);
+}
+
+.th-tpl[data-archetype='isomorphism'] .th-card,
+.th-tpl[data-archetype='isomorphism'] .th-stat-card {
+  border-radius: 6px;
+  border: 1.5px solid color-mix(in srgb, var(--th-primary) 35%, var(--th-border));
+  box-shadow: 5px 5px 0px color-mix(in srgb, var(--th-primary) 26%, transparent), 10px 10px 0px color-mix(in srgb, var(--th-accent) 16%, transparent);
+}
+.th-tpl[data-archetype='isomorphism'] .th-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0px var(--th-primary), 13px 13px 0px color-mix(in srgb, var(--th-accent) 32%, transparent);
+}
+
+.th-tpl[data-archetype='glass'] .th-card,
+.th-tpl[data-archetype='glass'] .th-nav-top {
+  background: color-mix(in srgb, var(--th-surface) 64%, transparent);
+  backdrop-filter: blur(var(--th-blur, 16px)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--th-blur, 16px)) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+}
+
+.th-tpl[data-archetype='neumorphism'] .th-card,
+.th-tpl[data-archetype='neumorphism'] .th-stat-card {
+  border: none !important;
+  box-shadow: 7px 7px 14px rgba(0, 0, 0, 0.11), -7px -7px 14px rgba(255, 255, 255, 0.72);
+}
+
+.th-tpl[data-archetype='clay'] .th-card,
+.th-tpl[data-archetype='clay'] .th-stat-card {
+  border-radius: 24px !important;
+  border: none !important;
+  box-shadow: 10px 12px 24px rgba(15, 23, 42, 0.14), inset -6px -6px 12px rgba(0, 0, 0, 0.10), inset 6px 6px 12px rgba(255, 255, 255, 0.35);
+}
+
+.th-tpl[data-archetype='brutal'] .th-card,
+.th-tpl[data-archetype='brutal'] .th-stat-card,
+.th-tpl[data-archetype='brutal'] .th-btn {
+  border: 2.5px solid #0A0A0A !important;
+  border-radius: 4px !important;
+  box-shadow: 4px 4px 0px #0A0A0A !important;
+}
+
+.th-tpl[data-archetype='neon'] .th-card,
+.th-tpl[data-archetype='neon'] .th-stat-card {
+  border: 1px solid var(--th-primary) !important;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--th-primary) 28%, transparent), inset 0 0 8px color-mix(in srgb, var(--th-accent) 14%, transparent) !important;
+}
+
+.th-tpl[data-archetype='skeuo'] .th-card {
+  background: linear-gradient(180deg, var(--th-surface) 0%, color-mix(in srgb, var(--th-surface) 90%, #000) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 8px rgba(0, 0, 0, 0.16);
+}
+
+.th-tpl[data-archetype='bento'] .th-card,
+.th-tpl[data-archetype='bento'] .th-stat-card {
+  border-radius: 22px !important;
+}
+
+.th-tpl[data-archetype='swiss'] .th-card,
+.th-tpl[data-archetype='swiss'] .th-stat-card {
+  border-radius: 0px !important;
+  box-shadow: none !important;
+  border-top: 3px solid var(--th-primary) !important;
+}
+
+.th-tpl[data-archetype='dense'] .th-card,
+.th-tpl[data-archetype='dense'] .th-stat-card {
+  border-radius: 4px !important;
+  padding: 14px !important;
+  font-variant-numeric: tabular-nums;
+}

@@ -2,12 +2,14 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { TemplateDocument, TemplateSection } from '../types/template';
 import { SelectedElement, ViewportMode } from '../types/editor';
 import { ensureGoogleFontsLoaded } from '../engine/fontLoader';
+import { STUDIO_ANIMATIONS } from '../data/studioPresets';
 import { NavigationShell } from './NavigationShell';
 import { SectionRenderer } from './sections/SectionRenderer';
 import { ApexMedicalCenterTemplate } from './apexMedical/ApexMedicalCenterTemplate';
 
 import './styles/base.css';
 import './styles/animations.css';
+import './styles/morphisms.css';
 import './styles/navigation.css';
 import './styles/layouts/corporate.css';
 import './styles/layouts/dashboard.css';
@@ -117,6 +119,7 @@ export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
         '--th-font-body': doc.theme.fontBody,
         '--th-font-size': `${doc.theme.baseFontSize}px`,
         '--th-radius': `${doc.theme.radius}px`,
+        '--th-blur': `${doc.theme.glassBlur ?? 0}px`,
         '--th-shadow': shadowVar(doc.theme.shadow),
         '--th-section-py': `${doc.theme.sectionPaddingY}px`,
         '--th-container-w': `${doc.theme.containerWidth}px`,
@@ -130,16 +133,40 @@ export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
   const visibleSections = getPageSections(doc.sections, activePage);
   const activeNavMeta = doc.navItems.find((n) => n.id === activePage);
 
+  // Build scoped CSS for any selected animation from the 100-Animation library
+  const studioAnimCss = useMemo(() => {
+    if (!doc.theme.studioAnimId) return '';
+    const anim = STUDIO_ANIMATIONS.find((a) => a.id === doc.theme.studioAnimId);
+    if (!anim) return '';
+    const dur = doc.theme.studioAnimDuration ?? 0.9;
+    const target = doc.theme.studioAnimTarget || 'cards';
+    const selMap: Record<string, string> = {
+      cards: `#${scopeId} .th-card, #${scopeId} .th-stat-card`,
+      all: `#${scopeId} .th-card, #${scopeId} .th-stat-card, #${scopeId} .th-btn, #${scopeId} .th-hero-media`,
+      buttons: `#${scopeId} .th-btn`,
+      hero: `#${scopeId} .th-hero-section`,
+    };
+    const sel = selMap[target] || selMap.cards;
+    if (anim.mode === 'hover') {
+      return `${sel} { transition: all ${dur}s cubic-bezier(0.22, 1, 0.36, 1) !important; }\n${sel}:hover { ${anim.kf} }`;
+    }
+    const kfName = `th_studio_${anim.id.replace(/[^a-z0-9]/gi, '_')}`;
+    return `@keyframes ${kfName} { ${anim.kf} }\n${sel} { animation: ${kfName} ${dur}s cubic-bezier(0.22, 1, 0.36, 1) ${anim.iter || '1'} both; }`;
+  }, [doc.theme.studioAnimId, doc.theme.studioAnimTarget, doc.theme.studioAnimDuration, scopeId]);
+
   return (
     <div
       id={scopeId}
       className="th-tpl"
       data-layout={doc.layoutId}
       data-viewport={viewport}
+      data-archetype={doc.theme.archetype || 'standard'}
+      data-pattern={doc.theme.surfacePattern || 'pat-none'}
       data-anim-speed={doc.theme.animationSpeed}
       data-hover={doc.theme.hoverEffect}
       style={cssVars}
     >
+      {studioAnimCss && <style>{studioAnimCss}</style>}
       {doc.customCss && (
         <style>{`#${scopeId} { ${doc.customCss} }`}</style>
       )}

@@ -51,3 +51,14 @@ Primary Branch: `main`
   - `src/components/layout/A2Logo.tsx`, `AppNavbar.tsx`, `AppFooter.tsx` — Implemented the official A² Technologies SVG mark, `A² TemplateHub` wordmark, `ARTIFICIAL AUGMENT` mono tagline, 4-link navigation (`Home`, `Verticals`, `About`, `Help`), and A² Technologies footer details (Bengaluru HQ, Salem Branch, Udyam `UDYAM-TN-20-0255974`).
   - `src/pages/HomePage.tsx` & `src/App.tsx` (removed `LandingPage.tsx`) — Merged the live hero template preview, key features, 10 industry categories, workflow steps, saved edits, and featured templates into `/` (`HomePage`), redirecting `/home` to `/`.
   - `src/pages/AboutPage.tsx`, `src/pages/VerticalsPage.tsx`, `src/pages/HelpPage.tsx` — Updated `AboutPage` with A² Technologies' 6 core domains, placement record, offices, Udyam registration, and contact channels; styled `VerticalsPage` and `HelpPage` with A² colours and gradients.
+
+---
+
+## Release 5 — 100 CSS Animations & Morphism / Pattern Edit Panels
+- **Problem Solved:** Extracted the 100 CSS animations (across 5 categories: Entrance, Hover, Loop/Ambient, Attention, 3D & Morph) and the 12 Morphism/Style Archetypes (`Polymorphism`, `Isomorphism`, `Glassmorphism`, `Neumorphism`, `Claymorphism`, `Neo-Brutalism`, `Neon/Cyberpunk`, `Skeuomorphism`, `Bento Grid`, `Swiss Editorial`, `Dense ERP`, `Standard`) + 11 Surface Patterns + Glass Blur into the A² TemplateHub Visual Editor's right-hand Properties Panel and standalone exporter.
+- **Files & Code Sets Added / Changed & Why:**
+  - `src/data/studioPresets.ts` — Catalog of all 100 animations (`STUDIO_ANIMATIONS`), 12 morphism/style archetypes (`STUDIO_ARCHETYPES`), and 11 surface patterns (`STUDIO_PATTERNS`).
+  - `src/templates/styles/morphisms.css` — Scoped `.th-tpl[data-archetype="..."]` and `.th-tpl[data-pattern="..."]` CSS rules using `--th-*` CSS variables.
+  - `src/types/template.ts` — Added optional `archetype`, `surfacePattern`, `glassBlur`, `studioAnimId`, `studioAnimTarget`, and `studioAnimDuration` fields to `TemplateThemeTokens`.
+  - `src/templates/TemplateRenderer.tsx` & `src/engine/exportEngine.ts` — Applied `data-archetype`, `data-pattern`, `--th-blur`, and dynamic scoped animation CSS both on the live canvas and in exported `styles.css` / `animations.css` / ZIP bundles.
+  - `src/components/editor/PropertiesPanel.tsx` — Added 3 tabs (`Design` | `Morphism` | `Anims (100)`) with search, category filters, target selector, speed slider, replay button, and glass blur slider.

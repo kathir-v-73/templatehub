@@ -6,7 +6,9 @@ import { renderIconSvg } from '../data/presets';
 
 import baseCss from '../templates/styles/base.css?raw';
 import animationsCssRaw from '../templates/styles/animations.css?raw';
+import morphismsCss from '../templates/styles/morphisms.css?raw';
 import navigationCss from '../templates/styles/navigation.css?raw';
+import { STUDIO_ANIMATIONS } from '../data/studioPresets';
 import corporateCss from '../templates/styles/layouts/corporate.css?raw';
 import dashboardCss from '../templates/styles/layouts/dashboard.css?raw';
 import editorialCss from '../templates/styles/layouts/editorial.css?raw';
@@ -380,6 +382,7 @@ export function generateExportBundle(doc: TemplateDocument): ExportBundle {
   --th-font-body: ${doc.theme.fontBody};
   --th-font-size: ${doc.theme.baseFontSize}px;
   --th-radius: ${doc.theme.radius}px;
+  --th-blur: ${doc.theme.glassBlur ?? 0}px;
   --th-shadow: ${shadowCss(doc.theme.shadow)};
   --th-section-py: ${doc.theme.sectionPaddingY}px;
   --th-container-w: ${doc.theme.containerWidth}px;
@@ -387,8 +390,25 @@ export function generateExportBundle(doc: TemplateDocument): ExportBundle {
 ${doc.customCss ? `\n/* Custom CSS */\n${doc.customCss}` : ''}
 `;
 
-  const stylesCss = `${baseCss}\n\n${navigationCss}\n\n${layoutCss}\n\n${themeOverrideBlock}`;
-  const animationsCss = animationsCssRaw;
+  const stylesCss = `${baseCss}\n\n${navigationCss}\n\n${morphismsCss}\n\n${layoutCss}\n\n${themeOverrideBlock}`;
+  let studioAnimBlock = '';
+  if (doc.theme.studioAnimId) {
+    const anim = STUDIO_ANIMATIONS.find((a) => a.id === doc.theme.studioAnimId);
+    if (anim) {
+      const dur = doc.theme.studioAnimDuration ?? 0.9;
+      const sel =
+        doc.theme.studioAnimTarget === 'buttons'
+          ? '.th-btn'
+          : doc.theme.studioAnimTarget === 'hero'
+          ? '.th-hero-section'
+          : '.th-card, .th-stat-card';
+      studioAnimBlock =
+        anim.mode === 'hover'
+          ? `\n/* Studio Animation: ${anim.name} */\n${sel} { transition: all ${dur}s cubic-bezier(0.22,1,0.36,1); }\n${sel}:hover { ${anim.kf} }\n`
+          : `\n/* Studio Animation: ${anim.name} */\n@keyframes th_${anim.id.replace(/[^a-z0-9]/gi, '_')} { ${anim.kf} }\n${sel} { animation: th_${anim.id.replace(/[^a-z0-9]/gi, '_')} ${dur}s cubic-bezier(0.22,1,0.36,1) ${anim.iter || '1'} both; }\n`;
+    }
+  }
+  const animationsCss = `${animationsCssRaw}${studioAnimBlock}`;
 
   const isSidebar =
     doc.navMode === 'left-sidebar' ||
@@ -416,7 +436,7 @@ ${doc.customCss ? `\n/* Custom CSS */\n${doc.customCss}` : ''}
   <link rel="stylesheet" href="animations.css" />
 </head>
 <body style="margin:0;">
-  <div class="th-tpl" data-layout="${doc.layoutId}" data-anim-speed="${doc.theme.animationSpeed}" data-hover="${doc.theme.hoverEffect}">
+  <div class="th-tpl" data-layout="${doc.layoutId}" data-archetype="${doc.theme.archetype || 'standard'}" data-pattern="${doc.theme.surfacePattern || 'pat-none'}" data-anim-speed="${doc.theme.animationSpeed}" data-hover="${doc.theme.hoverEffect}">
     <div class="th-shell" data-nav="${doc.navMode}">
       ${bodyInner}
     </div>

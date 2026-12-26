@@ -48,6 +48,12 @@ export interface TemplateThemeTokens {
   animationType: AnimationType;
   animationSpeed: AnimationSpeed;
   hoverEffect: HoverEffect;
+  archetype?: string;
+  surfacePattern?: string;
+  glassBlur?: number;
+  studioAnimId?: string;
+  studioAnimTarget?: 'cards' | 'all' | 'buttons' | 'hero';
+  studioAnimDuration?: number;
 }
 
 export type SectionType =
