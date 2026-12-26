@@ -251,36 +251,33 @@ export const VerticalsPage: React.FC = () => {
         /* STEP 1: All 10 Categories */
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filteredCategories.map((cat) => (
-            <div
-              key={cat.id}
-              className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:border-brand-500 transition-all flex flex-col justify-between gap-5"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-3 mb-3">
-                  <div className="flex items-center gap-3">
-                    <span
-                      className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold text-sm"
-                      style={{ backgroundColor: cat.accentColor }}
-                    >
-                      {cat.name.slice(0, 2).toUpperCase()}
-                    </span>
-                    <div>
-                      <h2 className="font-display font-bold text-xl text-slate-900 dark:text-white">
-                        {cat.name}
-                      </h2>
-                      <span className="text-xs text-slate-500">5 Domains · 25 Templates</span>
+              <div
+                key={cat.id}
+                className="p-6 rounded-2xl border border-[#1B1934]/12 dark:border-white/10 bg-white dark:bg-[#141229] shadow-sm hover:border-[#FF5F2E] transition-all flex flex-col justify-between gap-5"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-3 mb-3">
+                    <div className="flex items-center gap-3">
+                      <span className="w-10 h-10 rounded-xl a2-gradient flex items-center justify-center text-white font-bold text-sm">
+                        {cat.name.slice(0, 2).toUpperCase()}
+                      </span>
+                      <div>
+                        <h2 className="font-display font-bold text-xl text-[#1B1934] dark:text-[#F6F3EC]">
+                          {cat.name}
+                        </h2>
+                        <span className="text-xs text-[#5F5C72] dark:text-[#C9C6D8]">5 Domains · 25 Templates</span>
+                      </div>
                     </div>
+                    <button
+                      type="button"
+                      onClick={() => setSearchParams({ category: cat.id })}
+                      className="px-3.5 py-2 rounded-xl a2-gradient text-white text-xs font-semibold hover:opacity-95"
+                    >
+                      Open Vertical
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setSearchParams({ category: cat.id })}
-                    className="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold"
-                  >
-                    Open Vertical
-                  </button>
+                  <p className="text-sm text-[#5F5C72] dark:text-[#C9C6D8]">{cat.description}</p>
                 </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400">{cat.description}</p>
-              </div>
 
               <div className="flex flex-wrap gap-2">
                 {cat.domains.map((dom) => (

@@ -6,11 +6,11 @@ export const HelpPage: React.FC = () => {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-14 space-y-14">
       <div className="space-y-3">
-        <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-brand-500/10 text-brand-600 dark:text-brand-400">
-          Documentation &amp; Visual Guides
+        <span className="inline-block px-3 py-1 rounded-full font-mono text-xs uppercase tracking-widest font-semibold bg-[#FF5F2E]/12 text-[#FF5F2E]">
+          A² TemplateHub · Documentation
         </span>
-        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
-          How to Use TemplateHub
+        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#1B1934] dark:text-[#F6F3EC]">
+          How to Use A² TemplateHub
         </h1>
         <p className="text-slate-600 dark:text-slate-400">
           Step-by-step visual guides on choosing a vertical, editing visually, switching navigation modes, and exporting clean standalone code.

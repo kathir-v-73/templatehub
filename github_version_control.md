@@ -41,3 +41,13 @@ Primary Branch: `main`
   - `src/data/presets.ts` & `src/engine/templateBuilder.ts` — Added `CATEGORY_LAYOUT_IMAGES` (5 distinct category-matched photos per category) and deterministic per-layout image selection so every layout of every domain displays a unique hero image.
   - `src/pages/VerticalsPage.tsx` — Added an inline 9-mode **Nav** selector directly on every template card, forwarding `?nav=<mode>` to Preview and Customize links.
   - `src/templates/NavigationShell.tsx` & `src/templates/TemplateRenderer.tsx` — Added `activeNavId` / `onNavigate` page-switching and `getPageSections()` so clicking any nav link (`Home`, `Services`, `Explore`, `Reviews`, `FAQ`) renders a dedicated inner page with breadcrumbs and a **← Back to Home** button across all 250 templates.
+
+---
+
+## Release 4 — A² TemplateHub Branding, Unified Home Page & A² Organisation Details
+- **Problem Solved:** Applied the official **Artificial Augment Technologies (A² Technologies)** Brand & Organisation Guide (Ink Navy `#1B1934`, Augment Orange `#FF5F2E`, Cream `#F6F3EC`, Tagline Grey `#5F5C72`, Lavender Grey `#C9C6D8`, `Bricolage Grotesque` + `IBM Plex Mono`, and official A² bracket-arrow logo) to the app shell (`Home`, `Verticals`, `About`, `Help`, Navbar, Footer) while keeping all 250 templates' own industry palettes/fonts untouched and keeping the GitHub repo name (`kathir-v-73/templatehub`) unchanged. Merged the separate Landing page into the single `Home` page (`/`).
+- **Files & Code Sets Changed & Why:**
+  - `index.html` & `tailwind.config.js` & `src/index.css` — Loaded Google Fonts `Bricolage Grotesque` and `IBM Plex Mono`, configured A² brand tokens and `.a2-gradient` utility classes for the app UI only.
+  - `src/components/layout/A2Logo.tsx`, `AppNavbar.tsx`, `AppFooter.tsx` — Implemented the official A² Technologies SVG mark, `A² TemplateHub` wordmark, `ARTIFICIAL AUGMENT` mono tagline, 4-link navigation (`Home`, `Verticals`, `About`, `Help`), and A² Technologies footer details (Bengaluru HQ, Salem Branch, Udyam `UDYAM-TN-20-0255974`).
+  - `src/pages/HomePage.tsx` & `src/App.tsx` (removed `LandingPage.tsx`) — Merged the live hero template preview, key features, 10 industry categories, workflow steps, saved edits, and featured templates into `/` (`HomePage`), redirecting `/home` to `/`.
+  - `src/pages/AboutPage.tsx`, `src/pages/VerticalsPage.tsx`, `src/pages/HelpPage.tsx` — Updated `AboutPage` with A² Technologies' 6 core domains, placement record, offices, Udyam registration, and contact channels; styled `VerticalsPage` and `HelpPage` with A² colours and gradients.

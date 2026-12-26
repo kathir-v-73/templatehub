@@ -8,8 +8,17 @@
   }
 
   body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Bricolage Grotesque', Arial, sans-serif;
   }
+}
+
+.a2-gradient {
+  background: linear-gradient(135deg, #1B1934 0%, #2b2754 58%, #FF5F2E 100%);
+}
+
+.a2-gradient-soft {
+  background: radial-gradient(circle at 12% 18%, rgba(255, 95, 46, 0.14), transparent 45%),
+              radial-gradient(circle at 88% 12%, rgba(27, 25, 52, 0.18), transparent 50%);
 }
 
 /* Custom scrollbars for the app shell and editor panels */
@@ -23,10 +32,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.35);
+  background: rgba(95, 92, 114, 0.4);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.6);
+  background: rgba(255, 95, 46, 0.65);
 }

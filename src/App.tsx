@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { loadAppTheme, saveAppTheme } from './engine/storage';
 import { AppNavbar } from './components/layout/AppNavbar';
 import { AppFooter } from './components/layout/AppFooter';
-import { LandingPage } from './pages/LandingPage';
 import { HomePage } from './pages/HomePage';
 import { VerticalsPage } from './pages/VerticalsPage';
 import { AboutPage } from './pages/AboutPage';
@@ -20,12 +19,12 @@ const AppLayout: React.FC<{ theme: 'light' | 'dark'; onToggleTheme: () => void }
     location.pathname.startsWith('/editor/') || location.pathname.startsWith('/preview/');
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="min-h-screen flex flex-col bg-[#F6F3EC] text-[#1B1934] dark:bg-[#1B1934] dark:text-[#F6F3EC]">
       {!isFullWorkspace && <AppNavbar theme={theme} onToggleTheme={onToggleTheme} />}
       <main className="flex-1">
         <Routes>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/home" element={<HomePage />} />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/home" element={<Navigate to="/" replace />} />
           <Route path="/verticals" element={<VerticalsPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/help" element={<HelpPage />} />
