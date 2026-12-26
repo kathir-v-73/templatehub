@@ -11,12 +11,12 @@
   font-family: var(--u-body);
 }
 
-.th-u h1,
-.th-u h2,
-.th-u h3,
-.th-u h4 {
+.th-tpl .th-u h1,
+.th-tpl .th-u h2,
+.th-tpl .th-u h3,
+.th-tpl .th-u h4 {
   font-family: var(--u-heading);
-  color: var(--u-text);
+  color: var(--u-text) !important;
 }
 
 .th-u-announce {

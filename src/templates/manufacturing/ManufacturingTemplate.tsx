@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { TemplateDocument } from '../../types/template';
 import { NavigationShell } from '../NavigationShell';
 import { LAYOUT_BRAND_THEMES } from '../studio/layoutThemes';
-import { MANUFACTURING_DATASETS, MfgCatalogItem } from './manufacturingData';
+import { getManufacturingConfig, MfgCatalogItem } from './manufacturingData';
 import '../studio/universalSite.css';
 
 type MfgPageId = 'home' | 'catalog' | 'specs' | 'rfq' | 'detail' | 'quality' | 'saved' | 'quote-bag';
@@ -19,7 +19,7 @@ interface ManufacturingTemplateProps {
 }
 
 export const ManufacturingTemplate: React.FC<ManufacturingTemplateProps> = ({ doc }) => {
-  const data = MANUFACTURING_DATASETS[doc.domainId] || MANUFACTURING_DATASETS['automobile-parts'];
+  const data = getManufacturingConfig(doc.domainId, doc.layoutId);
   const layoutTheme = LAYOUT_BRAND_THEMES[doc.layoutId] || LAYOUT_BRAND_THEMES.corporate;
 
   const savedKey = `mfg:saved:${doc.id}`;
@@ -31,7 +31,14 @@ export const ManufacturingTemplate: React.FC<ManufacturingTemplateProps> = ({ do
   const [activeItem, setActiveItem] = useState<MfgCatalogItem>(data.items[0]);
   const [toast, setToast] = useState('');
 
-  // Interactive Volume Cost Estimator (Packaging & Bulk)
+  // Reset activeItem when switching between templates
+  useEffect(() => {
+    setActiveItem(data.items[0]);
+    setPage('home');
+    setCatFilter('All');
+  }, [doc.id]);
+
+  // Interactive Volume Cost Estimator
   const [estQty, setEstQty] = useState(5000);
   const [estMonths, setEstMonths] = useState(12);
 
@@ -108,7 +115,7 @@ export const ManufacturingTemplate: React.FC<ManufacturingTemplateProps> = ({ do
     });
   }, [data.items, catFilter, searchQuery]);
 
-  const accent = doc.theme.primary || data.accentDefault;
+  const accent = data.accentColor;
   const cssVars = {
     '--u-bg': layoutTheme.palette.bg,
     '--u-surface': layoutTheme.palette.surface,
@@ -116,12 +123,15 @@ export const ManufacturingTemplate: React.FC<ManufacturingTemplateProps> = ({ do
     '--u-muted': layoutTheme.palette.muted,
     '--u-border': layoutTheme.palette.border,
     '--u-accent': accent,
-    '--u-on-accent': layoutTheme.palette.onPrimary,
+    '--u-on-accent': '#FFFFFF',
     '--u-radius': `${layoutTheme.radius}px`,
     '--u-btn-radius': `${layoutTheme.btnRadius}px`,
     '--u-border-w': `${layoutTheme.borderWidth}px`,
     '--u-heading': layoutTheme.fontHeading,
     '--u-body': layoutTheme.fontBody,
+    '--th-text': layoutTheme.palette.text,
+    '--th-bg': layoutTheme.palette.bg,
+    '--th-surface': layoutTheme.palette.surface,
   } as React.CSSProperties;
 
   const navItems = [
@@ -147,7 +157,7 @@ export const ManufacturingTemplate: React.FC<ManufacturingTemplateProps> = ({ do
           <span
             style={{
               position: 'absolute', top: 10, left: 10, padding: '4px 10px',
-              background: 'var(--u-accent)', color: 'var(--u-on-accent)',
+              background: 'var(--u-accent)', color: '#FFFFFF',
               fontSize: '0.68rem', fontWeight: 700, borderRadius: 'var(--u-btn-radius)',
             }}
           >
@@ -229,14 +239,14 @@ export const ManufacturingTemplate: React.FC<ManufacturingTemplateProps> = ({ do
       }
     >
       <div className="th-u" data-u-layout={doc.layoutId} style={cssVars}>
-        <div className="th-u-announce">{data.certBadge} · {layoutTheme.label.toUpperCase()} INDUSTRIAL EDITION</div>
+        <div className="th-u-announce">{data.brandName} · {data.certBadge}</div>
 
         {toast && (
           <div
             style={{
               position: 'fixed', bottom: 24, right: 24, zIndex: 70,
               padding: '10px 18px', borderRadius: 999,
-              background: 'var(--u-accent)', color: 'var(--u-on-accent)',
+              background: 'var(--u-accent)', color: '#FFFFFF',
               fontWeight: 700, fontSize: '0.84rem', boxShadow: '0 12px 30px rgba(0,0,0,0.25)',
             }}
           >
@@ -244,59 +254,231 @@ export const ManufacturingTemplate: React.FC<ManufacturingTemplateProps> = ({ do
           </div>
         )}
 
-        {/* PAGE 1: HOME */}
+        {/* PAGE 1: HOME — 5 GENUINELY DIFFERENT UI ARCHITECTURES */}
         {page === 'home' && (
-          <div className="th-u-container" style={{ display: 'flex', flexDirection: 'column', gap: 52 }}>
-            <section className="th-u-hero">
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-                <span style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--u-accent)' }}>
-                  {data.certBadge}
-                </span>
-                <h1 style={{ fontSize: 'clamp(2.1rem, 4.2vw, 3.4rem)', fontWeight: 800, lineHeight: 1.08, margin: 0 }}>
-                  {data.heroHeadline}
-                </h1>
-                <p style={{ fontSize: '1.04rem', color: 'var(--u-muted)', lineHeight: 1.6, margin: 0 }}>
-                  {data.heroSubheadline}
-                </p>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, paddingTop: 6 }}>
-                  <button type="button" onClick={() => setPage('catalog')} className="th-u-btn-primary">
-                    Explore {data.items[0].category} &amp; Catalog
-                  </button>
-                  <button type="button" onClick={() => setPage('rfq')} className="th-u-btn-outline">
-                    {data.interactiveToolTitle}
+          <div className="th-u-container" style={{ display: 'flex', flexDirection: 'column', gap: 44 }}>
+            {/* ARCHETYPE A: CORPORATE (Classic B2B Split Hero + 4-KPI Strip) */}
+            {doc.layoutId === 'corporate' && (
+              <>
+                <section className="th-u-hero">
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                    <span style={{ fontSize: '0.76rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--u-accent)' }}>
+                      {data.certBadge}
+                    </span>
+                    <h1 style={{ fontSize: 'clamp(2.1rem, 4.2vw, 3.3rem)', fontWeight: 800, lineHeight: 1.08, margin: 0 }}>
+                      {data.heroHeadline}
+                    </h1>
+                    <p style={{ fontSize: '1.02rem', color: 'var(--u-muted)', lineHeight: 1.6, margin: 0 }}>
+                      {data.heroSubheadline}
+                    </p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, paddingTop: 6 }}>
+                      <button type="button" onClick={() => setPage('catalog')} className="th-u-btn-primary">
+                        Browse Industrial Catalog
+                      </button>
+                      <button type="button" onClick={() => setPage('rfq')} className="th-u-btn-outline">
+                        {data.interactiveToolTitle}
+                      </button>
+                    </div>
+                  </div>
+                  <div className="th-u-hero-media">
+                    <img src={data.heroImage} alt={data.brandName} />
+                  </div>
+                </section>
+                <section className="th-u-grid-4">
+                  {data.stats.map((st) => (
+                    <div key={st.label} className="th-u-card" style={{ padding: 20 }}>
+                      <div style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--u-accent)' }}>{st.value}</div>
+                      <div style={{ fontSize: '0.84rem', color: 'var(--u-muted)', marginTop: 4 }}>{st.label}</div>
+                    </div>
+                  ))}
+                </section>
+              </>
+            )}
+
+            {/* ARCHETYPE B: DASHBOARD (Live Plant Telemetry Console + Spec Table) */}
+            {doc.layoutId === 'dashboard' && (
+              <>
+                <section className="th-u-card" style={{ padding: 24, borderLeft: '4px solid var(--u-accent)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14 }}>
+                    <div>
+                      <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--u-accent)', letterSpacing: '0.14em' }}>
+                        ● LIVE OPERATIONS CONSOLE · {data.brandName.toUpperCase()}
+                      </span>
+                      <h1 style={{ fontSize: '1.85rem', fontWeight: 800, margin: '6px 0 4px' }}>{data.heroHeadline}</h1>
+                      <p style={{ fontSize: '0.9rem', color: 'var(--u-muted)', margin: 0 }}>{data.heroSubheadline}</p>
+                    </div>
+                    <div style={{ display: 'flex', gap: 10 }}>
+                      <button type="button" onClick={() => setPage('rfq')} className="th-u-btn-primary">
+                        + New {data.interactiveToolTitle}
+                      </button>
+                      <button type="button" onClick={() => setPage('specs')} className="th-u-btn-outline">
+                        Full Spec Matrix
+                      </button>
+                    </div>
+                  </div>
+                </section>
+
+                <section className="th-u-grid-4">
+                  {data.stats.map((st) => (
+                    <div key={st.label} className="th-u-card" style={{ padding: 18, borderTop: '2px solid var(--u-accent)' }}>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--u-muted)', textTransform: 'uppercase' }}>{st.label}</div>
+                      <div style={{ fontSize: '1.65rem', fontWeight: 800, color: 'var(--u-accent)', marginTop: 4 }}>{st.value}</div>
+                    </div>
+                  ))}
+                </section>
+
+                <section className="th-u-card" style={{ padding: 20, overflowX: 'auto' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+                    <h2 style={{ fontSize: '1.1rem', margin: 0 }}>Active Production Matrix</h2>
+                    <button type="button" onClick={() => setPage('specs')} className="th-u-btn-outline" style={{ padding: '5px 12px', fontSize: '0.76rem' }}>
+                      View All Specs →
+                    </button>
+                  </div>
+                  <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.86rem' }}>
+                    <thead>
+                      <tr style={{ borderBottom: '1px solid var(--u-border)', color: 'var(--u-muted)' }}>
+                        {data.specColumns.map((col) => <th key={col} style={{ padding: '8px 10px' }}>{col}</th>)}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {data.specRows.map((r, i) => (
+                        <tr key={i} style={{ borderBottom: '1px solid var(--u-border)' }}>
+                          {r.map((cell, ci) => <td key={ci} style={{ padding: '9px 10px', fontWeight: ci === 0 ? 700 : 400 }}>{cell}</td>)}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </section>
+              </>
+            )}
+
+            {/* ARCHETYPE C: EDITORIAL (Centered Oversized Serif + Wide 21:9 Banner) */}
+            {doc.layoutId === 'editorial' && (
+              <>
+                <section style={{ textAlign: 'center', maxWidth: 860, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 16 }}>
+                  <span style={{ fontSize: '0.76rem', fontWeight: 700, letterSpacing: '0.18em', color: 'var(--u-accent)' }}>
+                    {data.certBadge}
+                  </span>
+                  <h1 style={{ fontSize: 'clamp(2.4rem, 5.2vw, 4rem)', fontWeight: 700, lineHeight: 1.05, margin: 0 }}>
+                    {data.heroHeadline}
+                  </h1>
+                  <p style={{ fontSize: '1.08rem', color: 'var(--u-muted)', maxWidth: 640, margin: '0 auto' }}>
+                    {data.heroSubheadline}
+                  </p>
+                  <div style={{ display: 'flex', justifyContent: 'center', gap: 12, paddingTop: 6 }}>
+                    <button type="button" onClick={() => setPage('catalog')} className="th-u-btn-primary">
+                      Explore Collection
+                    </button>
+                    <button type="button" onClick={() => setPage('quality')} className="th-u-btn-outline">
+                      Material Provenance
+                    </button>
+                  </div>
+                </section>
+                <div style={{ borderRadius: 'var(--u-radius)', overflow: 'hidden', aspectRatio: '21 / 9', border: '1px solid var(--u-border)' }}>
+                  <img src={data.heroImage} alt={data.brandName} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                </div>
+              </>
+            )}
+
+            {/* ARCHETYPE D: VISUAL (Full-Bleed Atmospheric Banner with Overlay Card) */}
+            {doc.layoutId === 'visual' && (
+              <>
+                <section
+                  style={{
+                    position: 'relative',
+                    borderRadius: 20,
+                    overflow: 'hidden',
+                    minHeight: 420,
+                    display: 'flex',
+                    alignItems: 'flex-end',
+                    border: '1px solid var(--u-border)',
+                  }}
+                >
+                  <img
+                    src={data.heroImage}
+                    alt={data.brandName}
+                    style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+                  />
+                  <div
+                    style={{
+                      position: 'relative',
+                      zIndex: 2,
+                      width: '100%',
+                      padding: 36,
+                      background: 'linear-gradient(180deg, rgba(18,16,22,0.15) 0%, rgba(18,16,22,0.92) 70%)',
+                    }}
+                  >
+                    <span style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.16em', color: 'var(--u-accent)' }}>
+                      {data.certBadge}
+                    </span>
+                    <h1 style={{ fontSize: 'clamp(2rem, 4.4vw, 3.3rem)', fontWeight: 800, margin: '8px 0', color: '#FFFFFF' }}>
+                      {data.heroHeadline}
+                    </h1>
+                    <p style={{ color: '#D1D5DB', maxWidth: 640, margin: '0 0 18px' }}>{data.heroSubheadline}</p>
+                    <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+                      <button type="button" onClick={() => setPage('catalog')} className="th-u-btn-primary">
+                        Explore Systems
+                      </button>
+                      <button type="button" onClick={() => setPage('rfq')} className="th-u-btn-outline" style={{ color: '#FFFFFF', borderColor: 'rgba(255,255,255,0.35)' }}>
+                        {data.interactiveToolTitle}
+                      </button>
+                    </div>
+                  </div>
+                </section>
+              </>
+            )}
+
+            {/* ARCHETYPE E: APP-STYLE (Instant Search + Pill Filter + Quick-Order App) */}
+            {doc.layoutId === 'app-style' && (
+              <section className="th-u-card" style={{ padding: 26, background: 'linear-gradient(135deg, color-mix(in srgb, var(--u-accent) 10%, var(--u-surface)), var(--u-surface))' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14, marginBottom: 18 }}>
+                  <div>
+                    <span style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--u-accent)' }}>{data.certBadge}</span>
+                    <h1 style={{ fontSize: '1.85rem', fontWeight: 800, margin: '4px 0' }}>{data.heroHeadline}</h1>
+                  </div>
+                  <button type="button" onClick={() => setPage('rfq')} className="th-u-btn-primary">
+                    {data.interactiveToolTitle} →
                   </button>
                 </div>
-              </div>
-              <div className="th-u-hero-media">
-                <img src={data.heroImage} alt={data.brandName} />
-              </div>
-            </section>
-
-            {/* KPI Strip */}
-            <section className="th-u-grid-4">
-              {data.stats.map((st) => (
-                <div key={st.label} className="th-u-card" style={{ padding: 20 }}>
-                  <div style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--u-accent)' }}>{st.value}</div>
-                  <div style={{ fontSize: '0.84rem', color: 'var(--u-muted)', marginTop: 4 }}>{st.label}</div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+                  {categories.map((c) => (
+                    <button
+                      key={c}
+                      type="button"
+                      onClick={() => { setCatFilter(c); setPage('catalog'); }}
+                      className="th-u-nav-btn"
+                      style={{ border: '1px solid var(--u-border)', background: 'var(--u-surface)' }}
+                    >
+                      {c}
+                    </button>
+                  ))}
+                  <input
+                    className="th-u-input"
+                    style={{ maxWidth: 260, marginLeft: 'auto' }}
+                    placeholder="Quick search SKU or grade..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === 'Enter') setPage('catalog'); }}
+                  />
                 </div>
-              ))}
-            </section>
+              </section>
+            )}
 
-            {/* Featured Production SKUs */}
+            {/* Shared Featured Production SKUs on Home */}
             <section>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 22, flexWrap: 'wrap', gap: 12 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 20, flexWrap: 'wrap', gap: 12 }}>
                 <div>
                   <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--u-accent)' }}>
-                    Production Lineup
+                    {data.brandName} · Production Lineup
                   </span>
-                  <h2 style={{ fontSize: '1.85rem', fontWeight: 800, margin: '4px 0 0' }}>Featured Industrial SKUs</h2>
+                  <h2 style={{ fontSize: '1.75rem', fontWeight: 800, margin: '4px 0 0' }}>Featured Industrial SKUs</h2>
                 </div>
                 <button type="button" onClick={() => setPage('catalog')} className="th-u-btn-outline">
-                  Full Catalog →
+                  View Full Catalog →
                 </button>
               </div>
               <div className="th-u-grid-2">
-                {data.items.slice(0, 4).map(renderProductCard)}
+                {data.items.map(renderProductCard)}
               </div>
             </section>
           </div>

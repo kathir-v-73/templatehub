@@ -111,3 +111,15 @@ Primary Branch: `main`
   - `src/templates/manufacturing/manufacturingData.ts`
   - `src/templates/manufacturing/ManufacturingTemplate.tsx`
   - `src/templates/TemplateRenderer.tsx`
+
+---
+
+## Release 10 — 25 Truly Separate Manufacturing Websites & Dark-Mode Contrast Fix
+- **Problem Solved:**
+  1. Fixed `.th-tpl .th-u h1..h4` CSS specificity bug where dark-themed layouts (`Dashboard` and `Visual`) inherited dark `--th-text` instead of light `--u-text` on dark backgrounds.
+  2. Replaced the off-topic car image on `Machinery` with authentic CNC/industrial photography.
+  3. Replaced the shared 1-layout-per-domain structure in Manufacturing with **25 genuinely distinct websites** (5 unique brand names, unique headlines, unique photos, unique SKUs, AND 5 completely different Home UI architectures: `corporate` split hero, `dashboard` live ops telemetry console + spec table, `editorial` oversized centered serif + 21:9 banner, `visual` full-bleed atmospheric overlay hero, and `app-style` instant search/filter pill app).
+- **Files Changed:**
+  - `src/templates/studio/universalSite.css` — Fixed heading contrast specificity (`color: var(--u-text) !important`).
+  - `src/templates/manufacturing/manufacturingData.ts` — Expanded to 25 distinct brand variants (`getManufacturingConfig(domainId, layoutId)`).
+  - `src/templates/manufacturing/ManufacturingTemplate.tsx` — Implemented 5 structurally distinct Home UI architectures.
