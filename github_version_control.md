@@ -78,3 +78,13 @@ Primary Branch: `main`
   - `src/templates/fashion/fashion.css` — Brand-specific scoped CSS (`data-fashion-brand`) + mobile/tablet device frame responsiveness.
   - `src/templates/fashion/FashionTemplate.tsx` — Multi-page storefront with search, category/collection filters, sorting, hover-swap product cards, wishlist, cart with promo codes (`ATELIER10`, `PARADE15`), and demo checkout.
   - `src/templates/TemplateRenderer.tsx` — Dispatches `doc.domainId === 'fashion'` to `<FashionTemplate doc={doc} />`.
+
+---
+
+## Release 7 — Full Multi-Page Website Experience & 5 Distinct Visual Editions Across All 250 Templates
+- **Problem Solved:** Upgraded all remaining 48 domains × 5 layouts (240 templates, alongside `hospital-corporate` and the 5 `fashion-*` sites = all 250 templates) to deliver the same studio-grade multi-page experience: 5 radically distinct visual palettes/geometries per domain, category-matched photography on every card and collection, and 9 separate working inner pages (`Home`, `Collections`, `Explore`, `Detail`, `Showcase`, `About`, `Help`, `Saved ♡`, `Request Bag`) with `localStorage` persistence.
+- **Files & Code Sets Added / Changed:**
+  - `src/templates/studio/layoutThemes.ts` — 5 distinct visual brand themes (`corporate`, `dashboard`, `editorial`, `visual`, `app-style`) with unique palettes, radii, borders, and typography.
+  - `src/templates/studio/universalSite.css` — Scoped `.th-u` styling with mobile/tablet device frame responsiveness (`data-viewport="mobile" | "tablet"`).
+  - `src/templates/studio/UniversalSiteTemplate.tsx` — Universal 9-page interactive website engine extracting domain collections, items, calculators, schedulers, reviews, FAQs, and category photography, with `localStorage` saved items and request bag.
+  - `src/templates/TemplateRenderer.tsx` — Routes all non-`hospital-corporate` / non-`fashion` previews through `<UniversalSiteTemplate doc={doc} />`.
