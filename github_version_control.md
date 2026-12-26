@@ -62,3 +62,19 @@ Primary Branch: `main`
   - `src/types/template.ts` — Added optional `archetype`, `surfacePattern`, `glassBlur`, `studioAnimId`, `studioAnimTarget`, and `studioAnimDuration` fields to `TemplateThemeTokens`.
   - `src/templates/TemplateRenderer.tsx` & `src/engine/exportEngine.ts` — Applied `data-archetype`, `data-pattern`, `--th-blur`, and dynamic scoped animation CSS both on the live canvas and in exported `styles.css` / `animations.css` / ZIP bundles.
   - `src/components/editor/PropertiesPanel.tsx` — Added 3 tabs (`Design` | `Morphism` | `Anims (100)`) with search, category filters, target selector, speed slider, replay button, and glass blur slider.
+
+---
+
+## Release 6 — 5 Distinct Multi-Page Fashion Websites (`fashion-*`)
+- **Problem Solved:** All 5 Fashion templates previously shared the generic template layout. Replaced them with 5 completely distinct, studio-grade fashion websites—each with its own brand identity, color palette, typography, photography, collections, lookbooks, and working multi-page e-commerce functionality (`Home`, `Collections`, `Shop`, `Product Detail`, `Lookbook`, `About`, `Help`, `Wishlist`, `Cart + Demo Checkout` with `localStorage` persistence).
+- **The 5 Fashion Brands:**
+  1. `fashion-corporate` → **MAISON VEYRA** (Haute Couture & Milanese Tailoring — `#F7F3EC` / `#171412` / `#A8874A`)
+  2. `fashion-dashboard` → **KRUSH/09** (Heavyweight Streetwear Drops — `#0B0B0B` / `#F2F2F2` / `#D7FF00`)
+  3. `fashion-editorial` → **Linen & Loam** (Sustainable Flax & Botanical Dyes — `#EFE8DC` / `#2F3A2E` / `#B5623E`)
+  4. `fashion-visual` → **OMBRE ATELIER** (Avant-Garde Runway & Eveningwear — `#121016` / `#EDE6F2` / `#B48CFF`)
+  5. `fashion-app-style` → **POP PARADE** (Gen-Z Color Capsules & Mix-and-Match Sets — `#FFF4E0` / `#1E1B4B` / `#FF3D8A`)
+- **Files & Code Sets Added / Changed:**
+  - `src/templates/fashion/fashionData.ts` — Unique collections, products (with primary & hover photography, sizes, colorways, fabric notes, ratings), lookbook items, about pillars, and help FAQs for all 5 brands.
+  - `src/templates/fashion/fashion.css` — Brand-specific scoped CSS (`data-fashion-brand`) + mobile/tablet device frame responsiveness.
+  - `src/templates/fashion/FashionTemplate.tsx` — Multi-page storefront with search, category/collection filters, sorting, hover-swap product cards, wishlist, cart with promo codes (`ATELIER10`, `PARADE15`), and demo checkout.
+  - `src/templates/TemplateRenderer.tsx` — Dispatches `doc.domainId === 'fashion'` to `<FashionTemplate doc={doc} />`.

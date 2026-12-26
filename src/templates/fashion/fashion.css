@@ -1,0 +1,283 @@
+/* ==========================================================================
+   5 Distinct Fashion Studio Experiences (.th-fashion)
+   Each brand has its own visual architecture, card geometry, and mobile view.
+   ========================================================================== */
+
+.th-fashion {
+  min-height: 100%;
+  background: var(--f-bg);
+  color: var(--f-text);
+  font-family: var(--f-body);
+}
+
+.th-fashion h1,
+.th-fashion h2,
+.th-fashion h3,
+.th-fashion h4 {
+  font-family: var(--f-heading);
+  color: var(--f-text);
+}
+
+.th-f-announcement {
+  background: var(--f-primary);
+  color: var(--f-on-primary);
+  text-align: center;
+  padding: 8px 16px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.th-f-header {
+  position: sticky;
+  top: 0;
+  z-index: 35;
+  background: color-mix(in srgb, var(--f-surface) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--f-border);
+}
+
+.th-f-header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.th-f-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.th-f-nav-btn {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--f-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.th-f-nav-btn:hover,
+.th-f-nav-btn.is-active {
+  background: var(--f-primary);
+  color: var(--f-on-primary);
+}
+
+.th-f-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.th-f-hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.th-f-hero-img-wrap {
+  position: relative;
+  border-radius: var(--f-radius);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  max-height: 520px;
+  border: 1px solid var(--f-border);
+}
+
+.th-f-hero-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.th-f-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.th-f-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.th-f-card {
+  background: var(--f-surface);
+  border: 1px solid var(--f-border);
+  border-radius: var(--f-radius);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.th-f-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.16);
+}
+
+.th-f-prod-media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--f-bg);
+}
+
+.th-f-prod-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.35s ease, transform 0.45s ease;
+}
+
+.th-f-prod-media img.th-f-hover-img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.th-f-card:hover .th-f-prod-media img.th-f-hover-img {
+  opacity: 1;
+  transform: scale(1.03);
+}
+
+.th-f-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: var(--f-btn-radius);
+  background: var(--f-primary);
+  color: var(--f-on-primary);
+  border: 1px solid var(--f-primary);
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.th-f-btn-primary:hover {
+  background: var(--f-accent);
+  border-color: var(--f-accent);
+  color: #ffffff;
+}
+
+.th-f-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: var(--f-btn-radius);
+  background: transparent;
+  color: var(--f-text);
+  border: 1px solid var(--f-border);
+  font-weight: 600;
+  font-size: 0.86rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.th-f-btn-outline:hover {
+  border-color: var(--f-accent);
+  color: var(--f-accent);
+}
+
+/* Brand-Specific Visual Architecture */
+.th-fashion[data-fashion-brand='maison-veyra'] {
+  --f-radius: 4px;
+  --f-btn-radius: 2px;
+}
+
+.th-fashion[data-fashion-brand='krush-09'] {
+  --f-radius: 0px;
+  --f-btn-radius: 0px;
+}
+.th-fashion[data-fashion-brand='krush-09'] .th-f-announcement {
+  background: #D7FF00;
+  color: #0B0B0B;
+}
+.th-fashion[data-fashion-brand='krush-09'] .th-f-nav-btn.is-active,
+.th-fashion[data-fashion-brand='krush-09'] .th-f-btn-primary {
+  background: #D7FF00;
+  color: #0B0B0B;
+  border-color: #D7FF00;
+}
+
+.th-fashion[data-fashion-brand='linen-loam'] {
+  --f-radius: 14px;
+  --f-btn-radius: 999px;
+}
+
+.th-fashion[data-fashion-brand='ombre-atelier'] {
+  --f-radius: 16px;
+  --f-btn-radius: 999px;
+}
+.th-fashion[data-fashion-brand='ombre-atelier'] .th-f-hero {
+  background: radial-gradient(circle at 20% 20%, rgba(180, 140, 255, 0.22), transparent 55%);
+  padding: 28px;
+  border-radius: 20px;
+  border: 1px solid rgba(180, 140, 255, 0.24);
+}
+.th-fashion[data-fashion-brand='ombre-atelier'] .th-f-btn-primary {
+  background: #B48CFF;
+  color: #121016;
+  border-color: #B48CFF;
+}
+
+.th-fashion[data-fashion-brand='pop-parade'] {
+  --f-radius: 24px;
+  --f-btn-radius: 999px;
+}
+.th-fashion[data-fashion-brand='pop-parade'] .th-f-announcement {
+  background: #FF3D8A;
+  color: #FFFFFF;
+}
+.th-fashion[data-fashion-brand='pop-parade'] .th-f-card {
+  border-width: 2px;
+}
+
+/* Mobile & Tablet Device Frame Responsiveness */
+.th-tpl[data-viewport='tablet'] .th-f-grid-3 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.th-tpl[data-viewport='tablet'] .th-f-hero {
+  grid-template-columns: 1fr;
+}
+
+.th-tpl[data-viewport='mobile'] .th-f-container {
+  padding: 20px 14px;
+}
+.th-tpl[data-viewport='mobile'] .th-f-header-inner {
+  padding: 10px 14px;
+}
+.th-tpl[data-viewport='mobile'] .th-f-nav {
+  width: 100%;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  padding-bottom: 4px;
+}
+.th-tpl[data-viewport='mobile'] .th-f-hero,
+.th-tpl[data-viewport='mobile'] .th-f-grid-3,
+.th-tpl[data-viewport='mobile'] .th-f-grid-2 {
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+.th-tpl[data-viewport='mobile'] .th-f-hero-img-wrap {
+  max-height: 320px;
+}

@@ -6,6 +6,7 @@ import { STUDIO_ANIMATIONS } from '../data/studioPresets';
 import { NavigationShell } from './NavigationShell';
 import { SectionRenderer } from './sections/SectionRenderer';
 import { ApexMedicalCenterTemplate } from './apexMedical/ApexMedicalCenterTemplate';
+import { FashionTemplate } from './fashion/FashionTemplate';
 
 import './styles/base.css';
 import './styles/animations.css';
@@ -172,6 +173,8 @@ export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
       )}
       {doc.id === 'hospital-corporate' ? (
         <ApexMedicalCenterTemplate doc={doc} />
+      ) : doc.domainId === 'fashion' ? (
+        <FashionTemplate doc={doc} />
       ) : (
         <NavigationShell
           navMode={doc.navMode}
