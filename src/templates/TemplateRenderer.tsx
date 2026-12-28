@@ -10,6 +10,8 @@ import { SuryaMedDashboardTemplate } from './suryaMed/SuryaMedDashboardTemplate'
 import { HospitalSuiteTemplate } from './hospitalSuite/HospitalSuiteTemplate';
 import { DentalSuiteTemplate } from './dentalSuite/DentalSuiteTemplate';
 import { DentalTemplateId } from './dentalSuite/dentalImages';
+import { PharmacySuiteTemplate } from './pharmacySuite/PharmacySuiteTemplate';
+import { PharmacyTemplateId } from './pharmacySuite/pharmacyData';
 import { FashionTemplate } from './fashion/FashionTemplate';
 import { ManufacturingTemplate } from './manufacturing/ManufacturingTemplate';
 import { UniversalSiteTemplate } from './studio/UniversalSiteTemplate';
@@ -185,6 +187,8 @@ export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
         <HospitalSuiteTemplate doc={doc} suiteId={doc.id} />
       ) : doc.domainId === 'dental-clinic' ? (
         <DentalSuiteTemplate doc={doc} chainId={doc.id as DentalTemplateId} />
+      ) : doc.domainId === 'pharmacy' ? (
+        <PharmacySuiteTemplate doc={doc} chainId={doc.id as PharmacyTemplateId} />
       ) : doc.domainId === 'fashion' ? (
         <FashionTemplate doc={doc} />
       ) : doc.categoryId === 'manufacturing' ? (

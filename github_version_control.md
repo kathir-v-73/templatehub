@@ -217,3 +217,23 @@ Primary Branch: `main`
   - `src/templates/dentalSuite/dentalData.ts` (5 distinct dental chain configurations)
   - `src/templates/dentalSuite/DentalSuiteTemplate.tsx` (12-page multi-template dental suite + `NavigationShell` integration)
   - `src/templates/TemplateRenderer.tsx` (routed `domainId === 'dental-clinic'` to `DentalSuiteTemplate`)
+
+---
+
+## Release 17 — 5 Online Pharmacy Templates (14 Pages Each, Safety Gates & Unbranded Assets)
+- **Problem Solved:** Upgraded all 5 `pharmacy-*` templates (`MedVault Care Pharmacy`, `CurePulse Rx Network`, `BotanicaRx Apothecary & Wellness`, `VeloceMed 30-Min Pharmacy`, `ApnaPharma Express & Stores`) with 14 interconnected pages (`Home`, `Categories`, `Product Listing`, `Product Detail`, `Upload Prescription`, `Cart`, `Checkout`, `Order Tracking`, `My Account & Records`, `Lab Tests`, `Doctor Consultation`, `Offers`, `Store Locator`, `Help & Contact`) and strict clinical safety controls:
+  - Prescription medicines (`rxRequired`) require BOTH an uploaded prescription file and simulated **Pharmacist Approval** before Checkout is unlocked.
+  - Zero automatic medicine substitution (`Ask your doctor or pharmacist` warning required), made-up fictional medicine names (`CardioCalm-XR`, `GlucoBalance-SR`, `VitaShield-D3`, `PulseCheck`), and zero dosing advice.
+  - **5 Signature Features:**
+    1. `pharmacy-corporate`: Medicine Information & Manual Substitute Comparison.
+    2. `pharmacy-dashboard`: Online Consultation leading to Sample E-Prescription (`RX-DEMO-2026`) & Order.
+    3. `pharmacy-editorial`: Pill Reminders (time-slot labels only, no dosing advice) & Refill Subscription (`30/60/90` days).
+    4. `pharmacy-visual`: Monthly Medicine Delivery Scheduler (day-of-month & courier window).
+    5. `pharmacy-app-style`: Store Stock Search, 2-Hour Click-and-Pick & HealthPoints Redemption.
+  - Assigned **19 completely unique verified images** (`13` photorealistic unbranded `.jpg` images generated into `public/images/pharmacy/` + `6` HTTP-verified Wikimedia device photos) with `0` duplicates, `0` real drug brand packaging, and `null` placeholders for ungenerated image slots (listed explicitly rather than duplicated).
+- **Files Added / Changed:**
+  - `public/images/pharmacy/*.jpg` (13 generated photorealistic unbranded JPEGs)
+  - `src/templates/pharmacySuite/pharmacyData.ts`
+  - `src/templates/pharmacySuite/pharmacyImages.ts`
+  - `src/templates/pharmacySuite/PharmacySuiteTemplate.tsx`
+  - `src/templates/TemplateRenderer.tsx` (routed `domainId === 'pharmacy'` to `PharmacySuiteTemplate`)
