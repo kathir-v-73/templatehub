@@ -12,6 +12,8 @@ import { DentalSuiteTemplate } from './dentalSuite/DentalSuiteTemplate';
 import { DentalTemplateId } from './dentalSuite/dentalImages';
 import { PharmacySuiteTemplate } from './pharmacySuite/PharmacySuiteTemplate';
 import { PharmacyTemplateId } from './pharmacySuite/pharmacyData';
+import { LabSuiteTemplate } from './labSuite/LabSuiteTemplate';
+import { LabTemplateId } from './labSuite/labData';
 import { FashionTemplate } from './fashion/FashionTemplate';
 import { ManufacturingTemplate } from './manufacturing/ManufacturingTemplate';
 import { UniversalSiteTemplate } from './studio/UniversalSiteTemplate';
@@ -189,6 +191,8 @@ export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
         <DentalSuiteTemplate doc={doc} chainId={doc.id as DentalTemplateId} />
       ) : doc.domainId === 'pharmacy' ? (
         <PharmacySuiteTemplate doc={doc} chainId={doc.id as PharmacyTemplateId} />
+      ) : doc.domainId === 'diagnostic-lab' ? (
+        <LabSuiteTemplate doc={doc} chainId={doc.id as LabTemplateId} />
       ) : doc.domainId === 'fashion' ? (
         <FashionTemplate doc={doc} />
       ) : doc.categoryId === 'manufacturing' ? (

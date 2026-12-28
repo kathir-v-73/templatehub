@@ -237,3 +237,18 @@ Primary Branch: `main`
   - `src/templates/pharmacySuite/pharmacyImages.ts`
   - `src/templates/pharmacySuite/PharmacySuiteTemplate.tsx`
   - `src/templates/TemplateRenderer.tsx` (routed `domainId === 'pharmacy'` to `PharmacySuiteTemplate`)
+
+---
+
+## Release 18 — 5 Diagnostic Lab Templates (12 Pages Each, 5 Distinct Themes & Clinical Features, Verified Lab Images)
+- **Problem Solved:** Upgraded all 5 `diagnostic-lab-*` templates with 12 complete pages (`Home`, `All Tests`, `Test Detail`, `Health Packages`, `Book Collection`, `Upload Prescription`, `Cart & Payment`, `Track Booking`, `Patient Reports`, `Branches`, `About & Quality`, `Help & Contact`), WhatsApp quick concierge, test/package search, simulated sample report downloads, and strict non-diagnostic disclaimers (`Sample reports never diagnose — always consult a licensed doctor`):
+  1. **`diagnostic-lab-corporate` (VeriLine Clinical Labs — Clinical Trust):** White & Deep Navy palette + Multi-Visit Biomarker Health Trend Charts.
+  2. **`diagnostic-lab-dashboard` (ClarityPath Smart Diagnostics — Smart Report):** Teal card-based hub + Colour-Coded Report (Green/Amber/Red) with plain educational notes.
+  3. **`diagnostic-lab-editorial` (HomePulse Rapid Labs — Home Care):** Warm Cream & Coral palette with large tap buttons + Interactive 5-Stage Live Collector Tracking.
+  4. **`diagnostic-lab-visual` (GreenLeaf Family Diagnostics — Family Wellness):** Soft Green & Sage palette + Household Family Profile Switcher (`Self`, `Spouse`, `Senior`) & 3/6/12-month Retest Reminders.
+  5. **`diagnostic-lab-app-style` (AurumGenomics & Executive Lab — Premium):** Dark Navy & Warm Gold palette + Health Concern Test Finder & Side-by-Side Package Matrix.
+- **Files Added / Changed:**
+  - `src/templates/labSuite/labData.ts`
+  - `src/templates/labSuite/labImages.ts` (`19` unique HTTP-200 Wikimedia Commons clinical lab/tube/technician/reception photos; `0` duplicates, `0` broken)
+  - `src/templates/labSuite/LabSuiteTemplate.tsx`
+  - `src/templates/TemplateRenderer.tsx` (routed `domainId === 'diagnostic-lab'` to `LabSuiteTemplate`)
