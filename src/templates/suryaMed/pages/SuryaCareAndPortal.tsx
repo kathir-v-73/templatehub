@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { clampText, getTodayIso, isNotPastDate, isValidPhone } from '../../shared/templateUtils';
 import {
   SURYA_DOCTORS,
   SURYA_LOCATIONS,
@@ -25,13 +26,24 @@ export const SuryaAppointmentsPage: React.FC<{ initialDoctorId?: string }> = ({ 
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!patientName.trim() || phone.trim().length < 8) {
-      setError('Please enter a sample visitor name and a valid 8+ digit demo contact number.');
+    if (!patientName.trim()) {
+      setError('Please enter a sample visitor name.');
+      setConfirmed(null);
+      return;
+    }
+    if (!isValidPhone(phone)) {
+      setError('Please enter a valid 8–15 digit demo phone number.');
+      setConfirmed(null);
+      return;
+    }
+    if (!isNotPastDate(date)) {
+      setError('Please select today or a future date.');
+      setConfirmed(null);
       return;
     }
     setError(null);
     setConfirmed(
-      `Demo Booking Confirmed (No real patient data stored): ${activeDoc.name} on ${date} at ${slot} (${activeDoc.campus}).`
+      `Demo Booking Confirmed (No real patient data stored): ${activeDoc.name} for ${clampText(patientName.trim(), 80)} on ${date} at ${slot} (${activeDoc.campus}).`
     );
   };
 
@@ -85,7 +97,7 @@ export const SuryaAppointmentsPage: React.FC<{ initialDoctorId?: string }> = ({ 
 
           <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: '0.82rem', fontWeight: 700 }}>
             Preferred Date
-            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} style={{ padding: '8px 10px', borderRadius: 8, border: '1px solid #CBD5E1' }} />
+            <input type="date" min={getTodayIso()} value={date} onChange={(e) => setDate(e.target.value)} style={{ padding: '8px 10px', borderRadius: 8, border: '1px solid #CBD5E1' }} />
           </label>
         </div>
 
@@ -136,9 +148,9 @@ export const SuryaAppointmentsPage: React.FC<{ initialDoctorId?: string }> = ({ 
           </label>
         </div>
 
-        {error && <div style={{ color: '#DC2626', fontSize: '0.82rem', fontWeight: 700 }}>{error}</div>}
+        {error && <div role="alert" style={{ color: '#DC2626', fontSize: '0.82rem', fontWeight: 700 }}>{error}</div>}
         {confirmed && (
-          <div style={{ background: '#ECFDF5', border: '1px solid #6EE7B7', color: '#065F46', padding: 12, borderRadius: 8, fontSize: '0.85rem', fontWeight: 700 }}>
+          <div role="status" style={{ background: '#ECFDF5', border: '1px solid #6EE7B7', color: '#065F46', padding: 12, borderRadius: 8, fontSize: '0.85rem', fontWeight: 700 }}>
             {confirmed}
           </div>
         )}

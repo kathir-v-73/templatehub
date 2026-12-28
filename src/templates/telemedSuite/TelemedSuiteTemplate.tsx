@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { TemplateDocument } from '../../types/template';
 import { NavigationShell } from '../NavigationShell';
+import { usePersistedTemplatePage } from '../shared/templateUtils';
 import {
   RURAL_I18N,
   RuralLang,
@@ -34,11 +35,17 @@ const NAV_MAP: Record<string, TelemedPageId> = {
   faq: 'help-privacy-emergency',
 };
 
+const TELEMED_PAGES: readonly TelemedPageId[] = [
+  'home', 'specialities', 'find-doctor', 'doctor-profile', 'booking-consent',
+  'waiting-room', 'consultation-room', 'prescription', 'patient-dashboard',
+  'doctor-dashboard', 'health-records', 'help-privacy-emergency',
+];
+
 export const TelemedSuiteTemplate: React.FC<TelemedSuiteTemplateProps> = ({ doc, chainId }) => {
   const cfg = TELEMED_CHAINS[chainId];
   const imgs = TELEMED_IMAGES[chainId];
 
-  const [page, setPage] = useState<TelemedPageId>('home');
+  const [page, setPage] = usePersistedTemplatePage<TelemedPageId>(doc.id, 'home', TELEMED_PAGES);
   const [selectedDocId, setSelectedDocId] = useState<string>(cfg.doctors[0].id);
 
   // Find Doctor filters
@@ -388,7 +395,13 @@ export const TelemedSuiteTemplate: React.FC<TelemedSuiteTemplateProps> = ({ doc,
                 <input type="range" min={400} max={800} step={50} value={maxFee} onChange={(e) => setMaxFee(Number(e.target.value))} style={{ marginLeft: 8 }} />
               </label>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16 }}>
+            {filteredDoctors.length === 0 ? (
+              <div style={{ ...cardStyle, padding: 24, textAlign: 'center' }}>
+                <p style={{ margin: '0 0 10px', fontWeight: 700 }}>No online doctors match those filters.</p>
+                <button type="button" onClick={() => { setSpecFilter('All'); setLangFilter('All'); setAvailFilter('All'); setMaxFee(800); }} style={{ background: cfg.theme.primary, color: '#FFFFFF', border: 'none', borderRadius: 8, padding: '8px 14px', fontWeight: 700, cursor: 'pointer' }}>Reset Filters</button>
+              </div>
+            ) : (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 16 }}>
               {filteredDoctors.map((d) => (
                 <div key={d.id} style={{ ...cardStyle, padding: 16, display: 'flex', flexDirection: 'column', gap: 8 }}>
                   <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#059669' }}>{d.availability} · ₹{d.feeInr} (Sample)</div>
@@ -401,6 +414,7 @@ export const TelemedSuiteTemplate: React.FC<TelemedSuiteTemplateProps> = ({ doc,
                 </div>
               ))}
             </div>
+            )}
           </div>
         );
 
@@ -425,8 +439,8 @@ export const TelemedSuiteTemplate: React.FC<TelemedSuiteTemplateProps> = ({ doc,
             <div style={{ fontSize: '0.84rem', color: cfg.theme.muted }}>
               Consultant: <strong>{activeDoc.name}</strong> · Slot: <strong>{selectedSlot}</strong> · Sample Fee: <strong>₹{activeDoc.feeInr}</strong>
             </div>
-            <textarea rows={3} value={symptomsNote} onChange={(e) => setSymptomsNote(e.target.value)} placeholder="Optional symptom note (demo — do not enter real personal health details)..." style={{ padding: 10, borderRadius: 8, border: `1px solid ${cfg.theme.border}` }} />
-            <input type="text" value={medicalHistory} onChange={(e) => setMedicalHistory(e.target.value)} style={{ padding: 9, borderRadius: 8, border: `1px solid ${cfg.theme.border}` }} />
+            <textarea rows={3} maxLength={400} aria-label="Symptom Note" value={symptomsNote} onChange={(e) => setSymptomsNote(e.target.value)} placeholder="Optional symptom note (demo — do not enter real personal health details)..." style={{ padding: 10, borderRadius: 8, border: `1px solid ${cfg.theme.border}` }} />
+            <input type="text" maxLength={200} aria-label="Medical History Note" value={medicalHistory} onChange={(e) => setMedicalHistory(e.target.value)} style={{ padding: 9, borderRadius: 8, border: `1px solid ${cfg.theme.border}` }} />
             <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
               <label style={{ background: cfg.theme.bg, border: `1px solid ${cfg.theme.border}`, borderRadius: 8, padding: '7px 12px', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}>
                 Upload Report (Demo)
@@ -439,7 +453,7 @@ export const TelemedSuiteTemplate: React.FC<TelemedSuiteTemplateProps> = ({ doc,
               <input type="checkbox" checked={consentAccepted} onChange={(e) => { setConsentAccepted(e.target.checked); setBookingError(null); }} />
               <span>{rt.consentNote}</span>
             </label>
-            {bookingError && <div style={{ color: '#DC2626', fontSize: '0.82rem', fontWeight: 700 }}>{bookingError}</div>}
+            {bookingError && <div role="alert" style={{ color: '#DC2626', fontSize: '0.82rem', fontWeight: 700 }}>{bookingError}</div>}
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
               <button
                 type="button"

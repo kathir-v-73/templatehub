@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { TemplateDocument } from '../../types/template';
 import { NavigationShell } from '../NavigationShell';
+import { usePersistedTemplatePage } from '../shared/templateUtils';
 import { ApexPageId } from './apexData';
 import { ApexShell } from './ApexShell';
 import { ApexHome } from './pages/ApexHome';
@@ -13,8 +14,13 @@ interface ApexMedicalCenterTemplateProps {
   doc: TemplateDocument;
 }
 
+const APEX_PAGES: readonly ApexPageId[] = [
+  'home', 'about', 'specialties', 'specialty-detail', 'find-doctor', 'doctor-profile',
+  'appointments', 'virtual-visits', 'health-packages', 'myhealth', 'international', 'emergency-contact',
+];
+
 export const ApexMedicalCenterTemplate: React.FC<ApexMedicalCenterTemplateProps> = ({ doc }) => {
-  const [activePage, setActivePage] = useState<ApexPageId>('home');
+  const [activePage, setActivePage] = usePersistedTemplatePage<ApexPageId>(doc.id, 'home', APEX_PAGES);
   const [pagePayload, setPagePayload] = useState<string | undefined>(undefined);
   const [selectedDoctorId, setSelectedDoctorId] = useState<string>('dr-elena-rostova');
   const [selectedDeptId, setSelectedDeptId] = useState<string>('cardiology');

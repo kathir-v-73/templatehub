@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { TemplateDocument } from '../../types/template';
 import { NavigationShell } from '../NavigationShell';
+import { clampText, isValidPhone, usePersistedTemplatePage } from '../shared/templateUtils';
 import {
   AvailabilityFilter,
   HOSPITAL_SUITE_CONFIGS,
@@ -32,9 +33,14 @@ const NAV_MAP: Record<string, SuitePageId> = {
   faq: 'emergency',
 };
 
+const SUITE_PAGES: readonly SuitePageId[] = [
+  'home', 'about', 'specialties', 'specialty-detail', 'doctors', 'doctor-profile',
+  'appointments', 'video-consult', 'packages', 'portal', 'international', 'emergency',
+];
+
 export const HospitalSuiteTemplate: React.FC<HospitalSuiteTemplateProps> = ({ doc, suiteId }) => {
   const cfg: HospitalSuiteConfig = HOSPITAL_SUITE_CONFIGS[suiteId];
-  const [page, setPage] = useState<SuitePageId>('home');
+  const [page, setPage] = usePersistedTemplatePage<SuitePageId>(doc.id, 'home', SUITE_PAGES);
   const [selectedId, setSelectedId] = useState<string | undefined>(undefined);
   const [selectedSlot, setSelectedSlot] = useState<string | undefined>(undefined);
   const [searchQuery, setSearchQuery] = useState('');
@@ -47,6 +53,7 @@ export const HospitalSuiteTemplate: React.FC<HospitalSuiteTemplateProps> = ({ do
   const [waModalOpen, setWaModalOpen] = useState(false);
   const [waPhone, setWaPhone] = useState('');
   const [waSent, setWaSent] = useState(false);
+  const [waError, setWaError] = useState<string | null>(null);
   const [queueJoined, setQueueJoined] = useState(false);
 
   // T5 Narayana-inspired Overseas Medical Report Upload
@@ -56,11 +63,38 @@ export const HospitalSuiteTemplate: React.FC<HospitalSuiteTemplateProps> = ({ do
 
   // Shared Demo States
   const [bookingMsg, setBookingMsg] = useState<string | null>(null);
+  const [bookingError, setBookingError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [patientName, setPatientName] = useState('');
   const [patientPhone, setPatientPhone] = useState('');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [ambulanceSent, setAmbulanceSent] = useState(false);
   const [paidBills, setPaidBills] = useState<string[]>([]);
+
+  const renderMedia = (url: string | null | undefined, alt: string, style: React.CSSProperties) => {
+    if (url) {
+      return <img src={url} alt={alt} loading="lazy" decoding="async" style={style} />;
+    }
+    return (
+      <div
+        style={{
+          ...style,
+          background: cfg.theme.bg,
+          border: `1px solid ${cfg.theme.border}`,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          textAlign: 'center',
+          padding: 12,
+          color: cfg.theme.muted,
+          fontSize: '0.76rem',
+          fontWeight: 600,
+        }}
+      >
+        {alt} (Unique photo listed in missing inventory)
+      </div>
+    );
+  };
 
   const navigate = (next: SuitePageId, id?: string, slot?: string) => {
     setPage(next);
@@ -239,11 +273,7 @@ export const HospitalSuiteTemplate: React.FC<HospitalSuiteTemplateProps> = ({ do
             </button>
           </div>
         </div>
-        <img
-          src={cfg.images.heroBuilding}
-          alt={cfg.brandName}
-          style={{ width: '100%', height: 260, objectFit: 'cover', borderRadius: cfg.theme.radius }}
-        />
+        {renderMedia(cfg.images.heroBuilding, cfg.brandName, { width: '100%', height: 260, objectFit: 'cover', borderRadius: cfg.theme.radius })}
       </section>
 
       {/* Special Feature Banner */}
@@ -290,7 +320,7 @@ export const HospitalSuiteTemplate: React.FC<HospitalSuiteTemplateProps> = ({ do
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16 }}>
           {cfg.specialties.map((sp) => (
             <div key={sp.id} style={{ ...cardStyle, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
-              <img src={sp.image} alt={sp.name} style={{ width: '100%', height: 140, objectFit: 'cover' }} />
+              {renderMedia(sp.image, sp.name, { width: '100%', height: 140, objectFit: 'cover' })}
               <div style={{ padding: 14, flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 8 }}>
                 <div>
                   <h3 style={{ margin: '0 0 4px', fontSize: '0.98rem', fontWeight: 800 }}>{sp.name}</h3>
@@ -347,7 +377,7 @@ export const HospitalSuiteTemplate: React.FC<HospitalSuiteTemplateProps> = ({ do
           {filteredDoctors.map((d) => (
             <div key={d.id} style={{ ...cardStyle, padding: 16, display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-                <img src={d.photo} alt={d.name} style={{ width: 66, height: 66, borderRadius: 12, objectFit: 'cover' }} />
+                {renderMedia(d.photo, d.name, { width: 66, height: 66, borderRadius: 12, objectFit: 'cover', flexShrink: 0 })}
                 <div>
                   <h3 style={{ margin: 0, fontSize: '0.96rem', fontWeight: 800 }}>{d.name}</h3>
                   <div style={{ fontSize: '0.78rem', color: cfg.theme.primary, fontWeight: 700 }}>{d.specialty}</div>
@@ -393,7 +423,7 @@ export const HospitalSuiteTemplate: React.FC<HospitalSuiteTemplateProps> = ({ do
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16 }}>
           {cfg.stories.map((st) => (
             <div key={st.patient} style={{ ...cardStyle, overflow: 'hidden', display: 'grid', gridTemplateColumns: '120px 1fr' }}>
-              <img src={st.photo} alt={st.patient} style={{ width: '100%', height: '100%', minHeight: 140, objectFit: 'cover' }} />
+              {renderMedia(st.photo, st.patient, { width: '100%', height: '100%', minHeight: 140, objectFit: 'cover' })}
               <div style={{ padding: 14 }}>
                 <div style={{ fontSize: '0.72rem', fontWeight: 700, color: cfg.theme.primary }}>{st.dept}</div>
                 <p style={{ fontSize: '0.84rem', color: cfg.theme.text, lineHeight: 1.5, margin: '6px 0' }}>“{st.quote}”</p>
@@ -447,7 +477,7 @@ export const HospitalSuiteTemplate: React.FC<HospitalSuiteTemplateProps> = ({ do
                 { t: 'Nursing Care Station', img: cfg.images.nursingCare },
               ].map((fac) => (
                 <div key={fac.t} style={{ ...cardStyle, overflow: 'hidden' }}>
-                  <img src={fac.img} alt={fac.t} style={{ width: '100%', height: 165, objectFit: 'cover' }} />
+                  {renderMedia(fac.img, fac.t, { width: '100%', height: 165, objectFit: 'cover' })}
                   <div style={{ padding: 14, fontWeight: 800 }}>{fac.t} (Sample)</div>
                 </div>
               ))}
@@ -461,7 +491,7 @@ export const HospitalSuiteTemplate: React.FC<HospitalSuiteTemplateProps> = ({ do
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 16 }}>
               {cfg.specialties.map((sp) => (
                 <div key={sp.id} style={{ ...cardStyle, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
-                  <img src={sp.image} alt={sp.name} style={{ width: '100%', height: 150, objectFit: 'cover' }} />
+                  {renderMedia(sp.image, sp.name, { width: '100%', height: 150, objectFit: 'cover' })}
                   <div style={{ padding: 16, flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 10 }}>
                     <div>
                       <h2 style={{ margin: '0 0 6px', fontSize: '1.05rem', fontWeight: 800 }}>{sp.name}</h2>
@@ -480,7 +510,7 @@ export const HospitalSuiteTemplate: React.FC<HospitalSuiteTemplateProps> = ({ do
         return (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
             <div style={{ ...cardStyle, overflow: 'hidden', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
-              <img src={activeSpec.image} alt={activeSpec.name} style={{ width: '100%', height: '100%', minHeight: 220, objectFit: 'cover' }} />
+              {renderMedia(activeSpec.image, activeSpec.name, { width: '100%', height: '100%', minHeight: 220, objectFit: 'cover' })}
               <div style={{ padding: 24 }}>
                 <h1 style={{ fontFamily: cfg.theme.headingFont, margin: '0 0 8px' }}>{activeSpec.name}</h1>
                 <p style={{ color: cfg.theme.muted }}>{activeSpec.tagline}</p>
@@ -502,11 +532,19 @@ export const HospitalSuiteTemplate: React.FC<HospitalSuiteTemplateProps> = ({ do
           <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
             <h1 style={{ fontFamily: cfg.theme.headingFont, margin: 0 }}>Find a Doctor (Sample Directory)</h1>
             {renderSpecialFeatureBanner()}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(275px, 1fr))', gap: 16 }}>
+            {filteredDoctors.length === 0 ? (
+              <div style={{ ...cardStyle, padding: 24, textAlign: 'center' }}>
+                <p style={{ margin: '0 0 10px', fontWeight: 700 }}>No specialists match these filters.</p>
+                <button type="button" onClick={() => { setAvailFilter('All'); setVisitFilter('All'); setSearchQuery(''); }} style={{ background: cfg.theme.primary, color: '#FFFFFF', border: 'none', borderRadius: 8, padding: '8px 14px', fontWeight: 700, cursor: 'pointer' }}>
+                  Reset Filters
+                </button>
+              </div>
+            ) : (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 270px), 1fr))', gap: 16 }}>
               {filteredDoctors.map((d) => (
                 <div key={d.id} style={{ ...cardStyle, padding: 16, display: 'flex', flexDirection: 'column', gap: 10 }}>
                   <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-                    <img src={d.photo} alt={d.name} style={{ width: 68, height: 68, borderRadius: 12, objectFit: 'cover' }} />
+                    {renderMedia(d.photo, d.name, { width: 68, height: 68, borderRadius: 12, objectFit: 'cover', flexShrink: 0 })}
                     <div>
                       <h2 style={{ margin: 0, fontSize: '1rem', fontWeight: 800 }}>{d.name}</h2>
                       <div style={{ fontSize: '0.8rem', color: cfg.theme.primary, fontWeight: 700 }}>{d.specialty}</div>
@@ -528,13 +566,14 @@ export const HospitalSuiteTemplate: React.FC<HospitalSuiteTemplateProps> = ({ do
                 </div>
               ))}
             </div>
+            )}
           </div>
         );
       case 'doctor-profile':
         return (
           <div style={{ ...cardStyle, padding: 24, maxWidth: 860, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 16 }}>
             <div style={{ display: 'flex', gap: 18, alignItems: 'center', flexWrap: 'wrap' }}>
-              <img src={activeDoc.photo} alt={activeDoc.name} style={{ width: 118, height: 118, borderRadius: 14, objectFit: 'cover' }} />
+              {renderMedia(activeDoc.photo, activeDoc.name, { width: 118, height: 118, borderRadius: 14, objectFit: 'cover', flexShrink: 0 })}
               <div>
                 <h1 style={{ fontFamily: cfg.theme.headingFont, margin: '0 0 4px' }}>{activeDoc.name}</h1>
                 <div style={{ fontWeight: 700, color: cfg.theme.primary }}>{activeDoc.specialty} · {activeDoc.qualifications}</div>
@@ -561,16 +600,31 @@ export const HospitalSuiteTemplate: React.FC<HospitalSuiteTemplateProps> = ({ do
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                setBookingMsg(`Demo Appointment Confirmed for ${patientName || 'Demo Visitor'} with ${activeDoc.name} (${selectedSlot || activeDoc.slots[0]}).`);
+                if (isSubmitting) return;
+                if (!patientName.trim()) {
+                  setBookingError('Please enter a sample visitor name.');
+                  setBookingMsg(null);
+                  return;
+                }
+                if (!isValidPhone(patientPhone)) {
+                  setBookingError('Please enter a valid 8–15 digit demo phone number.');
+                  setBookingMsg(null);
+                  return;
+                }
+                setBookingError(null);
+                setIsSubmitting(true);
+                setBookingMsg(`Demo Appointment Confirmed for ${clampText(patientName.trim(), 80)} with ${activeDoc.name} (${selectedSlot || activeDoc.slots[0]}).`);
+                setTimeout(() => setIsSubmitting(false), 350);
               }}
               style={{ display: 'flex', flexDirection: 'column', gap: 12 }}
             >
-              <input type="text" placeholder="Sample Visitor Name" value={patientName} onChange={(e) => setPatientName(e.target.value)} style={{ padding: '10px 12px', borderRadius: 8, border: `1px solid ${cfg.theme.border}` }} />
-              <input type="tel" placeholder="Demo Contact Number" value={patientPhone} onChange={(e) => setPatientPhone(e.target.value)} style={{ padding: '10px 12px', borderRadius: 8, border: `1px solid ${cfg.theme.border}` }} />
-              <button type="submit" style={{ alignSelf: 'flex-start', background: cfg.theme.primary, color: '#FFFFFF', border: 'none', borderRadius: 8, padding: '10px 18px', fontWeight: 700, cursor: 'pointer' }}>
+              <input type="text" maxLength={80} aria-label="Sample Visitor Name" placeholder="Sample Visitor Name" value={patientName} onChange={(e) => setPatientName(e.target.value)} style={{ padding: '10px 12px', borderRadius: 8, border: `1px solid ${cfg.theme.border}` }} />
+              <input type="tel" maxLength={15} aria-label="Demo Contact Number" placeholder="Demo Contact Number" value={patientPhone} onChange={(e) => setPatientPhone(e.target.value)} style={{ padding: '10px 12px', borderRadius: 8, border: `1px solid ${cfg.theme.border}` }} />
+              <button type="submit" disabled={isSubmitting} style={{ alignSelf: 'flex-start', background: cfg.theme.primary, color: '#FFFFFF', border: 'none', borderRadius: 8, padding: '10px 18px', fontWeight: 700, cursor: isSubmitting ? 'wait' : 'pointer', opacity: isSubmitting ? 0.75 : 1 }}>
                 Confirm Demo Slot
               </button>
-              {bookingMsg && <div style={{ background: '#ECFDF5', color: '#065F46', padding: 10, borderRadius: 8, fontWeight: 700, fontSize: '0.84rem' }}>{bookingMsg}</div>}
+              {bookingError && <div role="alert" style={{ color: '#DC2626', fontWeight: 700, fontSize: '0.84rem' }}>{bookingError}</div>}
+              {bookingMsg && <div role="status" style={{ background: '#ECFDF5', color: '#065F46', padding: 10, borderRadius: 8, fontWeight: 700, fontSize: '0.84rem' }}>{bookingMsg}</div>}
             </form>
           </div>
         );
@@ -592,7 +646,7 @@ export const HospitalSuiteTemplate: React.FC<HospitalSuiteTemplateProps> = ({ do
                 </div>
               )}
             </div>
-            <img src={cfg.images.videoConsult} alt="Video Consult" style={{ width: '100%', height: 240, objectFit: 'cover', borderRadius: cfg.theme.radius }} />
+            {renderMedia(cfg.images.videoConsult, 'Video Consult', { width: '100%', height: 240, objectFit: 'cover', borderRadius: cfg.theme.radius })}
           </div>
         );
       case 'packages':
@@ -630,7 +684,7 @@ export const HospitalSuiteTemplate: React.FC<HospitalSuiteTemplateProps> = ({ do
         return (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
             <div style={{ ...cardStyle, overflow: 'hidden', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
-              <img src={cfg.images.internationalDesk} alt="International Desk" style={{ width: '100%', height: '100%', minHeight: 220, objectFit: 'cover' }} />
+              {renderMedia(cfg.images.internationalDesk, 'International Desk', { width: '100%', height: '100%', minHeight: 220, objectFit: 'cover' })}
               <div style={{ padding: 24 }}>
                 <span style={{ fontSize: '0.72rem', fontWeight: 700, color: cfg.theme.primary }}>OVERSEAS PATIENT DESK · DEMO</span>
                 <h1 style={{ fontFamily: cfg.theme.headingFont, margin: '6px 0 8px' }}>International Patients & Medical Report Upload</h1>
@@ -684,7 +738,7 @@ export const HospitalSuiteTemplate: React.FC<HospitalSuiteTemplateProps> = ({ do
                 </button>
                 {ambulanceSent && <div style={{ marginTop: 10, fontSize: '0.82rem', fontWeight: 700 }}>Demo Dispatch Active: ACLS Unit ETA 8 mins (Simulated).</div>}
               </div>
-              <img src={cfg.images.ambulance} alt="Emergency Ambulance" style={{ width: '100%', height: 190, objectFit: 'cover', borderRadius: 10 }} />
+              {renderMedia(cfg.images.ambulance, 'Emergency Ambulance', { width: '100%', height: 190, objectFit: 'cover', borderRadius: 10 })}
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 14 }}>
               {cfg.locations.map((loc) => (
@@ -777,15 +831,16 @@ export const HospitalSuiteTemplate: React.FC<HospitalSuiteTemplateProps> = ({ do
 
         {/* T4 WhatsApp Booking Demo Modal */}
         {waModalOpen && (
-          <div style={{ position: 'fixed', inset: 0, background: 'rgba(15,23,42,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 60, padding: 16 }}>
+          <div role="dialog" aria-modal="true" aria-label="WhatsApp Booking Demo" style={{ position: 'fixed', inset: 0, background: 'rgba(15,23,42,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 60, padding: 16 }}>
             <div style={{ background: '#FFFFFF', borderRadius: 14, padding: 22, maxWidth: 400, width: '100%' }}>
               <h2 style={{ margin: '0 0 8px', fontSize: '1.15rem' }}>WhatsApp Booking (Demo)</h2>
-              <p style={{ fontSize: '0.82rem', color: '#475569', margin: '0 0 12px' }}>Simulated WhatsApp slot confirmation — enter any demo number.</p>
-              <input type="tel" value={waPhone} onChange={(e) => setWaPhone(e.target.value)} placeholder="+91 90000 00000" style={{ width: '100%', padding: '9px 10px', borderRadius: 8, border: '1px solid #CBD5E1', marginBottom: 10 }} />
-              {waSent && <div style={{ color: '#15803D', fontSize: '0.82rem', fontWeight: 700, marginBottom: 10 }}>Demo WhatsApp confirmation triggered locally!</div>}
+              <p style={{ fontSize: '0.82rem', color: '#475569', margin: '0 0 12px' }}>Simulated WhatsApp slot confirmation — enter any 8+ digit demo number.</p>
+              <input type="tel" maxLength={15} aria-label="WhatsApp Demo Phone" value={waPhone} onChange={(e) => { setWaPhone(e.target.value); setWaError(null); }} placeholder="+91 90000 00000" style={{ width: '100%', padding: '9px 10px', borderRadius: 8, border: '1px solid #CBD5E1', marginBottom: 10 }} />
+              {waError && <div role="alert" style={{ color: '#DC2626', fontSize: '0.82rem', fontWeight: 700, marginBottom: 10 }}>{waError}</div>}
+              {waSent && <div role="status" style={{ color: '#15803D', fontSize: '0.82rem', fontWeight: 700, marginBottom: 10 }}>Demo WhatsApp confirmation triggered locally!</div>}
               <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
-                <button type="button" onClick={() => { setWaModalOpen(false); setWaSent(false); }} style={{ padding: '8px 12px', borderRadius: 8, border: '1px solid #CBD5E1', background: '#F8FAFC', cursor: 'pointer' }}>Close</button>
-                <button type="button" onClick={() => setWaSent(true)} style={{ padding: '8px 14px', borderRadius: 8, border: 'none', background: '#16A34A', color: '#FFFFFF', fontWeight: 700, cursor: 'pointer' }}>Send Demo Ping</button>
+                <button type="button" onClick={() => { setWaModalOpen(false); setWaSent(false); setWaError(null); }} style={{ padding: '8px 12px', borderRadius: 8, border: '1px solid #CBD5E1', background: '#F8FAFC', cursor: 'pointer' }}>Close</button>
+                <button type="button" onClick={() => { if (!isValidPhone(waPhone)) { setWaError('Enter a valid 8–15 digit demo phone number.'); return; } setWaError(null); setWaSent(true); }} style={{ padding: '8px 14px', borderRadius: 8, border: 'none', background: '#16A34A', color: '#FFFFFF', fontWeight: 700, cursor: 'pointer' }}>Send Demo Ping</button>
               </div>
             </div>
           </div>

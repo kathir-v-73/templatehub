@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { TemplateDocument } from '../../types/template';
 import { NavigationShell } from '../NavigationShell';
+import { clampText, getTodayIso, isNotPastDate, isValidPhone, usePersistedTemplatePage } from '../shared/templateUtils';
 import { DENTAL_CHAINS, DentalDentist, DentalPageId, DentalTreatment } from './dentalData';
 import { DentalTemplateId } from './dentalImages';
 
@@ -26,12 +27,19 @@ const NAV_TO_PAGE: Record<string, DentalPageId> = {
   faq: 'branches',
 };
 
+const DENTAL_PAGES: readonly DentalPageId[] = [
+  'home', 'about', 'treatments', 'treatment-detail', 'dentists', 'dentist-profile',
+  'appointments', 'prices-plans', 'smile-gallery', 'online-consult', 'international', 'branches',
+];
+
 export const DentalSuiteTemplate: React.FC<DentalSuiteTemplateProps> = ({ doc, chainId }) => {
   const cfg = DENTAL_CHAINS[chainId];
-  const [page, setPage] = useState<DentalPageId>('home');
+  const [page, setPage] = usePersistedTemplatePage<DentalPageId>(doc.id, 'home', DENTAL_PAGES);
   const [selectedId, setSelectedId] = useState<string | undefined>(undefined);
   const [searchQuery, setSearchQuery] = useState('');
   const [branchFilter, setBranchFilter] = useState('All');
+  const [bookError, setBookError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Booking demo states
   const [bookBranch, setBookBranch] = useState(cfg.branches[0].name);
@@ -392,9 +400,9 @@ export const DentalSuiteTemplate: React.FC<DentalSuiteTemplateProps> = ({ doc, c
           Drag to Compare Sample Smile Transformation
         </h2>
         <div style={{ position: 'relative', width: '100%', maxWidth: 680, height: 280, borderRadius: 12, overflow: 'hidden', border: `1px solid ${cfg.theme.border}` }}>
-          <img src={cfg.images.smileAfter} alt="After Sample Smile" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
-          <div style={{ position: 'absolute', inset: 0, width: `${sliderPct}%`, overflow: 'hidden' }}>
-            <img src={cfg.images.smileBefore} alt="Before Sample Smile" style={{ width: 680, maxWidth: 'none', height: '100%', objectFit: 'cover' }} />
+          <img src={cfg.images.smileAfter} alt="After Sample Smile" loading="lazy" decoding="async" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+          <div style={{ position: 'absolute', inset: 0, clipPath: `inset(0 ${100 - sliderPct}% 0 0)` }}>
+            <img src={cfg.images.smileBefore} alt="Before Sample Smile" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           </div>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 10, flexWrap: 'wrap' }}>
@@ -741,34 +749,54 @@ export const DentalSuiteTemplate: React.FC<DentalSuiteTemplateProps> = ({ doc, c
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                setBookSuccess(`Demo Confirmed: ${visitorName || 'Demo Visitor'} with ${bookDentist} for ${bookTreatment} at ${bookBranch} on ${bookDate} (${bookSlot}).`);
+                if (isSubmitting) return;
+                if (!visitorName.trim()) {
+                  setBookError('Please enter a sample visitor name.');
+                  setBookSuccess(null);
+                  return;
+                }
+                if (!isValidPhone(visitorPhone)) {
+                  setBookError('Please enter a valid 8–15 digit demo mobile number.');
+                  setBookSuccess(null);
+                  return;
+                }
+                if (!isNotPastDate(bookDate)) {
+                  setBookError('Please choose today or a future date.');
+                  setBookSuccess(null);
+                  return;
+                }
+                setBookError(null);
+                setIsSubmitting(true);
+                setBookSuccess(`Demo Confirmed: ${clampText(visitorName.trim(), 80)} with ${bookDentist} for ${bookTreatment} at ${bookBranch} on ${bookDate} (${bookSlot}).`);
+                setTimeout(() => setIsSubmitting(false), 350);
               }}
               style={{ display: 'flex', flexDirection: 'column', gap: 12 }}
             >
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 10 }}>
-                <select value={bookBranch} onChange={(e) => setBookBranch(e.target.value)} style={{ padding: '9px 10px', borderRadius: 8, border: `1px solid ${cfg.theme.border}` }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 210px), 1fr))', gap: 10 }}>
+                <select aria-label="Branch" value={bookBranch} onChange={(e) => setBookBranch(e.target.value)} style={{ padding: '9px 10px', borderRadius: 8, border: `1px solid ${cfg.theme.border}` }}>
                   {cfg.branches.map((b) => <option key={b.name} value={b.name}>{b.name}</option>)}
                 </select>
-                <select value={bookTreatment} onChange={(e) => setBookTreatment(e.target.value)} style={{ padding: '9px 10px', borderRadius: 8, border: `1px solid ${cfg.theme.border}` }}>
+                <select aria-label="Treatment" value={bookTreatment} onChange={(e) => setBookTreatment(e.target.value)} style={{ padding: '9px 10px', borderRadius: 8, border: `1px solid ${cfg.theme.border}` }}>
                   {cfg.treatments.map((t) => <option key={t.id} value={t.name}>{t.name}</option>)}
                   {bookTreatment.startsWith('Estimated Plan') && <option value={bookTreatment}>{bookTreatment}</option>}
                 </select>
-                <select value={bookDentist} onChange={(e) => setBookDentist(e.target.value)} style={{ padding: '9px 10px', borderRadius: 8, border: `1px solid ${cfg.theme.border}` }}>
+                <select aria-label="Dentist" value={bookDentist} onChange={(e) => setBookDentist(e.target.value)} style={{ padding: '9px 10px', borderRadius: 8, border: `1px solid ${cfg.theme.border}` }}>
                   {cfg.dentists.map((d) => <option key={d.id} value={d.name}>{d.name}</option>)}
                 </select>
-                <input type="date" value={bookDate} onChange={(e) => setBookDate(e.target.value)} style={{ padding: '9px 10px', borderRadius: 8, border: `1px solid ${cfg.theme.border}` }} />
+                <input type="date" aria-label="Preferred Date" min={getTodayIso()} value={bookDate} onChange={(e) => setBookDate(e.target.value)} style={{ padding: '9px 10px', borderRadius: 8, border: `1px solid ${cfg.theme.border}` }} />
               </div>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                 {['09:30 AM', '10:30 AM', '12:30 PM', '04:00 PM', '06:00 PM'].map((s) => (
                   <button key={s} type="button" onClick={() => setBookSlot(s)} style={{ padding: '7px 12px', borderRadius: 8, border: bookSlot === s ? `2px solid ${cfg.theme.primary}` : `1px solid ${cfg.theme.border}`, background: cfg.theme.surface, fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer' }}>{s}</button>
                 ))}
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 10 }}>
-                <input type="text" placeholder="Sample Visitor Name" value={visitorName} onChange={(e) => setVisitorName(e.target.value)} style={{ padding: '9px 10px', borderRadius: 8, border: `1px solid ${cfg.theme.border}` }} />
-                <input type="tel" placeholder="Demo Mobile" value={visitorPhone} onChange={(e) => setVisitorPhone(e.target.value)} style={{ padding: '9px 10px', borderRadius: 8, border: `1px solid ${cfg.theme.border}` }} />
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 210px), 1fr))', gap: 10 }}>
+                <input type="text" maxLength={80} aria-label="Sample Visitor Name" placeholder="Sample Visitor Name" value={visitorName} onChange={(e) => setVisitorName(e.target.value)} style={{ padding: '9px 10px', borderRadius: 8, border: `1px solid ${cfg.theme.border}` }} />
+                <input type="tel" maxLength={15} aria-label="Demo Mobile" placeholder="Demo Mobile" value={visitorPhone} onChange={(e) => setVisitorPhone(e.target.value)} style={{ padding: '9px 10px', borderRadius: 8, border: `1px solid ${cfg.theme.border}` }} />
               </div>
-              <button type="submit" style={{ alignSelf: 'flex-start', background: cfg.theme.primary, color: '#FFFFFF', border: 'none', borderRadius: 8, padding: '10px 18px', fontWeight: 700, cursor: 'pointer' }}>Confirm Demo Chair</button>
-              {bookSuccess && <div style={{ background: '#ECFDF5', color: '#065F46', padding: 10, borderRadius: 8, fontWeight: 700, fontSize: '0.84rem' }}>{bookSuccess}</div>}
+              <button type="submit" disabled={isSubmitting} style={{ alignSelf: 'flex-start', background: cfg.theme.primary, color: '#FFFFFF', border: 'none', borderRadius: 8, padding: '10px 18px', fontWeight: 700, cursor: isSubmitting ? 'wait' : 'pointer', opacity: isSubmitting ? 0.75 : 1 }}>Confirm Demo Chair</button>
+              {bookError && <div role="alert" style={{ color: '#DC2626', fontWeight: 700, fontSize: '0.84rem' }}>{bookError}</div>}
+              {bookSuccess && <div role="status" style={{ background: '#ECFDF5', color: '#065F46', padding: 10, borderRadius: 8, fontWeight: 700, fontSize: '0.84rem' }}>{bookSuccess}</div>}
             </form>
           </div>
         );
@@ -809,9 +837,9 @@ export const DentalSuiteTemplate: React.FC<DentalSuiteTemplateProps> = ({ doc, c
             <h1 style={{ fontFamily: cfg.theme.headingFont, margin: 0 }}>Smile Gallery — Sample Transformations</h1>
             <div style={{ ...cardStyle, padding: 20 }}>
               <div style={{ position: 'relative', width: '100%', maxWidth: 720, height: 300, borderRadius: 12, overflow: 'hidden', border: `1px solid ${cfg.theme.border}`, margin: '0 auto' }}>
-                <img src={cfg.images.smileAfter} alt="After Smile Sample" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
-                <div style={{ position: 'absolute', inset: 0, width: `${sliderPct}%`, overflow: 'hidden' }}>
-                  <img src={cfg.images.smileBefore} alt="Before Smile Sample" style={{ width: 720, maxWidth: 'none', height: '100%', objectFit: 'cover' }} />
+                <img src={cfg.images.smileAfter} alt="After Smile Sample" loading="lazy" decoding="async" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+                <div style={{ position: 'absolute', inset: 0, clipPath: `inset(0 ${100 - sliderPct}% 0 0)` }}>
+                  <img src={cfg.images.smileBefore} alt="Before Smile Sample" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
               </div>
               <div style={{ textAlign: 'center', marginTop: 12 }}>

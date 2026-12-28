@@ -49,7 +49,7 @@ export const DENTAL_IMAGES: Record<DentalTemplateId, DentalImageSet> = {
     trtImplants: 'https://upload.wikimedia.org/wikipedia/commons/1/14/Disc_with_dental_implants_made_with_WorkNC.jpg',
     trtAligners: '/images/dental/t1-trtAligners.svg',
     trtWhitening: 'https://live.staticflickr.com/65535/48001506898_e3e3483f13_b.jpg',
-    doc1: 'https://upload.wikimedia.org/wikipedia/commons/1/15/DDShenomichi.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original',
+    doc1: 'https://live.staticflickr.com/2216/2178142553_58ea6bce3a_b.jpg',
     doc2: 'https://live.staticflickr.com/2033/2178140343_790399292b_b.jpg',
     doc3: '/images/dental/t1-doc3.svg',
     doc4: '/images/dental/t1-doc4.svg',
@@ -63,7 +63,7 @@ export const DENTAL_IMAGES: Record<DentalTemplateId, DentalImageSet> = {
 
   'dental-clinic-dashboard': {
     building: '/images/dental/t2-building.svg',
-    reception: 'https://upload.wikimedia.org/wikipedia/commons/2/2d/Mays_clinic_reception.JPG',
+    reception: 'https://live.staticflickr.com/8522/8580406437_6bb572bc39_b.jpg',
     waitingArea: 'https://live.staticflickr.com/2327/1664942102_2ba574525d_b.jpg',
     dentalChair: 'https://live.staticflickr.com/3215/3041521203_c048cac542_b.jpg',
     equipment: '/images/dental/t2-equipment.svg',

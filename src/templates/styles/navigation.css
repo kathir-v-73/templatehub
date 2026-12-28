@@ -22,9 +22,12 @@
   gap: 10px;
   font-family: var(--th-font-heading);
   font-weight: 800;
-  font-size: 1.12rem;
+  font-size: 1.04rem;
+  line-height: 1.2;
   color: var(--th-text);
-  white-space: nowrap;
+  white-space: normal;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .th-brand-mark {

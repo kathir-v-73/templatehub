@@ -1,24 +1,25 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { TemplateDocument, TemplateSection } from '../types/template';
 import { SelectedElement, ViewportMode } from '../types/editor';
 import { ensureGoogleFontsLoaded } from '../engine/fontLoader';
 import { STUDIO_ANIMATIONS } from '../data/studioPresets';
 import { NavigationShell } from './NavigationShell';
 import { SectionRenderer } from './sections/SectionRenderer';
-import { ApexMedicalCenterTemplate } from './apexMedical/ApexMedicalCenterTemplate';
-import { SuryaMedDashboardTemplate } from './suryaMed/SuryaMedDashboardTemplate';
-import { HospitalSuiteTemplate } from './hospitalSuite/HospitalSuiteTemplate';
-import { DentalSuiteTemplate } from './dentalSuite/DentalSuiteTemplate';
-import { DentalTemplateId } from './dentalSuite/dentalImages';
-import { PharmacySuiteTemplate } from './pharmacySuite/PharmacySuiteTemplate';
-import { PharmacyTemplateId } from './pharmacySuite/pharmacyData';
-import { LabSuiteTemplate } from './labSuite/LabSuiteTemplate';
-import { LabTemplateId } from './labSuite/labData';
-import { TelemedSuiteTemplate } from './telemedSuite/TelemedSuiteTemplate';
-import { TelemedTemplateId } from './telemedSuite/telemedData';
-import { FashionTemplate } from './fashion/FashionTemplate';
-import { ManufacturingTemplate } from './manufacturing/ManufacturingTemplate';
-import { UniversalSiteTemplate } from './studio/UniversalSiteTemplate';
+import type { DentalTemplateId } from './dentalSuite/dentalImages';
+import type { PharmacyTemplateId } from './pharmacySuite/pharmacyData';
+import type { LabTemplateId } from './labSuite/labData';
+import type { TelemedTemplateId } from './telemedSuite/telemedData';
+
+const ApexMedicalCenterTemplate = lazy(() => import('./apexMedical/ApexMedicalCenterTemplate').then((m) => ({ default: m.ApexMedicalCenterTemplate })));
+const SuryaMedDashboardTemplate = lazy(() => import('./suryaMed/SuryaMedDashboardTemplate').then((m) => ({ default: m.SuryaMedDashboardTemplate })));
+const HospitalSuiteTemplate = lazy(() => import('./hospitalSuite/HospitalSuiteTemplate').then((m) => ({ default: m.HospitalSuiteTemplate })));
+const DentalSuiteTemplate = lazy(() => import('./dentalSuite/DentalSuiteTemplate').then((m) => ({ default: m.DentalSuiteTemplate })));
+const PharmacySuiteTemplate = lazy(() => import('./pharmacySuite/PharmacySuiteTemplate').then((m) => ({ default: m.PharmacySuiteTemplate })));
+const LabSuiteTemplate = lazy(() => import('./labSuite/LabSuiteTemplate').then((m) => ({ default: m.LabSuiteTemplate })));
+const TelemedSuiteTemplate = lazy(() => import('./telemedSuite/TelemedSuiteTemplate').then((m) => ({ default: m.TelemedSuiteTemplate })));
+const FashionTemplate = lazy(() => import('./fashion/FashionTemplate').then((m) => ({ default: m.FashionTemplate })));
+const ManufacturingTemplate = lazy(() => import('./manufacturing/ManufacturingTemplate').then((m) => ({ default: m.ManufacturingTemplate })));
+const UniversalSiteTemplate = lazy(() => import('./studio/UniversalSiteTemplate').then((m) => ({ default: m.UniversalSiteTemplate })));
 
 import './styles/base.css';
 import './styles/animations.css';
@@ -183,6 +184,7 @@ export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
       {doc.customCss && (
         <style>{`#${scopeId} { ${doc.customCss} }`}</style>
       )}
+      <Suspense fallback={<div style={{ padding: '48px 24px', textAlign: 'center', fontFamily: 'sans-serif', opacity: 0.75 }}>Loading template workspace...</div>}>
       {doc.id === 'hospital-corporate' ? (
         <ApexMedicalCenterTemplate doc={doc} />
       ) : doc.id === 'hospital-dashboard' ? (
@@ -261,6 +263,7 @@ export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
           ))}
         </NavigationShell>
       )}
+      </Suspense>
     </div>
   );
 };

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { TemplateDocument } from '../../types/template';
 import { NavigationShell } from '../NavigationShell';
+import { clampText, getTodayIso, isNotPastDate, isValidPhone, usePersistedTemplatePage } from '../shared/templateUtils';
 import { LAB_CHAINS, LabPageId, LabTemplateId, LabTestItem } from './labData';
 import { LAB_IMAGES } from './labImages';
 
@@ -27,13 +28,20 @@ const NAV_MAP: Record<string, LabPageId> = {
   faq: 'help',
 };
 
+const LAB_PAGES: readonly LabPageId[] = [
+  'home', 'tests', 'test-detail', 'packages', 'book-collection', 'upload-rx',
+  'cart-payment', 'track-booking', 'reports', 'branches', 'about', 'help',
+];
+
 export const LabSuiteTemplate: React.FC<LabSuiteTemplateProps> = ({ doc, chainId }) => {
   const cfg = LAB_CHAINS[chainId];
   const imgs = LAB_IMAGES[chainId];
 
-  const [page, setPage] = useState<LabPageId>('home');
+  const [page, setPage] = usePersistedTemplatePage<LabPageId>(doc.id, 'home', LAB_PAGES);
   const [selectedTestId, setSelectedTestId] = useState<string>(cfg.tests[0].id);
   const [searchQuery, setSearchQuery] = useState('');
+  const [bookingError, setBookingError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Shared Cart & Booking state
   const [cart, setCart] = useState<{ name: string; priceInr: number; qty: number }[]>([
@@ -507,28 +515,49 @@ export const LabSuiteTemplate: React.FC<LabSuiteTemplateProps> = ({ doc, chainId
                 <button key={m} type="button" onClick={() => setVisitMode(m)} style={{ padding: '9px 16px', borderRadius: 8, border: `1px solid ${cfg.theme.border}`, background: visitMode === m ? cfg.theme.primary : cfg.theme.bg, color: visitMode === m ? '#FFFFFF' : cfg.theme.text, fontWeight: 700, cursor: 'pointer' }}>{m}</button>
               ))}
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 10, marginBottom: 12 }}>
-              <input type="date" value={visitDate} onChange={(e) => setVisitDate(e.target.value)} style={{ padding: '9px 10px', borderRadius: 8, border: `1px solid ${cfg.theme.border}`, color: '#0F172A' }} />
-              <select value={visitSlot} onChange={(e) => setVisitSlot(e.target.value)} style={{ padding: '9px 10px', borderRadius: 8, border: `1px solid ${cfg.theme.border}`, color: '#0F172A' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 210px), 1fr))', gap: 10, marginBottom: 12 }}>
+              <input type="date" aria-label="Preferred Collection Date" min={getTodayIso()} value={visitDate} onChange={(e) => setVisitDate(e.target.value)} style={{ padding: '9px 10px', borderRadius: 8, border: `1px solid ${cfg.theme.border}`, color: '#0F172A' }} />
+              <select aria-label="Time Slot" value={visitSlot} onChange={(e) => setVisitSlot(e.target.value)} style={{ padding: '9px 10px', borderRadius: 8, border: `1px solid ${cfg.theme.border}`, color: '#0F172A' }}>
                 <option>06:30 AM – 07:30 AM</option>
                 <option>08:00 AM – 09:00 AM</option>
                 <option>10:30 AM – 11:30 AM</option>
               </select>
-              <input type="text" placeholder="Sample Visitor Name" value={visitorName} onChange={(e) => setVisitorName(e.target.value)} style={{ padding: '9px 10px', borderRadius: 8, border: `1px solid ${cfg.theme.border}`, color: '#0F172A' }} />
-              <input type="tel" placeholder="Demo Mobile" value={visitorPhone} onChange={(e) => setVisitorPhone(e.target.value)} style={{ padding: '9px 10px', borderRadius: 8, border: `1px solid ${cfg.theme.border}`, color: '#0F172A' }} />
+              <input type="text" maxLength={80} aria-label="Sample Visitor Name" placeholder="Sample Visitor Name" value={visitorName} onChange={(e) => setVisitorName(e.target.value)} style={{ padding: '9px 10px', borderRadius: 8, border: `1px solid ${cfg.theme.border}`, color: '#0F172A' }} />
+              <input type="tel" maxLength={15} aria-label="Demo Mobile" placeholder="Demo Mobile" value={visitorPhone} onChange={(e) => setVisitorPhone(e.target.value)} style={{ padding: '9px 10px', borderRadius: 8, border: `1px solid ${cfg.theme.border}`, color: '#0F172A' }} />
             </div>
             <button
               type="button"
+              disabled={isSubmitting}
               onClick={() => {
+                if (isSubmitting) return;
+                if (!visitorName.trim()) {
+                  setBookingError('Please enter a sample visitor name.');
+                  setBookingConfirmed(null);
+                  return;
+                }
+                if (!isValidPhone(visitorPhone)) {
+                  setBookingError('Please enter a valid 8–15 digit demo mobile number.');
+                  setBookingConfirmed(null);
+                  return;
+                }
+                if (!isNotPastDate(visitDate)) {
+                  setBookingError('Please choose today or a future date for collection.');
+                  setBookingConfirmed(null);
+                  return;
+                }
+                setBookingError(null);
+                setIsSubmitting(true);
                 const nextId = `LAB-DEMO-${Math.floor(1000 + Math.random() * 9000)}`;
                 setBookingId(nextId);
-                setBookingConfirmed(`Demo ${visitMode} Scheduled (${nextId}) for ${visitorName || 'Demo Visitor'} on ${visitDate} (${visitSlot}).`);
+                setBookingConfirmed(`Demo ${visitMode} Scheduled (${nextId}) for ${clampText(visitorName.trim(), 80)} on ${visitDate} (${visitSlot}).`);
+                setTimeout(() => setIsSubmitting(false), 350);
               }}
-              style={{ background: cfg.theme.primary, color: '#FFFFFF', border: 'none', borderRadius: 8, padding: '10px 18px', fontWeight: 700, cursor: 'pointer' }}
+              style={{ background: cfg.theme.primary, color: '#FFFFFF', border: 'none', borderRadius: 8, padding: '10px 18px', fontWeight: 700, cursor: isSubmitting ? 'wait' : 'pointer', opacity: isSubmitting ? 0.75 : 1 }}
             >
               Confirm {visitMode} Slot (Demo)
             </button>
-            {bookingConfirmed && <div style={{ marginTop: 12, background: '#ECFDF5', color: '#065F46', padding: 10, borderRadius: 8, fontWeight: 700, fontSize: '0.84rem' }}>{bookingConfirmed}</div>}
+            {bookingError && <div role="alert" style={{ marginTop: 12, color: '#DC2626', fontWeight: 700, fontSize: '0.84rem' }}>{bookingError}</div>}
+            {bookingConfirmed && <div role="status" style={{ marginTop: 12, background: '#ECFDF5', color: '#065F46', padding: 10, borderRadius: 8, fontWeight: 700, fontSize: '0.84rem' }}>{bookingConfirmed}</div>}
           </div>
         );
 
@@ -712,7 +741,7 @@ export const LabSuiteTemplate: React.FC<LabSuiteTemplateProps> = ({ doc, chainId
         </footer>
 
         {waModalOpen && (
-          <div style={{ position: 'fixed', inset: 0, background: 'rgba(15,23,42,0.65)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 60, padding: 16 }}>
+          <div role="dialog" aria-modal="true" aria-label={cfg.whatsappLabel} style={{ position: 'fixed', inset: 0, background: 'rgba(15,23,42,0.65)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 60, padding: 16 }}>
             <div style={{ background: '#FFFFFF', color: '#0F172A', borderRadius: 14, padding: 22, maxWidth: 400, width: '100%' }}>
               <h2 style={{ margin: '0 0 8px', fontSize: '1.15rem' }}>{cfg.whatsappLabel}</h2>
               <p style={{ fontSize: '0.82rem', color: '#475569' }}>Simulated WhatsApp home collection desk — collects no real patient details.</p>

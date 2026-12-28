@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { TemplateDocument } from '../../types/template';
 import { NavigationShell } from '../NavigationShell';
+import { usePersistedTemplatePage } from '../shared/templateUtils';
 import { SuryaShell } from './SuryaShell';
 import { SuryaPageId } from './suryaData';
 import { SURYA_I18N, SuryaLang } from './suryaI18n';
@@ -44,8 +45,13 @@ const NAV_TO_PAGE: Record<string, SuryaPageId> = {
   emergency: 'emergency',
 };
 
+const SURYA_PAGES: readonly SuryaPageId[] = [
+  'home', 'about', 'specialties', 'specialty-detail', 'doctors', 'doctor-profile',
+  'appointments', 'video-consult', 'packages', 'portal', 'international', 'emergency',
+];
+
 export const SuryaMedDashboardTemplate: React.FC<SuryaMedDashboardTemplateProps> = ({ doc }) => {
-  const [page, setPage] = useState<SuryaPageId>('home');
+  const [page, setPage] = usePersistedTemplatePage<SuryaPageId>(doc.id, 'home', SURYA_PAGES);
   const [selectedId, setSelectedId] = useState<string | undefined>(undefined);
   const [lang, setLang] = useState<SuryaLang>(() => {
     try {

@@ -28,7 +28,7 @@ export interface SuiteDoctor {
   timings: string;
   feeInr: string;
   rating: number;
-  photo: string;
+  photo: string | null;
   availability: AvailabilityFilter;
   visitTypes: VisitType[];
   slots: string[];
@@ -39,7 +39,7 @@ export interface SuiteSpecialty {
   id: string;
   name: string;
   tagline: string;
-  image: string;
+  image: string | null;
   conditions: string[];
   treatments: string[];
   faqs: { q: string; a: string }[];
@@ -81,7 +81,7 @@ export interface HospitalSuiteConfig {
   specialties: SuiteSpecialty[];
   doctors: SuiteDoctor[];
   packages: SuitePackage[];
-  stories: { patient: string; dept: string; quote: string; photo: string }[];
+  stories: { patient: string; dept: string; quote: string; photo: string | null }[];
   locations: { name: string; address: string; phone: string; beds: string }[];
 }
 

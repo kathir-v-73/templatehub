@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { clampText, getTodayIso, isNotPastDate } from '../../shared/templateUtils';
 import {
   APEX_DEFAULT_APPOINTMENTS,
   APEX_DEPARTMENTS,
@@ -45,6 +46,7 @@ export const ApexCareAndPortal: React.FC<ApexCareAndPortalProps> = ({ page, payl
   const [apptName, setApptName] = useState('');
   const [apptReason, setApptReason] = useState('');
   const [apptMsg, setApptMsg] = useState('');
+  const [apptError, setApptError] = useState('');
 
   // Video Consult state
   const [videoJoined, setVideoJoined] = useState(false);
@@ -88,6 +90,17 @@ export const ApexCareAndPortal: React.FC<ApexCareAndPortalProps> = ({ page, payl
             <form
               onSubmit={(e) => {
                 e.preventDefault();
+                if (!apptName.trim()) {
+                  setApptError('Please enter a sample visitor name.');
+                  setApptMsg('');
+                  return;
+                }
+                if (!isNotPastDate(apptDate)) {
+                  setApptError('Please select today or a future date for demo scheduling.');
+                  setApptMsg('');
+                  return;
+                }
+                setApptError('');
                 const doc = APEX_DOCTORS.find((d) => d.id === apptDocId) || APEX_DOCTORS[0];
                 const next: ApexAppointment = {
                   id: `APT-${Math.floor(1000 + Math.random() * 8999)}`,
@@ -97,8 +110,8 @@ export const ApexCareAndPortal: React.FC<ApexCareAndPortalProps> = ({ page, payl
                   date: apptDate,
                   time: apptSlot,
                   visitType: 'In-Person',
-                  patientName: apptName || 'Sample Patient',
-                  reason: apptReason || 'OPD Consultation',
+                  patientName: clampText(apptName.trim(), 80),
+                  reason: clampText(apptReason.trim(), 200) || 'OPD Consultation',
                   status: 'Confirmed',
                 };
                 saveAppts([next, ...appointments]);
@@ -108,22 +121,23 @@ export const ApexCareAndPortal: React.FC<ApexCareAndPortalProps> = ({ page, payl
               style={{ display: 'flex', flexDirection: 'column', gap: 12 }}
             >
               <h1 style={{ fontSize: '1.65rem', fontWeight: 800 }}>Book OPD Appointment</h1>
-              <select className="th-select" value={apptDept} onChange={(e) => setApptDept(e.target.value)}>
+              <select className="th-select" value={apptDept} onChange={(e) => setApptDept(e.target.value)} aria-label="Department">
                 {APEX_DEPARTMENTS.map((d) => <option key={d.id} value={d.name}>{d.name}</option>)}
               </select>
-              <select className="th-select" value={apptDocId} onChange={(e) => setApptDocId(e.target.value)}>
+              <select className="th-select" value={apptDocId} onChange={(e) => setApptDocId(e.target.value)} aria-label="Doctor">
                 {APEX_DOCTORS.map((d) => <option key={d.id} value={d.id}>{d.name} ({d.specialty})</option>)}
               </select>
               <div className="th-grid-2" style={{ gap: 10 }}>
-                <input type="date" className="th-input" value={apptDate} onChange={(e) => setApptDate(e.target.value)} required />
-                <select className="th-select" value={apptSlot} onChange={(e) => setApptSlot(e.target.value)}>
+                <input type="date" min={getTodayIso()} className="th-input" value={apptDate} onChange={(e) => setApptDate(e.target.value)} required aria-label="Preferred Date" />
+                <select className="th-select" value={apptSlot} onChange={(e) => setApptSlot(e.target.value)} aria-label="Time Slot">
                   {['09:30 AM', '10:00 AM', '11:30 AM', '02:30 PM', '04:15 PM'].map((s) => <option key={s}>{s}</option>)}
                 </select>
               </div>
-              <input className="th-input" placeholder="Sample Patient Name" value={apptName} onChange={(e) => setApptName(e.target.value)} required />
-              <input className="th-input" placeholder="Reason for Visit (Demo)" value={apptReason} onChange={(e) => setApptReason(e.target.value)} required />
+              <input className="th-input" maxLength={80} placeholder="Sample Patient Name" value={apptName} onChange={(e) => setApptName(e.target.value)} required aria-label="Sample Patient Name" />
+              <input className="th-input" maxLength={200} placeholder="Reason for Visit (Demo)" value={apptReason} onChange={(e) => setApptReason(e.target.value)} required aria-label="Reason for Visit" />
               <button type="submit" className="th-btn th-btn-primary">Confirm Appointment (Demo)</button>
-              {apptMsg && <div style={{ color: 'var(--th-primary)', fontWeight: 700, fontSize: '0.86rem' }}>✓ {apptMsg}</div>}
+              {apptError && <div role="alert" style={{ color: '#dc2626', fontWeight: 700, fontSize: '0.86rem' }}>{apptError}</div>}
+              {apptMsg && <div role="status" style={{ color: 'var(--th-primary)', fontWeight: 700, fontSize: '0.86rem' }}>✓ {apptMsg}</div>}
             </form>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>

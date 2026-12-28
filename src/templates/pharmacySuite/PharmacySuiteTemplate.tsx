@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { TemplateDocument } from '../../types/template';
 import { NavigationShell } from '../NavigationShell';
+import { usePersistedTemplatePage } from '../shared/templateUtils';
 import {
   PHARMACY_CHAINS,
   PharmacyImageSlots,
@@ -39,11 +40,16 @@ interface CartItem {
   unitPriceInr: number;
 }
 
+const PHARMACY_PAGES: readonly PharmacyPageId[] = [
+  'home', 'categories', 'products', 'product-detail', 'upload-rx', 'cart', 'checkout',
+  'tracking', 'account', 'lab-tests', 'consult', 'offers', 'stores', 'help',
+];
+
 export const PharmacySuiteTemplate: React.FC<PharmacySuiteTemplateProps> = ({ doc, chainId }) => {
   const cfg = PHARMACY_CHAINS[chainId];
   const imgs: PharmacyImageSlots = PHARMACY_IMAGES[chainId];
 
-  const [page, setPage] = useState<PharmacyPageId>('home');
+  const [page, setPage] = usePersistedTemplatePage<PharmacyPageId>(doc.id, 'home', PHARMACY_PAGES);
   const [selectedProdId, setSelectedProdId] = useState<string>(cfg.products[0].id);
   const [selectedCat, setSelectedCat] = useState<string>('All');
   const [rxFilter, setRxFilter] = useState<'All' | 'Rx' | 'OTC'>('All');
@@ -542,7 +548,15 @@ export const PharmacySuiteTemplate: React.FC<PharmacySuiteTemplateProps> = ({ do
                 </select>
               </div>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 16 }}>
+            {filteredProducts.length === 0 ? (
+              <div style={{ ...cardStyle, padding: 24, textAlign: 'center' }}>
+                <p style={{ margin: '0 0 10px', fontWeight: 700 }}>No medicines match this filter or search.</p>
+                <button type="button" onClick={() => { setSelectedCat('All'); setRxFilter('All'); setSearchQuery(''); }} style={{ background: cfg.theme.primary, color: '#FFFFFF', border: 'none', borderRadius: 8, padding: '8px 14px', fontWeight: 700, cursor: 'pointer' }}>
+                  Reset Filters
+                </button>
+              </div>
+            ) : (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))', gap: 16 }}>
               {filteredProducts.map((p) => (
                 <div key={p.id} style={{ ...cardStyle, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
                   {renderSlotMedia(imgs[p.imageKey], p.name, 160)}
@@ -563,6 +577,7 @@ export const PharmacySuiteTemplate: React.FC<PharmacySuiteTemplateProps> = ({ do
                 </div>
               ))}
             </div>
+            )}
           </div>
         );
 

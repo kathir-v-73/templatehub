@@ -11,7 +11,7 @@ export const T2_IMAGES = {
   diagnosticLab: 'https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=1000&q=80',
   ambulance: 'https://images.unsplash.com/photo-1612531386530-97286d97c2d2?auto=format&fit=crop&w=1000&q=80',
   nursingCare: 'https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1000&q=80',
-  patientStory1: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80',
+  patientStory1: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/20260804_xl_1304-Nachsorgeklinik_am_Straussee%2C_Jenseits_des_Sees%2C_Strausberg.jpg/960px-20260804_xl_1304-Nachsorgeklinik_am_Straussee%2C_Jenseits_des_Sees%2C_Strausberg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
   patientStory2: 'https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=900&q=80',
   videoConsult: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1000&q=80',
   internationalDesk: 'https://images.unsplash.com/photo-1519494080410-f9aa76cb4283?auto=format&fit=crop&w=1000&q=80',

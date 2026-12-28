@@ -267,3 +267,25 @@ Primary Branch: `main`
   - `src/templates/telemedSuite/telemedImages.ts` (`8` unique HTTP-200 Wikimedia Commons images; `0` cross-domain/template duplicates, `0` broken)
   - `src/templates/telemedSuite/TelemedSuiteTemplate.tsx`
   - `src/templates/TemplateRenderer.tsx` (routed `domainId === 'telemedicine'` to `TelemedSuiteTemplate`)
+
+---
+
+## Release 20 — Full 25-Template Healthcare Audit, Zero-Duplicate Image Cleanup, Code Splitting & Browser QA
+- **Problem Solved:** Performed an end-to-end engineering, developer, and adversarial QA audit across all 25 healthcare templates (`hospital-*`, `dental-clinic-*`, `pharmacy-*`, `diagnostic-lab-*`, `telemedicine-*`):
+  1. **Zero-Duplicate & Broken Image Remediation:** Eliminated `66` duplicate image assignments across the initial `278` healthcare image entries (primarily in `T2_IMAGES`, `T3_IMAGES`, `T4_IMAGES`, and `T5_IMAGES`), replaced `2` HTTP-429 rate-limited Wikimedia links in `dentalImages.ts` with verified Flickr photos, cached `public/images/hospital/t3-doc3.jpg`, and left unfilled slots explicitly `null` (`renderMedia` descriptive cards) to reach **`239` unique assets with `0` canonical duplicates and `0` broken HTTP links**.
+  2. **Dental SVG XML Escaping Fix:** Escaped raw unescaped `&` characters (`&amp;`) across `20` local SVG files (`public/images/dental/t*-equipment.svg`, `t*-smileBefore.svg`, `t*-smileAfter.svg`, `t*-trtAligners.svg`) that failed strict browser XML parsing despite HTTP 200.
+  3. **Bundle & Lazy Code Splitting:** Added `React.lazy` + `<Suspense>` in `src/templates/TemplateRenderer.tsx`, shrinking the main JS bundle from `1,300.66 kB` (`352.09 kB` gzip) to `716.66 kB` (`214.51 kB` gzip) with on-demand lazy suite chunks (`44.26 kB`–`76.00 kB`).
+  4. **Validation, Navigation Persistence, Double-Click & Responsive Fixes:** Added shared `src/templates/shared/templateUtils.ts` (`usePersistedTemplatePage` supporting `#p=<pageId>` URL hash + `sessionStorage` + `popstate`/`hashchange`, `getTodayIso`, `isNotPastDate`, `isValidPhone`, `isValidEmail`, `clampText`); added strict empty/phone/past-date validation, `isSubmitting` double-click guards, empty-state Reset Filters, and `role="dialog" aria-modal="true"` modals; fixed the Dental Before/After slider horizontal overflow (`clipPath` instead of fractional inner width); and fixed `.th-brand` wrapping (`white-space: normal; overflow-wrap: anywhere;`) in `src/templates/styles/navigation.css` for multi-line Tamil/Hindi titles on desktop & 360px mobile.
+  5. **Security Audit:** Verified 0 exposed API keys or private secrets across `src/**/*.ts` and `src/**/*.tsx`.
+- **Files Added / Changed:**
+  - `src/templates/shared/templateUtils.ts` (added)
+  - `public/images/hospital/t3-doc3.jpg` (added)
+  - `public/images/dental/t*-equipment.svg`, `t*-smileBefore.svg`, `t*-smileAfter.svg`, `t*-trtAligners.svg` (20 SVGs XML-escaped)
+  - `src/templates/TemplateRenderer.tsx`, `src/templates/styles/navigation.css`
+  - `src/templates/suryaMed/suryaImages.ts`, `SuryaMedDashboardTemplate.tsx`, `pages/SuryaCareAndPortal.tsx`
+  - `src/templates/apexMedical/ApexMedicalCenterTemplate.tsx`, `pages/ApexCareAndPortal.tsx`
+  - `src/templates/hospitalSuite/hospitalSuiteImages.ts`, `hospitalSuiteData.ts`, `HospitalSuiteTemplate.tsx`
+  - `src/templates/dentalSuite/dentalImages.ts`, `DentalSuiteTemplate.tsx`
+  - `src/templates/pharmacySuite/PharmacySuiteTemplate.tsx`
+  - `src/templates/labSuite/LabSuiteTemplate.tsx`
+  - `src/templates/telemedSuite/TelemedSuiteTemplate.tsx`

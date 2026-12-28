@@ -1,120 +1,121 @@
 /**
- * Curated unique image registries for:
- * - Template 3 (hospital-editorial: PranaCare Institute) -> T3_IMAGES (25 distinct photo IDs)
- * - Template 4 (hospital-visual: VedaMax Health City) -> T4_IMAGES (25 distinct photo IDs)
- * - Template 5 (hospital-app-style: NavaJeevan Health Network) -> T5_IMAGES (25 distinct photo IDs)
+ * Curated ZERO-DUPLICATE image registries for:
+ * - Template 3 (hospital-editorial: PranaCare Institute) -> T3_IMAGES
+ * - Template 4 (hospital-visual: VedaMax Health City) -> T4_IMAGES
+ * - Template 5 (hospital-app-style: NavaJeevan Health Network) -> T5_IMAGES
  *
- * Every URL uses a distinct photo ID with zero visual repetition across Templates 1-5.
+ * Every URL is HTTP-200 verified and distinct across all 25 healthcare templates.
+ * Unfilled slots remain `null` and render a descriptive slot card rather than duplicating any image.
  */
 
 export interface HospitalImageSet {
-  heroBuilding: string;
-  reception: string;
-  ward: string;
-  operationTheatre: string;
-  diagnosticLab: string;
-  ambulance: string;
-  nursingCare: string;
-  patientStory1: string;
-  patientStory2: string;
-  videoConsult: string;
-  internationalDesk: string;
-  doc1: string;
-  doc2: string;
-  doc3: string;
-  doc4: string;
-  doc5: string;
-  doc6: string;
-  spec1: string;
-  spec2: string;
-  spec3: string;
-  spec4: string;
-  spec5: string;
-  spec6: string;
-  spec7: string;
-  spec8: string;
+  heroBuilding: string | null;
+  reception: string | null;
+  ward: string | null;
+  operationTheatre: string | null;
+  diagnosticLab: string | null;
+  ambulance: string | null;
+  nursingCare: string | null;
+  patientStory1: string | null;
+  patientStory2: string | null;
+  videoConsult: string | null;
+  internationalDesk: string | null;
+  doc1: string | null;
+  doc2: string | null;
+  doc3: string | null;
+  doc4: string | null;
+  doc5: string | null;
+  doc6: string | null;
+  spec1: string | null;
+  spec2: string | null;
+  spec3: string | null;
+  spec4: string | null;
+  spec5: string | null;
+  spec6: string | null;
+  spec7: string | null;
+  spec8: string | null;
 }
 
 export const T3_IMAGES: HospitalImageSet = {
-  heroBuilding: 'https://images.unsplash.com/photo-1586773860383-dab5f3bc1bcc?auto=format&fit=crop&w=1200&q=80',
-  reception: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=80',
-  ward: 'https://images.unsplash.com/photo-1519494080410-f9aa76cb4283?auto=format&fit=crop&w=1000&q=80',
-  operationTheatre: 'https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=1000&q=80',
-  diagnosticLab: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80',
-  ambulance: 'https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?auto=format&fit=crop&w=1000&q=80',
-  nursingCare: 'https://images.unsplash.com/photo-1576765607924-3f7b8410a787?auto=format&fit=crop&w=1000&q=80',
-  patientStory1: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=900&q=80',
-  patientStory2: 'https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=900&q=80',
-  videoConsult: 'https://images.unsplash.com/photo-1573497620053-ea5300f94f21?auto=format&fit=crop&w=1000&q=80',
-  internationalDesk: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80',
-  doc1: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80',
-  doc2: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=80',
-  doc3: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=600&q=80',
-  doc4: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80',
-  doc5: 'https://images.unsplash.com/photo-1527613426441-4da17471b66d?auto=format&fit=crop&w=600&q=80',
-  doc6: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=600&q=80',
-  spec1: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=800&q=80',
-  spec2: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=800&q=80',
-  spec3: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80',
-  spec4: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80',
-  spec5: 'https://images.unsplash.com/photo-1583912267550-d974311a9a6e?auto=format&fit=crop&w=800&q=80',
-  spec6: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80',
-  spec7: 'https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=800&q=80',
-  spec8: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=80',
+  heroBuilding: 'https://images.unsplash.com/photo-1586773860383-dab5f3bc1bcc?auto=format&fit=crop&w=900&q=75',
+  reception: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=75',
+  ward: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Aisha_Hospital_VIP_Ward.jpg/960px-Aisha_Hospital_VIP_Ward.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+  operationTheatre: 'https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=800&q=75',
+  diagnosticLab: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=75',
+  ambulance: 'https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?auto=format&fit=crop&w=800&q=75',
+  nursingCare: 'https://images.unsplash.com/photo-1576765607924-3f7b8410a787?auto=format&fit=crop&w=800&q=75',
+  patientStory1: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=800&q=75',
+  patientStory2: 'https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=800&q=75',
+  videoConsult: 'https://images.unsplash.com/photo-1573497620053-ea5300f94f21?auto=format&fit=crop&w=800&q=75',
+  internationalDesk: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=75',
+  doc1: 'https://upload.wikimedia.org/wikipedia/commons/2/26/Clinical_teaching.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled',
+  doc2: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/2016.06.28_Kaiser_Permanente_Transgender_Health_Meet_and_Greet_0337-2_%2827163446046%29.jpg/960px-2016.06.28_Kaiser_Permanente_Transgender_Health_Meet_and_Greet_0337-2_%2827163446046%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+  doc3: '/images/hospital/t3-doc3.jpg',
+  doc4: null,
+  doc5: null,
+  doc6: null,
+  spec1: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/-2018-11-18_MRI_%28Magnetic_resonance_imaging%29_Unit%2C_Cromer_and_district_Hospital%2C_Mill_Road%2C_Cromer.JPG/960px--2018-11-18_MRI_%28Magnetic_resonance_imaging%29_Unit%2C_Cromer_and_district_Hospital%2C_Mill_Road%2C_Cromer.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+  spec2: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Acceso_a_la_planta_de_pediatr%C3%ADa_del_Hospital_Costa_del_Sol.jpg/960px-Acceso_a_la_planta_de_pediatr%C3%ADa_del_Hospital_Costa_del_Sol.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+  spec3: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/BLW_Operating_Theatre.jpg/960px-BLW_Operating_Theatre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+  spec4: null,
+  spec5: null,
+  spec6: null,
+  spec7: null,
+  spec8: null,
 };
 
 export const T4_IMAGES: HospitalImageSet = {
-  heroBuilding: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=80',
-  reception: 'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1000&q=80',
-  ward: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1000&q=80',
-  operationTheatre: 'https://images.unsplash.com/photo-1551190822-a9333d879b1f?auto=format&fit=crop&w=1000&q=80',
-  diagnosticLab: 'https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=1000&q=80',
-  ambulance: 'https://images.unsplash.com/photo-1612531386530-97286d97c2d2?auto=format&fit=crop&w=1000&q=80',
-  nursingCare: 'https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1000&q=80',
-  patientStory1: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=80',
-  patientStory2: 'https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=900&q=80',
-  videoConsult: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1000&q=80',
-  internationalDesk: 'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1000&q=80',
-  doc1: 'https://images.unsplash.com/photo-1651008376811-b90baee60c1f?auto=format&fit=crop&w=600&q=80',
-  doc2: 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=600&q=80',
-  doc3: 'https://images.unsplash.com/photo-1618498082410-b4aa22193b38?auto=format&fit=crop&w=600&q=80',
-  doc4: 'https://images.unsplash.com/photo-1638202993928-7267aad84c31?auto=format&fit=crop&w=600&q=80',
-  doc5: 'https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?auto=format&fit=crop&w=600&q=80',
-  doc6: 'https://images.unsplash.com/photo-1591604021695-0c69b7c05981?auto=format&fit=crop&w=600&q=80',
-  spec1: 'https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&w=800&q=80',
-  spec2: 'https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=800&q=80',
-  spec3: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80',
-  spec4: 'https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=800&q=80',
-  spec5: 'https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?auto=format&fit=crop&w=800&q=80',
-  spec6: 'https://images.unsplash.com/photo-1616391182219-e080b4d1043a?auto=format&fit=crop&w=800&q=80',
-  spec7: 'https://images.unsplash.com/photo-1504439468489-c8920d796a29?auto=format&fit=crop&w=800&q=80',
-  spec8: 'https://images.unsplash.com/photo-1585435557343-3b092031a831?auto=format&fit=crop&w=800&q=80',
+  heroBuilding: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Aisha_Hospital.jpg/960px-Aisha_Hospital.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+  reception: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Aisha_Hospital_Main_Entrance.jpg/960px-Aisha_Hospital_Main_Entrance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+  ward: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Ac%C4%B1bademHospitalAltunizade_%283%29.jpg/960px-Ac%C4%B1bademHospitalAltunizade_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+  operationTheatre: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/379th_EMDS_performs_tonsillectomy_%288829485%29.jpg/960px-379th_EMDS_performs_tonsillectomy_%288829485%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+  diagnosticLab: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/-2022-01-10_The_Mammography%2C_DEXA_%28osteoporosis_diagnosis%29_and_MRI_Unit%2C_Cromer_Hospital.JPG/960px--2022-01-10_The_Mammography%2C_DEXA_%28osteoporosis_diagnosis%29_and_MRI_Unit%2C_Cromer_Hospital.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+  ambulance: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Ambulance_Dolmen.jpg/960px-Ambulance_Dolmen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+  nursingCare: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Agyarko_Hospital_Entry_View.jpg/960px-Agyarko_Hospital_Entry_View.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+  patientStory1: null,
+  patientStory2: null,
+  videoConsult: null,
+  internationalDesk: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/260407_Mary_Bridge_Hospital_4.jpg/960px-260407_Mary_Bridge_Hospital_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+  doc1: null,
+  doc2: null,
+  doc3: null,
+  doc4: null,
+  doc5: null,
+  doc6: null,
+  spec1: 'https://upload.wikimedia.org/wikipedia/commons/4/45/3He_MRI.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled',
+  spec2: 'https://upload.wikimedia.org/wikipedia/commons/b/b2/Flickr_-_Ion_Chibzii_-_Heart_operation_-_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled',
+  spec3: null,
+  spec4: null,
+  spec5: null,
+  spec6: null,
+  spec7: null,
+  spec8: null,
 };
 
 export const T5_IMAGES: HospitalImageSet = {
-  heroBuilding: 'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1200&q=80',
-  reception: 'https://images.unsplash.com/photo-1519494140681-8b17d830a3e9?auto=format&fit=crop&w=1000&q=80',
-  ward: 'https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=1000&q=80',
-  operationTheatre: 'https://images.unsplash.com/photo-1581595220892-b0739db3ba8c?auto=format&fit=crop&w=1000&q=80',
-  diagnosticLab: 'https://images.unsplash.com/photo-1579154341098-e4e158cc7f55?auto=format&fit=crop&w=1000&q=80',
-  ambulance: 'https://images.unsplash.com/photo-1587745416684-47953f16f02f?auto=format&fit=crop&w=1000&q=80',
-  nursingCare: 'https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1000&q=80',
-  patientStory1: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80',
-  patientStory2: 'https://images.unsplash.com/photo-1579684453423-f84349ef60b0?auto=format&fit=crop&w=900&q=80',
-  videoConsult: 'https://images.unsplash.com/photo-1530497610245-94d3c16cda28?auto=format&fit=crop&w=1000&q=80',
-  internationalDesk: 'https://images.unsplash.com/photo-1586773860383-dab5f3bc1bcc?auto=format&fit=crop&w=1000&q=80',
-  doc1: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=80',
-  doc2: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80',
-  doc3: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80',
-  doc4: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=600&q=80',
-  doc5: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=600&q=80',
-  doc6: 'https://images.unsplash.com/photo-1527613426441-4da17471b66d?auto=format&fit=crop&w=600&q=80',
-  spec1: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=800&q=80',
-  spec2: 'https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=800&q=80',
-  spec3: 'https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?auto=format&fit=crop&w=800&q=80',
-  spec4: 'https://images.unsplash.com/photo-1576765607924-3f7b8410a787?auto=format&fit=crop&w=800&q=80',
-  spec5: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80',
-  spec6: 'https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=800&q=80',
-  spec7: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80',
-  spec8: 'https://images.unsplash.com/photo-1573497620053-ea5300f94f21?auto=format&fit=crop&w=800&q=80',
+  heroBuilding: 'https://upload.wikimedia.org/wikipedia/commons/8/83/20_Hospital_Bloom.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled',
+  reception: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Bansk%C3%A1_Bystrica_-_FNsP_FDR_-_interi%C3%A9r_-005.jpg/960px-Bansk%C3%A1_Bystrica_-_FNsP_FDR_-_interi%C3%A9r_-005.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+  ward: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/A_Modern_Hospital_Bed_in_Pok_Oi_Hospital.jpg/960px-A_Modern_Hospital_Bed_in_Pok_Oi_Hospital.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+  operationTheatre: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/2026-11-22_Operating_room_aboard_Gil_Eannes_1.jpg/960px-2026-11-22_Operating_room_aboard_Gil_Eannes_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+  diagnosticLab: 'https://upload.wikimedia.org/wikipedia/commons/0/07/10mri.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled',
+  ambulance: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Academy_Ambulancezorg_-_EPA.jpg/960px-Academy_Ambulancezorg_-_EPA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+  nursingCare: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Aayyoo_Ambulance_main_station.jpg/960px-Aayyoo_Ambulance_main_station.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+  patientStory1: null,
+  patientStory2: null,
+  videoConsult: null,
+  internationalDesk: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/500px_photo_%2885065079%29.jpeg/960px-500px_photo_%2885065079%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+  doc1: null,
+  doc2: null,
+  doc3: null,
+  doc4: null,
+  doc5: null,
+  doc6: null,
+  spec1: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/2026-11-22_Operating_room_aboard_Gil_Eannes_2.jpg/960px-2026-11-22_Operating_room_aboard_Gil_Eannes_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+  spec2: null,
+  spec3: null,
+  spec4: null,
+  spec5: null,
+  spec6: null,
+  spec7: null,
+  spec8: null,
 };
