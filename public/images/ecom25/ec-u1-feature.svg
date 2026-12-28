@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" width="500" height="320" role="img" aria-label="Room Fit Checker">
+  <defs>
+    <linearGradient id="g_ec-u1_feature" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF8F5" />
+      <stop offset="100%" stop-color="#92400E" stop-opacity="0.16" />
+    </linearGradient>
+  </defs>
+  <rect width="500" height="320" rx="18" fill="url(#g_ec-u1_feature)" />
+  <circle cx="430" cy="58" r="72" fill="#92400E" opacity="0.1" />
+  <circle cx="65" cy="275" r="54" fill="#1C1917" opacity="0.06" />
+  <rect x="175" y="100" width="150" height="90" rx="12" fill="none" stroke="#92400E" stroke-width="5" stroke-dasharray="10 6"/><circle cx="250" cy="145" r="22" fill="#92400E"/>
+  <rect x="24" y="252" width="452" height="44" rx="10" fill="#1C1917" opacity="0.08" />
+  <text x="38" y="279" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1C1917">Room Fit Checker</text>
+  <text x="462" y="279" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#92400E">NORDIC OAKHOUSE</text>
+</svg>

@@ -355,3 +355,31 @@ Primary Branch: `main`
   - `public/images/fin25/*` (`150` XML-valid local SVGs)
   - `src/templates/finSuite/finMath.ts`, `finTypes.ts`, `finImages.ts`, `finBankData.ts`, `finInsuranceData.ts`, `finInvestmentData.ts`, `finAccountingData.ts`, `finLoanData.ts`, `FinSharedComponents.tsx`, `FinUniqueFeatures.tsx`, `FinSuiteTemplate.tsx`, `Fin25Entry.tsx`
   - `src/templates/TemplateRenderer.tsx`, `github_version_control.md`
+
+
+---
+
+## Release 24 — 25 Config-Driven E-Commerce Templates (`5 Fashion`, `5 Electronics`, `5 Organic Grocery`, `5 Furniture`, `5 Beauty`) + Unified RBAC & 3 Role Panels
+- **Problem Solved:** Built and upgraded all 25 E-commerce templates across Fashion (`fashion-*`), Electronics (`electronics-*`), Organic Grocery (`grocery-*`), Furniture (`furniture-*`), and Beauty (`beauty-*`) on a shared config-driven storefront + operations engine (`EcomSuiteTemplate`, `EcomAuthAndPanels`, `EcomUniqueFeatures`, `ecomAuthService`, `ecomStore`, `ecomUI.css`) wrapped inside `NavigationShell`:
+  1. **11 Storefront Pages + Auth + 3 Role Panels + 404:**
+     - Storefront: `Home`, `Categories`, `Product List` (search, category/sort + Mobile Filter Bottom Sheet), `Product Detail` (variants, stock, wishlist/cart), `Wishlist`, `Cart` (qty +/-, coupons `SAVE10` / `WELCOME15`), `Checkout` (Guest & Customer options + simulated payment notice), `Order Tracking`, `Returns`, `Help` (FAQs + Support Query form), and `404 Page Not Found`.
+     - **Split-Screen Auth (`#p=login`):** Desktop split-screen / mobile single card with Sign In, Sign Up (creates `customer` role only), Forgot Password simulation, Show/Hide password toggle, salted SHA-256 verification (`ecomAuthService.ts`), and Demo User/Staff/Admin quick-fill credentials.
+     - **Three Shared-State Panels (`User`, `Staff`, `Admin`) with Strict Route & Action RBAC:** Customers see only their own orders/addresses/returns; Staff manage assigned orders, stock, returns, and queries (blocked `403` from Admin roles/settings); Admin manages sales charts, products/categories/stock, all orders, customers, coupons, staff roles, `.txt` reports, and store settings. Logout + browser Back re-checks session and blocks access cleanly.
+  2. **25 Domain-Specific Unique Features:**
+     - **Fashion (5):** Size Finder, Outfit Builder, Quick View Studio, New-Drop Countdown, Style Quiz.
+     - **Electronics (5):** Spec Compare, Spec Filter Lab, Port Compatibility Checker, Hardware EMI Calculator, Serial Warranty Registration.
+     - **Organic Grocery (5):** Harvest Box Subscriptions, 2-Hour Delivery Slots, 1-Click Recipe to Cart, Farm Source Provenance, 1-Tap Quick Reorder.
+     - **Furniture (5):** Room Fit Checker, Colour/Material Configurator, Curated Room Sets, White-Glove Assembly Booking, Interactive Dimension Blueprints.
+     - **Beauty (5):** Skin Type Quiz, Shade Finder, Active Ingredient Explainer, AM/PM Routine Builder, Smart Refill Reminders.
+  3. **Mobile-First & Navigation:** Sticky 5-item Mobile Bottom Bar (`Home`, `Categories`, `Search`, `Cart`, `Account`), `44px` minimum touch targets, `16px` inputs, Filter Bottom Sheet, Panel Sidebar Drawer & stacked card tables on mobile, and verified `0` horizontal overflow at `360px`, `390px`, `768px`, `1024px`, and `1280px`.
+  4. **150 Unique Local Assets:** `150` XML-valid local SVGs in `public/images/ecom25/` (`Ecom25ImageRefs=150 Unique=150 Dups=0 Missing=0`, `SecretHits=0`).
+  5. **QA Bugs Caught & Fixed Live:**
+     - Routed `NavigationShell` CTA (`#sec-cta` / `interactive`) to `#p=cart` and shortened desktop top-nav to 6 single-row items.
+     - Added `.ec-root h1..h4 { color: inherit; }` and `a.th-btn.th-btn-primary { color: #ffffff !important; }` for crisp contrast on dark hero and CTA buttons.
+     - Converted `addToCart` to a functional state updater so multi-item bundles (`Recipe to Cart`, `Quick Reorder`, `Room Sets`, `Routine Builder`) never drop earlier items.
+     - Escaped `&` -> `&amp;` in all 6 `ec-u4-*.svg` assets and added interactive product selector buttons to `furniture-app-style` Dimension Blueprints.
+- **Files Added / Changed:**
+  - `public/images/ecom25/*` (`150` XML-valid local SVGs)
+  - `src/templates/ecomSuite/ecomTypes.ts`, `ecomImages.ts`, `ecomAuthService.ts`, `ecomStore.ts`, `ecomUI.css`, `EcomAuthAndPanels.tsx`, `EcomUniqueFeatures.tsx`, `EcomSuiteTemplate.tsx`, `Ecom25Entry.tsx`
+  - `src/templates/ecomSuite/ecomFashionData.ts`, `ecomElectronicsData.ts`, `ecomGroceryData.ts`, `ecomFurnitureData.ts`, `ecomBeautyData.ts`
+  - `src/templates/TemplateRenderer.tsx`, `github_version_control.md`

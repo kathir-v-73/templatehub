@@ -1,0 +1,249 @@
+.ec-root {
+  min-height: 100%;
+  overflow-x: clip;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ec-root * {
+  box-sizing: border-box;
+}
+
+.ec-root h1,
+.ec-root h2,
+.ec-root h3,
+.ec-root h4 {
+  color: inherit;
+}
+
+a.th-btn.th-btn-primary {
+  color: #ffffff !important;
+}
+
+.ec-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 16px 88px;
+}
+
+@media (min-width: 768px) {
+  .ec-container {
+    padding: 28px 24px 48px;
+  }
+}
+
+.ec-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.16s ease, opacity 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ec-btn:active {
+  transform: scale(0.98);
+}
+
+.ec-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ec-input,
+.ec-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  outline: none;
+}
+
+.ec-grid-products {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (min-width: 560px) {
+  .ec-grid-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .ec-grid-products {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Split-screen Auth */
+.ec-auth-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.ec-auth-brand-pane {
+  display: none;
+}
+
+@media (min-width: 820px) {
+  .ec-auth-split {
+    grid-template-columns: 1.05fr 1fr;
+  }
+  .ec-auth-brand-pane {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 32px;
+  }
+}
+
+/* Panel Layout (Desktop Sidebar + Mobile Drawer) */
+.ec-panel-shell {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.ec-panel-sidebar {
+  display: none;
+}
+
+.ec-panel-mobile-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+@media (min-width: 860px) {
+  .ec-panel-shell {
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: start;
+  }
+  .ec-panel-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: sticky;
+    top: 16px;
+  }
+  .ec-panel-mobile-bar {
+    display: none;
+  }
+}
+
+/* Mobile Bottom Sheet for Filters / Panel Drawer */
+.ec-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  z-index: 60;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.ec-sheet-card {
+  width: 100%;
+  max-width: 540px;
+  max-height: 82vh;
+  overflow-y: auto;
+  border-radius: 18px 18px 0 0;
+  padding: 20px;
+}
+
+@media (min-width: 768px) {
+  .ec-sheet-backdrop {
+    align-items: center;
+    padding: 20px;
+  }
+  .ec-sheet-card {
+    border-radius: 16px;
+  }
+}
+
+/* Responsive Table -> Mobile Cards */
+.ec-resp-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+@media (max-width: 720px) {
+  .ec-resp-table thead {
+    display: none;
+  }
+  .ec-resp-table,
+  .ec-resp-table tbody,
+  .ec-resp-table tr,
+  .ec-resp-table td {
+    display: block;
+    width: 100%;
+  }
+  .ec-resp-table tr {
+    margin-bottom: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+  }
+  .ec-resp-table td {
+    padding: 4px 0 !important;
+    border: none !important;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: right;
+  }
+  .ec-resp-table td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    text-align: left;
+    opacity: 0.78;
+  }
+}
+
+/* Mobile Sticky Bottom Bar (5 items: Home, Categories, Search, Cart, Account) */
+.ec-mobile-bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 1px solid rgba(148, 163, 184, 0.3);
+  padding: 4px 2px;
+}
+
+@media (min-width: 768px) {
+  .ec-mobile-bottom {
+    display: none;
+  }
+}
+
+.ec-bottom-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  font-size: 11px;
+  font-weight: 700;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
