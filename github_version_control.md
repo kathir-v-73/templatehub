@@ -201,3 +201,19 @@ Primary Branch: `main`
   - `src/templates/hospitalSuite/hospitalSuiteData.ts` (added)
   - `src/templates/hospitalSuite/HospitalSuiteTemplate.tsx` (added)
   - `src/templates/TemplateRenderer.tsx` (routed `hospital-editorial`, `hospital-visual`, `hospital-app-style` to `HospitalSuiteTemplate`)
+
+---
+
+## Release 16 — 5 Dental Clinic Chain Templates (12 Pages Each, 105 Unique Verified Images, 5 Signature Features)
+- **Problem Solved:** Upgraded all 5 `dental-clinic-*` templates to large corporate dental chain standards, each with its own brand name, color palette, typography, 12 working pages, sample-data labels, simulated demo booking/payments, and **105 unique non-repeating images** (`60` local generated clinical/architectural SVGs in `public/images/dental/` + `45` HTTP-200 verified Wikimedia Commons / Openverse free-licence photos):
+  1. **`dental-clinic-corporate` (PearlCrest Dental Hospitals):** Dental Health Membership Plans & annual savings calculator.
+  2. **`dental-clinic-dashboard` (DentGrid Clinical Network):** Interactive Treatment Cost Estimator with 1-click Free Consultation booking.
+  3. **`dental-clinic-editorial` (IvoryArch Cosmetic & Implant Studio):** Guided 4-Step Online Dentist Consultation Flow.
+  4. **`dental-clinic-visual` (NovaBite Smile Studio & Ortho):** Zero-Cost EMI Calculator (3–18 months) & Corporate/TPA Dental Insurance Coverage Check.
+  5. **`dental-clinic-app-style` (SmilePulse Care Chain):** Draggable Before/After Smile Transformation Slider + Overseas Dental Visit Planner.
+- **Files Added / Changed:**
+  - `public/images/dental/t1-*.svg` ... `t5-*.svg` (60 unique local generated clinical/architectural SVGs)
+  - `src/templates/dentalSuite/dentalImages.ts` (105-image manifest; 0 duplicates, 0 broken URLs)
+  - `src/templates/dentalSuite/dentalData.ts` (5 distinct dental chain configurations)
+  - `src/templates/dentalSuite/DentalSuiteTemplate.tsx` (12-page multi-template dental suite + `NavigationShell` integration)
+  - `src/templates/TemplateRenderer.tsx` (routed `domainId === 'dental-clinic'` to `DentalSuiteTemplate`)
