@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" width="520" height="520" role="img" aria-label="t1-faculty3.svg">
+<rect width="520" height="520" fill="#0B1E3B" rx="28"/>
+     <circle cx="90" cy="88" r="56" fill="#EAB308" opacity="0.14"/>
+     <circle cx="436" cy="400" r="88" fill="#EAB308" opacity="0.12"/>
+     <path d="M185 182c0-64 150-64 150 0l14 76c-18 6-26-8-26-8l-10-48H207l-10 48s-8 14-26 8z" fill="#7C2D12"/>
+     <rect x="242" y="246" width="36" height="36" rx="10" fill="#FFDBAC"/>
+     <path d="M138 410c14-76 62-112 122-112s108 36 122 112z" fill="#1E3A5F"/>
+     <polygon points="242,298 260,342 278,298" fill="#EAB308"/>
+     <circle cx="260" cy="196" r="56" fill="#FFDBAC"/>
+     <circle cx="236" cy="192" r="4.5" fill="#1E293B"/>
+     <circle cx="284" cy="192" r="4.5" fill="#1E293B"/>
+     <path d="M244 218c10 10 22 10 32 0" fill="none" stroke="#7C2D12" stroke-width="3.5" stroke-linecap="round"/>
+     
+     <circle cx="404" cy="314" r="28" fill="#EAB308" opacity="0.92"/><text x="404" y="322" text-anchor="middle" font-size="22" font-family="sans-serif" font-weight="700" fill="#0F172A">A+</text>
+     <rect x="24" y="424" width="472" height="76" rx="14" fill="rgba(255,255,255,0.1)"/>
+     <text x="260" y="456" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-weight="700" fill="#FFFFFF">Ms. Claire Whitaker</text>
+     <text x="260" y="482" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#EAB308">Director of Debate &amp; Rhetoric</text>
+</svg>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" role="img" aria-label="Verdant Valley Eco-Timber Campus Atrium">
+  <rect width="800" height="520" rx="22" fill="#ECFDF5"/>
+  <rect x="64" y="64" width="672" height="296" rx="18" fill="#FFFFFF" stroke="#059669" stroke-width="3"/>
+  <path d="M64 148 L400 74 L736 148" fill="none" stroke="#14532D" stroke-width="10"/>
+  <line x1="210" y1="118" x2="210" y2="360" stroke="#A7F3D0" stroke-width="14"/>
+  <line x1="400" y1="74" x2="400" y2="360" stroke="#6EE7B7" stroke-width="14"/>
+  <line x1="590" y1="118" x2="590" y2="360" stroke="#A7F3D0" stroke-width="14"/>
+  <circle cx="150" cy="260" r="34" fill="#10B981" opacity="0.28"/>
+  <circle cx="310" cy="272" r="42" fill="#059669" opacity="0.24"/>
+  <circle cx="515" cy="252" r="38" fill="#14532D" opacity="0.22"/>
+  <circle cx="655" cy="276" r="30" fill="#34D399" opacity="0.32"/>
+  <rect x="120" y="316" width="560" height="24" rx="8" fill="#D1FAE5"/>
+  <text x="400" y="410" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="800" letter-spacing="2" fill="#059669">NET-ZERO BIRCH TIMBER ATRIUM &amp; BIOPHILIC GLASS</text>
+  <text x="400" y="454" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#052E16">Verdant Valley Sustainable IB Campus</text>
+</svg>

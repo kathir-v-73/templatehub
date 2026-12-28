@@ -9,6 +9,7 @@ import type { DentalTemplateId } from './dentalSuite/dentalImages';
 import type { PharmacyTemplateId } from './pharmacySuite/pharmacyData';
 import type { LabTemplateId } from './labSuite/labData';
 import type { TelemedTemplateId } from './telemedSuite/telemedData';
+import type { SchoolTemplateId } from './schoolSuite/schoolData';
 
 const ApexMedicalCenterTemplate = lazy(() => import('./apexMedical/ApexMedicalCenterTemplate').then((m) => ({ default: m.ApexMedicalCenterTemplate })));
 const SuryaMedDashboardTemplate = lazy(() => import('./suryaMed/SuryaMedDashboardTemplate').then((m) => ({ default: m.SuryaMedDashboardTemplate })));
@@ -17,6 +18,7 @@ const DentalSuiteTemplate = lazy(() => import('./dentalSuite/DentalSuiteTemplate
 const PharmacySuiteTemplate = lazy(() => import('./pharmacySuite/PharmacySuiteTemplate').then((m) => ({ default: m.PharmacySuiteTemplate })));
 const LabSuiteTemplate = lazy(() => import('./labSuite/LabSuiteTemplate').then((m) => ({ default: m.LabSuiteTemplate })));
 const TelemedSuiteTemplate = lazy(() => import('./telemedSuite/TelemedSuiteTemplate').then((m) => ({ default: m.TelemedSuiteTemplate })));
+const SchoolSuiteTemplate = lazy(() => import('./schoolSuite/SchoolSuiteTemplate').then((m) => ({ default: m.SchoolSuiteTemplate })));
 const FashionTemplate = lazy(() => import('./fashion/FashionTemplate').then((m) => ({ default: m.FashionTemplate })));
 const ManufacturingTemplate = lazy(() => import('./manufacturing/ManufacturingTemplate').then((m) => ({ default: m.ManufacturingTemplate })));
 const UniversalSiteTemplate = lazy(() => import('./studio/UniversalSiteTemplate').then((m) => ({ default: m.UniversalSiteTemplate })));
@@ -199,6 +201,8 @@ export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
         <LabSuiteTemplate doc={doc} chainId={doc.id as LabTemplateId} />
       ) : doc.domainId === 'telemedicine' ? (
         <TelemedSuiteTemplate doc={doc} chainId={doc.id as TelemedTemplateId} />
+      ) : doc.domainId === 'school' ? (
+        <SchoolSuiteTemplate doc={doc} schoolId={doc.id as SchoolTemplateId} />
       ) : doc.domainId === 'fashion' ? (
         <FashionTemplate doc={doc} />
       ) : doc.categoryId === 'manufacturing' ? (

@@ -89,14 +89,14 @@ export const NavigationShell: React.FC<NavigationShellProps> = ({
       {(navMode === 'top' || navMode === 'hamburger-drawer' || navMode === 'mega-menu') && (
         <header className="th-nav-top">
           <div className="th-nav-top-inner">
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, flex: '1 1 200px' }}>
               {navMode === 'hamburger-drawer' && (
                 <button
                   type="button"
                   onClick={() => setDrawerOpen(true)}
                   aria-label="Open menu"
                   className="th-btn th-btn-secondary"
-                  style={{ padding: '8px 10px' }}
+                  style={{ padding: '8px 10px', flexShrink: 0 }}
                 >
                   ☰
                 </button>
@@ -161,7 +161,7 @@ export const NavigationShell: React.FC<NavigationShellProps> = ({
               </nav>
             )}
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', maxWidth: '100%' }}>
               {extraActions}
               <a
                 href="#sec-cta"
@@ -170,7 +170,7 @@ export const NavigationShell: React.FC<NavigationShellProps> = ({
                   navigateTo('interactive', '#sec-cta');
                 }}
                 className="th-btn th-btn-primary"
-                style={{ padding: '9px 16px', fontSize: '0.86rem' }}
+                style={{ padding: '8px 14px', fontSize: '0.82rem', whiteSpace: 'nowrap' }}
               >
                 {ctaLabel}
               </a>
@@ -195,7 +195,14 @@ export const NavigationShell: React.FC<NavigationShellProps> = ({
               </button>
             </div>
             <div className="th-sidebar-links">{navItems.map((item) => renderLink(item))}</div>
-            <a href="#sec-cta" className="th-btn th-btn-primary">
+            <a
+              href="#sec-cta"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo('interactive', '#sec-cta');
+              }}
+              className="th-btn th-btn-primary"
+            >
               {ctaLabel}
             </a>
           </aside>
@@ -226,7 +233,15 @@ export const NavigationShell: React.FC<NavigationShellProps> = ({
           <nav className="th-sidebar-links">
             {navItems.map((item) => renderLink(item))}
           </nav>
-          <a href="#sec-cta" className="th-btn th-btn-primary th-sidebar-cta" style={{ width: '100%' }}>
+          <a
+            href="#sec-cta"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo('interactive', '#sec-cta');
+            }}
+            className="th-btn th-btn-primary th-sidebar-cta"
+            style={{ width: '100%' }}
+          >
             {ctaLabel}
           </a>
         </aside>

@@ -289,3 +289,24 @@ Primary Branch: `main`
   - `src/templates/pharmacySuite/PharmacySuiteTemplate.tsx`
   - `src/templates/labSuite/LabSuiteTemplate.tsx`
   - `src/templates/telemedSuite/TelemedSuiteTemplate.tsx`
+
+---
+
+## Release 21 — 5 Distinct K–12 School Templates (`school-corporate`..`school-app-style`), 80 Unique Local Assets & Role-Isolated Portals
+- **Problem Solved:** Upgraded all 5 `school-*` templates into distinct, complete 12-page multi-layout K–12 school portals (`Home`, `About & Principal`, `Academics`, `Admissions + Status Tracker`, `Faculty`, `Facilities`, `Student Life + Signature Module`, `Gallery + Lightbox`, `News, Events & Calendar`, `Fees, Simulated Payment, Bus Routes & Downloads`, `Role-Isolated Portals`, `Contact, SVG Campus Map, FAQs & Child Safety Policy`):
+  1. **5 Distinct Brands, Palettes, Fonts & Layouts:**
+     - `school-corporate` (**St. Bede's Charter Academy — Classic Academy**): Navy `#0F274A` & Gold `#C59B27`, `Libre Baskerville` + `Plus Jakarta Sans`, Split Heritage Hero + **Inter-House Shield & Merit Leaderboard** (`Phoenix`, `Griffin`, `Orion`, `Pegasus` with teacher point simulator).
+     - `school-dashboard` (**Sunbeam Montessori & Primary — Little Learners**): Sunny Orange `#F97316` & Sky `#0284C7` on Cream `#FFFBEB`, `Fredoka` + `Nunito`, Bright Playful Cards + **Parent Daily Activity Diary** (child switcher, activity timeline & parent reply notes).
+     - `school-editorial` (**NovaSpark Smart STEM School — Smart School**): Teal `#0F766E` & Indigo `#4338CA`, `Space Grotesk` + `Inter`, Editorial STEM Journal + **Online Classes & Assignment Submission** (live demo stream dialog + assignment status updates).
+     - `school-visual` (**ApexStride Sports & Arts Academy — Sports & Arts**): Bold Orange `#EA580C` & Charcoal `#111827`, `Barlow Condensed` + `DM Sans`, Full-Bleed Stadium Track Hero + **Club & Activity Registration** (seat capacity tracking & timetable clash detection).
+     - `school-app-style` (**Verdant Valley International School — International School**): Minimalist Forest Green `#14532D` & Mint `#ECFDF5`, `Outfit` + `IBM Plex Sans`, App-Style Layout + **6-Zone Virtual Campus Tour & Persistent English/தமிழ்/हिन्दी Switcher**.
+  2. **80-Asset Zero-Duplicate & Child-Safe Image Plan:** Combined `26` locally verified free-licence Wikimedia Commons architectural/facility/library/lab/track/bus photographs with `54` bespoke XML-validated local SVG illustrations (`20` adult educator portraits + `25` student-life/gallery/signature scenes + `9` studio/campus illustrations) — guaranteeing **0 repeated URLs/files (`80/80` unique)**, **0 real children's photography**, and **0 external broken links**.
+  3. **Strict Role-Isolated Demo Portals (`STU-*` / `PAR-*` / `TCH-*`):** Student view shows only that logged-in student's attendance, homework, timetable, and exam marks; Parent view shows only their own linked child; Teacher view shows only their assigned homeroom attendance toggle & grading queue. Wrong Demo IDs are rejected with an access-denied alert.
+  4. **Browser QA Fixes Resolved & Re-Tested:**
+     - Fixed mid-word `.th-brand` wrapping (`word-break: normal; white-space: nowrap` desktop / `white-space: normal` below 768px) and `360px` Top-Bar overflow in `src/templates/styles/navigation.css`.
+     - Wired `#sec-cta` click handlers across Drawer/Sidebar/Floating Dock in `src/templates/NavigationShell.tsx`.
+     - Placed the EN / தமிழ் / हिन्दी language switcher into `SchoolSuiteTemplate`'s top utility bar so it remains accessible across all 9 navigation modes (including Bottom Bar) without crowding 360px mobile headers, and replaced T5's garden photo with `t5-hero.svg`.
+- **Files Added / Changed:**
+  - `public/images/school/*` (`26` Wikimedia JPEGs + `54` bespoke XML-valid SVGs = `80` local files)
+  - `src/templates/schoolSuite/schoolImages.ts`, `schoolI18n.ts`, `schoolData.ts`, `SchoolSignatureModules.tsx`, `SchoolPortalsSection.tsx`, `SchoolSuiteTemplate.tsx`
+  - `src/engine/fontLoader.ts`, `src/templates/TemplateRenderer.tsx`, `src/templates/NavigationShell.tsx`, `src/templates/styles/navigation.css`

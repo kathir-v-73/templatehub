@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" role="img" aria-label="t4-clubs.svg">
+<rect width="800" height="520" fill="#111827" rx="20"/>
+     
+      <rect x="96" y="98" width="608" height="230" rx="22" fill="#EA580C" opacity="0.16"/>
+      <path d="M110 272 Q 390 150 690 250" fill="none" stroke="#EA580C" stroke-width="12"/>
+      <path d="M110 296 Q 390 174 690 274" fill="none" stroke="#FDBA74" stroke-width="6"/>
+      <circle cx="240" cy="176" r="44" fill="#EA580C"/>
+      <rect x="440" y="130" width="168" height="92" rx="16" fill="#FFFFFF" opacity="0.92"/>
+      <circle cx="524" cy="176" r="24" fill="#EA580C"/>
+     <text x="400" y="388" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="800" letter-spacing="2" fill="#EA580C">42 VARSITY CLUBS &amp; CONSERVATORY ENSEMBLES</text>
+     <text x="400" y="432" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#FFFFFF">Track Sprint · Aquatics · Theatre · Guitar</text>
+</svg>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" role="img" aria-label="t1-houses.svg">
+<rect width="800" height="520" fill="#0F274A" rx="20"/>
+     <path d="M130 120 h78 v64 c0 42 -39 68 -39 68 s-39 -26 -39 -68 z" fill="#DC2626" stroke="#FDE68A" stroke-width="5"/><circle cx="169" cy="176" r="18" fill="#FDE68A"/><path d="M295 120 h78 v64 c0 42 -39 68 -39 68 s-39 -26 -39 -68 z" fill="#2563EB" stroke="#FDE68A" stroke-width="5"/><circle cx="334" cy="176" r="18" fill="#FDE68A"/><path d="M460 120 h78 v64 c0 42 -39 68 -39 68 s-39 -26 -39 -68 z" fill="#059669" stroke="#FDE68A" stroke-width="5"/><circle cx="499" cy="176" r="18" fill="#FDE68A"/><path d="M625 120 h78 v64 c0 42 -39 68 -39 68 s-39 -26 -39 -68 z" fill="#D97706" stroke="#FDE68A" stroke-width="5"/><circle cx="664" cy="176" r="18" fill="#FDE68A"/>
+     <text x="400" y="388" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="800" letter-spacing="2" fill="#C59B27">4 HERITAGE HOUSES · INTER-HOUSE MERIT CUP</text>
+     <text x="400" y="432" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#FFFFFF">Phoenix · Griffin · Orion · Pegasus</text>
+</svg>

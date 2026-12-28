@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" role="img" aria-label="t5-tour.svg">
+<rect width="800" height="520" fill="#ECFDF5" rx="20"/>
+     
+      <rect x="96" y="92" width="608" height="240" rx="24" fill="#FFFFFF" stroke="#14532D" stroke-width="3"/>
+      <path d="M130 270 Q 320 130 660 220" fill="none" stroke="#10B981" stroke-width="8" stroke-dasharray="14 8"/>
+      <rect x="150" y="128" width="120" height="70" rx="10" fill="#D1FAE5" stroke="#065F46" stroke-width="3"/>
+      <circle cx="400" cy="182" r="46" fill="#BBF7D0" stroke="#15803D" stroke-width="3"/>
+      <rect x="520" y="136" width="130" height="76" rx="34" fill="#ECFDF5" stroke="#047857" stroke-width="3"/>
+      <circle cx="210" cy="245" r="10" fill="#EA580C"/>
+      <circle cx="400" cy="238" r="10" fill="#EA580C"/>
+      <circle cx="585" cy="222" r="10" fill="#EA580C"/>
+     <text x="400" y="388" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="800" letter-spacing="2" fill="#334155">INTERACTIVE 360° ECO-CAMPUS MAP</text>
+     <text x="400" y="432" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#0F172A">Solar Wing · Glasshouse · IB Hall · Oval Turf</text>
+</svg>

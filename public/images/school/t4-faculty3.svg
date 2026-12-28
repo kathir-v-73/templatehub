@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" width="520" height="520" role="img" aria-label="t4-faculty3.svg">
+<rect width="520" height="520" fill="#1C1917" rx="28"/>
+     <circle cx="90" cy="88" r="56" fill="#F43F5E" opacity="0.14"/>
+     <circle cx="436" cy="400" r="88" fill="#F43F5E" opacity="0.12"/>
+     <path d="M185 182c0-64 150-64 150 0l14 76c-18 6-26-8-26-8l-10-48H207l-10 48s-8 14-26 8z" fill="#4C1D95"/>
+     <rect x="242" y="246" width="36" height="36" rx="10" fill="#FFDBAC"/>
+     <path d="M138 410c14-76 62-112 122-112s108 36 122 112z" fill="#F59E0B"/>
+     <polygon points="242,298 260,342 278,298" fill="#F43F5E"/>
+     <circle cx="260" cy="196" r="56" fill="#FFDBAC"/>
+     <circle cx="236" cy="192" r="4.5" fill="#1E293B"/>
+     <circle cx="284" cy="192" r="4.5" fill="#1E293B"/>
+     <path d="M244 218c10 10 22 10 32 0" fill="none" stroke="#7C2D12" stroke-width="3.5" stroke-linecap="round"/>
+     <rect x="220" y="182" width="32" height="22" rx="7" fill="none" stroke="#1E293B" stroke-width="3"/><rect x="268" y="182" width="32" height="22" rx="7" fill="none" stroke="#1E293B" stroke-width="3"/><line x1="252" y1="192" x2="268" y2="192" stroke="#1E293B" stroke-width="3"/>
+     <ellipse cx="404" cy="318" rx="40" ry="30" fill="#FEF3C7" stroke="#F43F5E" stroke-width="3"/><circle cx="388" cy="308" r="7" fill="#EF4444"/><circle cx="408" cy="304" r="7" fill="#3B82F6"/><circle cx="422" cy="322" r="7" fill="#10B981"/>
+     <rect x="24" y="424" width="472" height="76" rx="14" fill="rgba(255,255,255,0.1)"/>
+     <text x="260" y="456" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-weight="700" fill="#FFFFFF">Ms. Sofia Castellano</text>
+     <text x="260" y="482" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#F43F5E">Fine Arts &amp; Theatre Director</text>
+</svg>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" width="520" height="520" role="img" aria-label="t5-faculty2.svg">
+<rect width="520" height="520" fill="#1E293B" rx="28"/>
+     <circle cx="90" cy="88" r="56" fill="#34D399" opacity="0.14"/>
+     <circle cx="436" cy="400" r="88" fill="#34D399" opacity="0.12"/>
+     <path d="M196 174c0-44 128-44 128 0v-12c-34-16-94-16-128 0z" fill="#3F271E"/>
+     <rect x="242" y="246" width="36" height="36" rx="10" fill="#FFDBAC"/>
+     <path d="M138 410c14-76 62-112 122-112s108 36 122 112z" fill="#065F46"/>
+     <polygon points="242,298 260,342 278,298" fill="#34D399"/>
+     <circle cx="260" cy="196" r="56" fill="#FFDBAC"/>
+     <circle cx="236" cy="192" r="4.5" fill="#1E293B"/>
+     <circle cx="284" cy="192" r="4.5" fill="#1E293B"/>
+     <path d="M244 218c10 10 22 10 32 0" fill="none" stroke="#7C2D12" stroke-width="3.5" stroke-linecap="round"/>
+     <rect x="220" y="182" width="32" height="22" rx="7" fill="none" stroke="#1E293B" stroke-width="3"/><rect x="268" y="182" width="32" height="22" rx="7" fill="none" stroke="#1E293B" stroke-width="3"/><line x1="252" y1="192" x2="268" y2="192" stroke="#1E293B" stroke-width="3"/>
+     <circle cx="404" cy="314" r="28" fill="#34D399" opacity="0.92"/><text x="404" y="322" text-anchor="middle" font-size="22" font-family="sans-serif" font-weight="700" fill="#0F172A">A+</text>
+     <rect x="24" y="424" width="472" height="76" rx="14" fill="rgba(255,255,255,0.1)"/>
+     <text x="260" y="456" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-weight="700" fill="#FFFFFF">Prof. Kenji Takahashi</text>
+     <text x="260" y="482" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#34D399">TOK &amp; Environmental Systems</text>
+</svg>

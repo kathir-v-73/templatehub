@@ -13,6 +13,10 @@ const GOOGLE_FONT_MAP: Record<string, string> = {
   'IBM Plex Sans': 'IBM+Plex+Sans:wght@400;500;600;700',
   'Merriweather': 'Merriweather:wght@400;700',
   'Manrope': 'Manrope:wght@400;500;600;700;800',
+  'Fredoka': 'Fredoka:wght@500;600;700',
+  'Nunito': 'Nunito:wght@400;600;700;800',
+  'Barlow Condensed': 'Barlow+Condensed:wght@600;700;800',
+  'Libre Baskerville': 'Libre+Baskerville:wght@400;700',
 };
 
 export function extractFontFamilyName(fontStack: string): string {

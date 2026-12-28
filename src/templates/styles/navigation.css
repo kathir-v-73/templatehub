@@ -22,12 +22,18 @@
   gap: 10px;
   font-family: var(--th-font-heading);
   font-weight: 800;
-  font-size: 1.04rem;
+  font-size: 1.02rem;
   line-height: 1.2;
   color: var(--th-text);
-  white-space: normal;
+  white-space: nowrap;
+  flex-shrink: 0;
   max-width: 100%;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.th-sidebar .th-brand {
+  white-space: normal;
 }
 
 .th-brand-mark {
@@ -75,18 +81,22 @@
 .th-nav-top-inner {
   max-width: var(--th-container-w);
   margin: 0 auto;
-  padding: 14px 24px;
+  padding: 12px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  flex-wrap: wrap;
+  row-gap: 10px;
+  column-gap: 18px;
 }
 
 .th-nav-links-row {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   flex-wrap: wrap;
+  flex: 1 1 540px;
+  min-width: 0;
 }
 
 /* 2. Bottom Bar (App-style) */
@@ -287,6 +297,28 @@
     width: 100%;
     position: relative;
     max-height: none;
+  }
+  .th-nav-top-inner {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+  .th-nav-top .th-brand {
+    white-space: normal;
+    font-size: 0.94rem;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+  .th-nav-links-row {
+    order: 3;
+    flex: 1 0 100%;
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+  }
+  .th-nav-link {
+    padding: 6px 9px;
+    font-size: 0.78rem;
   }
 }
 
