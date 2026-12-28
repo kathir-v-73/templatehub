@@ -28,6 +28,8 @@ export const EcomSuiteTemplate: React.FC<{ doc: TemplateDocument; config: EcomTe
   const [shared, setShared] = useState<EcomSharedState | null>(() => loadSharedStateSync(config));
   const [selectedProdId, setSelectedProdId] = useState<string>(config.products[0].id);
   const [selectedVariant, setSelectedVariant] = useState<string>(config.products[0].variants[0]);
+  const [selectedColor, setSelectedColor] = useState<string>(config.products[0].colors?.[0]?.name || '');
+  const [galleryIdx, setGalleryIdx] = useState<number>(0);
 
   // Search, filter & sort (preserved on Back)
   const [searchQ, setSearchQ] = useState('');
@@ -75,6 +77,10 @@ export const EcomSuiteTemplate: React.FC<{ doc: TemplateDocument; config: EcomTe
         setShared(init);
         saveSharedState(config.id, init);
       });
+    } else if (shared.products.length < config.products.length) {
+      const merged = { ...shared, products: config.products.map((p) => ({ ...p })) };
+      setShared(merged);
+      saveSharedState(config.id, merged);
     }
   }, [config, shared]);
 
@@ -234,24 +240,28 @@ export const EcomSuiteTemplate: React.FC<{ doc: TemplateDocument; config: EcomTe
     }, 180);
   };
 
+  const resolveProductImg = (p: EcomProduct) => p.imageUrl || config.images[p.imageKey];
+
   const renderProductCard = (p: EcomProduct) => (
     <article
       key={p.id}
+      className="ec-card-hover ec-animate-in"
       style={{
         background: config.theme.surface,
-        border: `1px solid ${config.theme.border}`,
-        borderRadius: config.theme.radius,
-        padding: 14,
+        border: config.cardStyle === 'hairline' ? `1px solid ${config.theme.border}` : config.cardStyle === 'elevated' ? 'none' : `1px solid ${config.theme.border}`,
+        boxShadow: config.cardStyle === 'elevated' ? '0 8px 24px rgba(15,23,42,0.08)' : 'none',
+        borderRadius: config.cardStyle === 'pill' ? 20 : config.theme.radius,
+        padding: config.cardStyle === 'compact' ? 12 : 15,
         display: 'grid',
         gap: 10,
       }}
     >
-      <div style={{ position: 'relative' }}>
+      <div style={{ position: 'relative', overflow: 'hidden', borderRadius: Math.max(6, config.theme.radius - 2) }}>
         <img
-          src={config.images[p.imageKey]}
+          src={resolveProductImg(p)}
           alt={p.title}
           loading="lazy"
-          style={{ width: '100%', height: 170, objectFit: 'cover', borderRadius: Math.max(6, config.theme.radius - 2) }}
+          style={{ width: '100%', height: 185, objectFit: 'cover', display: 'block' }}
         />
         {p.badge && (
           <span style={{ position: 'absolute', top: 8, left: 8, padding: '3px 9px', borderRadius: 99, fontSize: 11, fontWeight: 800, background: config.theme.primary, color: '#FFFFFF' }}>
@@ -261,6 +271,13 @@ export const EcomSuiteTemplate: React.FC<{ doc: TemplateDocument; config: EcomTe
       </div>
       <div style={{ fontSize: 12, fontWeight: 700, color: config.theme.primary }}>{p.category} · ★ {p.rating}</div>
       <h3 style={{ margin: 0, fontFamily: config.theme.headingFont, fontSize: 17 }}>{p.title}</h3>
+      {p.colors && p.colors.length > 0 && (
+        <div style={{ display: 'flex', gap: 6, alignItems: 'center' }} aria-label="Available colours">
+          {p.colors.map((c) => (
+            <span key={c.name} title={c.name} style={{ width: 13, height: 13, borderRadius: '50%', background: c.hex, border: '1px solid rgba(0,0,0,0.22)' }} />
+          ))}
+        </div>
+      )}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <strong style={{ fontSize: 17 }}>₹{p.price.toLocaleString('en-IN')}</strong>
         <span style={{ fontSize: 12, color: config.theme.muted }}>{p.stock > 0 ? `${p.stock} in stock` : 'Out of stock'}</span>
@@ -272,6 +289,8 @@ export const EcomSuiteTemplate: React.FC<{ doc: TemplateDocument; config: EcomTe
           onClick={() => {
             setSelectedProdId(p.id);
             setSelectedVariant(p.variants[0]);
+            setSelectedColor(p.colors?.[0]?.name || '');
+            setGalleryIdx(0);
             navigateTo('product-detail');
           }}
           style={{ flex: 1, background: config.theme.surfaceAlt, color: config.theme.text, borderRadius: 8 }}
@@ -425,8 +444,15 @@ export const EcomSuiteTemplate: React.FC<{ doc: TemplateDocument; config: EcomTe
 
               {/* Featured Products */}
               <section>
-                <h2 style={{ margin: '0 0 14px', fontFamily: config.theme.headingFont }}>Featured Arrivals</h2>
-                <div className="ec-grid-products">{products.slice(0, 4).map(renderProductCard)}</div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
+                  <h2 style={{ margin: 0, fontFamily: config.theme.headingFont }}>
+                    {products.length >= 8 ? 'Complete Capsule Collection (8)' : 'Featured Arrivals'}
+                  </h2>
+                  <button type="button" onClick={() => navigateTo('products')} style={{ background: 'none', border: 'none', color: config.theme.primary, fontWeight: 700, cursor: 'pointer', minHeight: 44 }}>
+                    View All →
+                  </button>
+                </div>
+                <div className="ec-grid-products">{products.slice(0, 8).map(renderProductCard)}</div>
               </section>
 
               {/* Signature Feature Preview */}
@@ -540,36 +566,103 @@ export const EcomSuiteTemplate: React.FC<{ doc: TemplateDocument; config: EcomTe
             </div>
           )}
 
-          {/* PRODUCT DETAIL */}
-          {accessCheck.ok && page === 'product-detail' && (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))', gap: 24, background: config.theme.surface, padding: 22, borderRadius: config.theme.radius, border: `1px solid ${config.theme.border}` }}>
-              <img src={config.images[activeProduct.imageKey]} alt={activeProduct.title} style={{ width: '100%', maxHeight: 340, objectFit: 'cover', borderRadius: config.theme.radius }} />
-              <div style={{ display: 'grid', gap: 12, alignContent: 'start' }}>
-                <div style={{ fontSize: 13, fontWeight: 700, color: config.theme.primary }}>{activeProduct.category} · SKU {activeProduct.sku}</div>
-                <h1 style={{ margin: 0, fontFamily: config.theme.headingFont }}>{activeProduct.title}</h1>
-                <div style={{ fontSize: 24, fontWeight: 800 }}>₹{activeProduct.price.toLocaleString('en-IN')}</div>
-                <p style={{ margin: 0, color: config.theme.muted }}>{activeProduct.description}</p>
-                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                  {activeProduct.variants.map((v) => (
-                    <button key={v} type="button" className="ec-btn" onClick={() => setSelectedVariant(v)} style={{ background: selectedVariant === v ? config.theme.primary : config.theme.surfaceAlt, color: selectedVariant === v ? '#FFFFFF' : config.theme.text, borderRadius: 8 }}>
-                      {v}
-                    </button>
-                  ))}
+          {/* PRODUCT DETAIL WITH GALLERY & COLOUR SWATCHES */}
+          {accessCheck.ok && page === 'product-detail' && (() => {
+            const galleryList = activeProduct.gallery && activeProduct.gallery.length > 0
+              ? activeProduct.gallery
+              : [resolveProductImg(activeProduct), config.images.hero, config.images.feature];
+            const mainImg = galleryList[galleryIdx] || galleryList[0];
+            return (
+              <div className="ec-animate-in" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))', gap: 24, background: config.theme.surface, padding: 22, borderRadius: config.theme.radius, border: `1px solid ${config.theme.border}` }}>
+                <div style={{ display: 'grid', gap: 10 }}>
+                  <img src={mainImg} alt={activeProduct.title} style={{ width: '100%', height: 320, objectFit: 'cover', borderRadius: config.theme.radius }} />
+                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                    {galleryList.map((src, i) => (
+                      <button
+                        key={`${src}-${i}`}
+                        type="button"
+                        aria-label={`View gallery image ${i + 1}`}
+                        onClick={() => setGalleryIdx(i)}
+                        style={{
+                          padding: 0,
+                          border: galleryIdx === i ? `2px solid ${config.theme.primary}` : `1px solid ${config.theme.border}`,
+                          borderRadius: 8,
+                          overflow: 'hidden',
+                          width: 68,
+                          height: 52,
+                          cursor: 'pointer',
+                          background: 'transparent',
+                        }}
+                      >
+                        <img src={src} alt={`${activeProduct.title} view ${i + 1}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                      </button>
+                    ))}
+                  </div>
                 </div>
-                <ul style={{ margin: 0, paddingLeft: 18 }}>
-                  {activeProduct.specs.map((sp) => <li key={sp}>{sp}</li>)}
-                </ul>
-                <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-                  <button type="button" className="ec-btn" onClick={() => addToCart(activeProduct, selectedVariant)} style={{ background: config.theme.primary, color: '#FFFFFF', borderRadius: 8 }}>
-                    Add to Cart
-                  </button>
-                  <button type="button" className="ec-btn" onClick={() => toggleWish(activeProduct.id)} style={{ border: `1px solid ${config.theme.border}`, borderRadius: 8 }}>
-                    {wishlist.includes(activeProduct.id) ? '♥ Saved' : '♡ Wishlist'}
-                  </button>
+                <div style={{ display: 'grid', gap: 12, alignContent: 'start' }}>
+                  <div style={{ fontSize: 13, fontWeight: 700, color: config.theme.primary }}>{activeProduct.category} · SKU {activeProduct.sku} · {activeProduct.stock} in stock</div>
+                  <h1 style={{ margin: 0, fontFamily: config.theme.headingFont }}>{activeProduct.title}</h1>
+                  <div style={{ fontSize: 24, fontWeight: 800 }}>₹{activeProduct.price.toLocaleString('en-IN')}</div>
+                  <p style={{ margin: 0, color: config.theme.muted }}>{activeProduct.description}</p>
+                  {activeProduct.colors && activeProduct.colors.length > 0 && (
+                    <div>
+                      <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 6 }}>Colour: {selectedColor || activeProduct.colors[0].name}</div>
+                      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                        {activeProduct.colors.map((c) => {
+                          const active = (selectedColor || activeProduct.colors?.[0]?.name) === c.name;
+                          return (
+                            <button
+                              key={c.name}
+                              type="button"
+                              aria-label={`Colour ${c.name}`}
+                              onClick={() => setSelectedColor(c.name)}
+                              style={{
+                                width: 32,
+                                height: 32,
+                                borderRadius: '50%',
+                                background: c.hex,
+                                border: active ? `3px solid ${config.theme.primary}` : '1px solid rgba(0,0,0,0.25)',
+                                cursor: 'pointer',
+                              }}
+                            />
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                  <div>
+                    <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 6 }}>Size / Option</div>
+                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                      {activeProduct.variants.map((v) => (
+                        <button key={v} type="button" className="ec-btn" onClick={() => setSelectedVariant(v)} style={{ background: selectedVariant === v ? config.theme.primary : config.theme.surfaceAlt, color: selectedVariant === v ? '#FFFFFF' : config.theme.text, borderRadius: 8 }}>
+                          {v}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <ul style={{ margin: 0, paddingLeft: 18 }}>
+                    {activeProduct.specs.map((sp) => <li key={sp}>{sp}</li>)}
+                  </ul>
+                  <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      className="ec-btn"
+                      onClick={() => {
+                        const col = selectedColor || activeProduct.colors?.[0]?.name || '';
+                        addToCart(activeProduct, col ? `${selectedVariant} · ${col}` : selectedVariant);
+                      }}
+                      style={{ background: config.theme.primary, color: '#FFFFFF', borderRadius: 8 }}
+                    >
+                      Add to Cart
+                    </button>
+                    <button type="button" className="ec-btn" onClick={() => toggleWish(activeProduct.id)} style={{ border: `1px solid ${config.theme.border}`, borderRadius: 8 }}>
+                      {wishlist.includes(activeProduct.id) ? '♥ Saved' : '♡ Wishlist'}
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
+            );
+          })()}
 
           {/* WISHLIST */}
           {accessCheck.ok && page === 'wishlist' && (

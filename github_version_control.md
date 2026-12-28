@@ -383,3 +383,20 @@ Primary Branch: `main`
   - `src/templates/ecomSuite/ecomTypes.ts`, `ecomImages.ts`, `ecomAuthService.ts`, `ecomStore.ts`, `ecomUI.css`, `EcomAuthAndPanels.tsx`, `EcomUniqueFeatures.tsx`, `EcomSuiteTemplate.tsx`, `Ecom25Entry.tsx`
   - `src/templates/ecomSuite/ecomFashionData.ts`, `ecomElectronicsData.ts`, `ecomGroceryData.ts`, `ecomFurnitureData.ts`, `ecomBeautyData.ts`
   - `src/templates/TemplateRenderer.tsx`, `github_version_control.md`
+
+
+---
+
+## Release 25 — Fashion Storefronts Upgrade (8 Unique Products, Galleries, Colour Swatches & Generated Hero Photos)
+- **Problem Solved:** Upgraded all 5 Fashion templates (`fashion-corporate` **Atelier Vera**, `fashion-dashboard` **Moda Studio**, `fashion-editorial` **Maison Solene**, `fashion-visual` **Kinetic Drop**, `fashion-app-style` **Curve Collective**) to 8 distinct products each (**40 unique products total**, 0 repeated listings), multi-image Product Detail galleries, interactive colour swatches across cards/detail/Quick View, light card hover & page-reveal animations (`prefers-reduced-motion` compliant), and bespoke generated studio hero photography:
+  1. **Photorealistic Generated Hero Photos (`public/images/fashion-pro/`):**
+     - `f2-hero.jpg` (**Moda Studio**), `f3-hero.jpg` (**Maison Solene**), `f4-hero.jpg` (**Kinetic Drop**), `f5-hero.jpg` (**Curve Collective**). (`f1-hero` for **Atelier Vera** uses bespoke `ec-f1-hero.svg` due to upstream image-generator `503` capacity error.)
+  2. **20 Additional Unique Product SVGs (`public/images/ecom25/ec-f1..f5-prod5..8.svg`):** Ensuring all 40 Fashion products have their own non-repeated image (`prod1`–`prod8`).
+  3. **Upgraded Shared Engine (`EcomSuiteTemplate`, `EcomUniqueFeatures`, `ecomTypes`, `ecomUI.css`):**
+     - Added `colors?: { name; hex }[]`, `imageUrl?`, and `gallery?: string[]` to `EcomProduct`.
+     - Added clickable 3-thumbnail galleries and colour swatch selectors on `#p=product-detail` and `#p=unique` (`fashion-quick-view`).
+     - Added automatic `localStorage` catalog sync when `shared.products.length < config.products.length` so existing sessions immediately see all 8 products without losing orders/accounts.
+- **Files Added / Changed:**
+  - `public/images/fashion-pro/f2-hero.jpg`, `f3-hero.jpg`, `f4-hero.jpg`, `f5-hero.jpg`
+  - `public/images/ecom25/ec-f1..f5-prod5..8.svg` (`20` unique SVGs)
+  - `src/templates/ecomSuite/ecomTypes.ts`, `ecomUI.css`, `EcomUniqueFeatures.tsx`, `EcomSuiteTemplate.tsx`, `ecomFashionData.ts`, `github_version_control.md`

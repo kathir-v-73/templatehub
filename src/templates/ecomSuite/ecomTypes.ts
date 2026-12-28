@@ -88,6 +88,11 @@ export interface EcomImageSet {
   feature: string;
 }
 
+export interface EcomProductColor {
+  name: string;
+  hex: string;
+}
+
 export interface EcomProduct {
   id: string;
   sku: string;
@@ -98,10 +103,13 @@ export interface EcomProduct {
   rating: number;
   stock: number;
   variants: string[];
+  colors?: EcomProductColor[];
   badge?: string;
   description: string;
   specs: string[];
   imageKey: 'prod1' | 'prod2' | 'prod3' | 'prod4';
+  imageUrl?: string;
+  gallery?: string[];
 }
 
 export interface EcomCartItem {

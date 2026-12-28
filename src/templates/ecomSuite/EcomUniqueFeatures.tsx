@@ -33,6 +33,8 @@ export const EcomUniqueFeatures: React.FC<Props> = ({ cfg, products, onAddToCart
   const [btmIdx, setBtmIdx] = useState(1);
 
   const [quickProd, setQuickProd] = useState<EcomProduct | null>(null);
+  const [quickColor, setQuickColor] = useState<string>('');
+  const [quickSize, setQuickSize] = useState<string>('');
 
   const [dropSecs, setDropSecs] = useState(43200);
   const [notifyEmail, setNotifyEmail] = useState('');
@@ -162,9 +164,26 @@ export const EcomUniqueFeatures: React.FC<Props> = ({ cfg, products, onAddToCart
         <div className="ec-grid-products">
           {products.map((p) => (
             <div key={p.id} style={{ padding: 12, borderRadius: 10, border: `1px solid ${cfg.theme.border}`, display: 'grid', gap: 8 }}>
+              <img src={p.imageUrl || cfg.images[p.imageKey]} alt={p.title} loading="lazy" style={{ width: '100%', height: 130, objectFit: 'cover', borderRadius: 8 }} />
               <strong>{p.title}</strong>
+              {p.colors && p.colors.length > 0 && (
+                <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                  {p.colors.map((c) => (
+                    <span key={c.name} title={c.name} style={{ width: 14, height: 14, borderRadius: '50%', background: c.hex, border: '1px solid rgba(0,0,0,0.2)' }} />
+                  ))}
+                </div>
+              )}
               <span style={{ color: cfg.theme.primary, fontWeight: 700 }}>₹{p.price.toLocaleString('en-IN')}</span>
-              <button type="button" className="ec-btn" onClick={() => setQuickProd(p)} style={{ background: cfg.theme.surfaceAlt, color: cfg.theme.text, borderRadius: 8 }}>
+              <button
+                type="button"
+                className="ec-btn"
+                onClick={() => {
+                  setQuickProd(p);
+                  setQuickColor(p.colors?.[0]?.name || '');
+                  setQuickSize(p.variants[0] || '');
+                }}
+                style={{ background: cfg.theme.surfaceAlt, color: cfg.theme.text, borderRadius: 8 }}
+              >
                 Quick View
               </button>
             </div>
@@ -172,12 +191,58 @@ export const EcomUniqueFeatures: React.FC<Props> = ({ cfg, products, onAddToCart
         </div>
         {quickProd && (
           <div className="ec-sheet-backdrop" onClick={() => setQuickProd(null)}>
-            <div className="ec-sheet-card" style={{ background: cfg.theme.surface, color: cfg.theme.text }} onClick={(e) => e.stopPropagation()}>
-              <h3 style={{ marginTop: 0 }}>{quickProd.title}</h3>
-              <p>{quickProd.description}</p>
-              <p><strong>₹{quickProd.price.toLocaleString('en-IN')}</strong> · Stock: {quickProd.stock}</p>
+            <div className="ec-sheet-card" style={{ background: cfg.theme.surface, color: cfg.theme.text, display: 'grid', gap: 12 }} onClick={(e) => e.stopPropagation()}>
+              <img src={quickProd.imageUrl || cfg.images[quickProd.imageKey]} alt={quickProd.title} style={{ width: '100%', height: 180, objectFit: 'cover', borderRadius: 10 }} />
+              <h3 style={{ margin: 0 }}>{quickProd.title}</h3>
+              <p style={{ margin: 0 }}>{quickProd.description}</p>
+              <p style={{ margin: 0 }}><strong>₹{quickProd.price.toLocaleString('en-IN')}</strong> · Stock: {quickProd.stock}</p>
+              {quickProd.colors && quickProd.colors.length > 0 && (
+                <div>
+                  <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 6 }}>Colour: {quickColor}</div>
+                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                    {quickProd.colors.map((c) => (
+                      <button
+                        key={c.name}
+                        type="button"
+                        aria-label={`Select colour ${c.name}`}
+                        onClick={() => setQuickColor(c.name)}
+                        style={{
+                          width: 30,
+                          height: 30,
+                          borderRadius: '50%',
+                          background: c.hex,
+                          border: quickColor === c.name ? `3px solid ${cfg.theme.primary}` : '1px solid rgba(0,0,0,0.25)',
+                          cursor: 'pointer',
+                        }}
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                <button type="button" className="ec-btn" onClick={() => { onAddToCart(quickProd); setQuickProd(null); }} style={{ background: cfg.theme.primary, color: '#FFFFFF' }}>
+                {quickProd.variants.map((v) => (
+                  <button
+                    key={v}
+                    type="button"
+                    className="ec-btn"
+                    onClick={() => setQuickSize(v)}
+                    style={{ background: quickSize === v ? cfg.theme.primary : cfg.theme.surfaceAlt, color: quickSize === v ? '#FFFFFF' : cfg.theme.text, borderRadius: 8 }}
+                  >
+                    {v}
+                  </button>
+                ))}
+              </div>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className="ec-btn"
+                  onClick={() => {
+                    const variantLabel = quickColor ? `${quickSize || quickProd.variants[0]} · ${quickColor}` : (quickSize || quickProd.variants[0]);
+                    onAddToCart(quickProd, variantLabel);
+                    setQuickProd(null);
+                  }}
+                  style={{ background: cfg.theme.primary, color: '#FFFFFF' }}
+                >
                   Add to Cart
                 </button>
                 <button type="button" className="ec-btn" onClick={() => setQuickProd(null)} style={{ border: `1px solid ${cfg.theme.border}` }}>
