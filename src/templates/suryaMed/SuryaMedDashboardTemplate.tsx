@@ -3,7 +3,7 @@ import { TemplateDocument } from '../../types/template';
 import { NavigationShell } from '../NavigationShell';
 import { SuryaShell } from './SuryaShell';
 import { SuryaPageId } from './suryaData';
-import { SuryaLang } from './suryaI18n';
+import { SURYA_I18N, SuryaLang } from './suryaI18n';
 import { SuryaHome } from './pages/SuryaHome';
 import {
   SuryaAboutPage,
@@ -101,13 +101,27 @@ export const SuryaMedDashboardTemplate: React.FC<SuryaMedDashboardTemplateProps>
     }
   };
 
+  const t = SURYA_I18N[lang];
+  const suryaNavItems = [
+    { id: 'home', label: t.nav.home, href: '#home', icon: 'home' },
+    { id: 'about', label: t.nav.about, href: '#about', icon: 'book' },
+    { id: 'specialties', label: t.nav.specialties, href: '#specialties', icon: 'layers' },
+    { id: 'doctors', label: t.nav.doctors, href: '#doctors', icon: 'stethoscope' },
+    { id: 'appointments', label: t.nav.appointments, href: '#appointments', icon: 'calendar' },
+    { id: 'video-consult', label: t.nav.videoConsult, href: '#video-consult', icon: 'video' },
+    { id: 'packages', label: t.nav.packages, href: '#packages', icon: 'heart' },
+    { id: 'portal', label: t.nav.portal, href: '#portal', icon: 'shield' },
+    { id: 'international', label: t.nav.international, href: '#international', icon: 'globe' },
+    { id: 'emergency', label: t.nav.emergency, href: '#emergency', icon: 'phone' },
+  ];
+
   return (
     <NavigationShell
       navMode={doc.navMode}
-      brandName={doc.brandName || 'SuryaMed Super Speciality'}
+      brandName={t.brandName}
       logoIcon={doc.logoIcon}
-      navItems={doc.navItems}
-      ctaLabel={doc.ctaLabel}
+      navItems={suryaNavItems}
+      ctaLabel={t.bookAppointment}
       activeNavId={page}
       onNavigate={(navId) => navigate(NAV_TO_PAGE[navId] || 'home')}
     >

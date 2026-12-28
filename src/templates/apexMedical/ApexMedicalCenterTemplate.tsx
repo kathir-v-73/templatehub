@@ -34,12 +34,14 @@ export const ApexMedicalCenterTemplate: React.FC<ApexMedicalCenterTemplateProps>
     { id: 'home', label: 'Home', href: '#home', icon: 'home' },
     { id: 'about', label: 'About', href: '#about', icon: 'book' },
     { id: 'specialties', label: 'Specialties', href: '#specialties', icon: 'layers' },
-    { id: 'find-doctor', label: 'Doctors', href: '#find-doctor', icon: 'stethoscope' },
+    { id: 'find-doctor', label: 'Find a Doctor', href: '#find-doctor', icon: 'stethoscope' },
+    { id: 'appointments', label: 'Appointments', href: '#appointments', icon: 'calendar' },
     { id: 'health-packages', label: 'Packages', href: '#health-packages', icon: 'heart' },
     { id: 'myhealth', label: 'Prism Portal', href: '#myhealth', icon: 'shield' },
+    { id: 'emergency-contact', label: 'Emergency', href: '#emergency', icon: 'phone' },
   ];
 
-  const brandName = doc.brandName || 'Apex Medical Center';
+  const brandName = 'Apex Medical Center';
 
   return (
     <NavigationShell

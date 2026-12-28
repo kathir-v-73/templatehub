@@ -22,6 +22,7 @@ export const SuryaHome: React.FC<SuryaHomeProps> = ({ lang, onNavigate }) => {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 36, maxWidth: 1180, margin: '0 auto' }}>
+      <style>{`#surya-hero-title { color: #FFFFFF !important; }`}</style>
       {/* 1. Clinical Command Hero */}
       <section
         style={{
@@ -52,7 +53,7 @@ export const SuryaHome: React.FC<SuryaHomeProps> = ({ lang, onNavigate }) => {
           >
             {t.heroTag}
           </span>
-          <h1 style={{ fontSize: 'clamp(1.7rem, 3vw, 2.45rem)', fontWeight: 800, lineHeight: 1.15, margin: '0 0 12px' }}>
+          <h1 id="surya-hero-title" style={{ fontSize: 'clamp(1.7rem, 3vw, 2.45rem)', fontWeight: 800, lineHeight: 1.15, margin: '0 0 12px', color: '#FFFFFF' }}>
             {t.heroTitle}
           </h1>
           <p style={{ color: '#CBD5E1', fontSize: '0.95rem', lineHeight: 1.6, margin: '0 0 20px' }}>{t.heroSub}</p>

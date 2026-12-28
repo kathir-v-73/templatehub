@@ -25,7 +25,6 @@ export const SuryaShell: React.FC<SuryaShellProps> = ({
 }) => {
   const t = SURYA_I18N[lang];
   const [query, setQuery] = useState('');
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems: { id: SuryaPageId; label: string; badge?: string }[] = [
     { id: 'home', label: t.nav.home },
@@ -152,168 +151,8 @@ export const SuryaShell: React.FC<SuryaShellProps> = ({
         </div>
       </div>
 
-      {/* Dashboard Shell: Left Command Sidebar + Main Content */}
-      <div style={{ display: 'flex', alignItems: 'stretch', flexWrap: 'wrap' }}>
-        {/* Left Clinical Command Sidebar */}
-        <aside
-          style={{
-            width: 256,
-            flex: '0 0 256px',
-            background: '#0F172A',
-            color: '#E2E8F0',
-            padding: '20px 14px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 14,
-            borderRight: '1px solid #1E293B',
-          }}
-          className="surya-sidebar"
-        >
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-            <button
-              type="button"
-              onClick={() => onNavigate('home')}
-              style={{
-                background: 'none',
-                border: 'none',
-                color: '#FFFFFF',
-                textAlign: 'left',
-                cursor: 'pointer',
-                padding: 0,
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <span
-                  style={{
-                    width: 34,
-                    height: 34,
-                    borderRadius: 10,
-                    background: 'linear-gradient(135deg, #0D9488, #059669)',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontWeight: 800,
-                    fontSize: '1rem',
-                  }}
-                >
-                  S+
-                </span>
-                <div>
-                  <div style={{ fontWeight: 800, fontSize: '0.96rem', lineHeight: 1.2 }}>{t.brandName}</div>
-                  <div style={{ fontSize: '0.68rem', color: '#94A3B8' }}>Clinical Dashboard</div>
-                </div>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((v) => !v)}
-              aria-label="Toggle menu"
-              style={{
-                background: '#1E293B',
-                color: '#E2E8F0',
-                border: '1px solid #334155',
-                borderRadius: 6,
-                padding: '4px 8px',
-                fontSize: '0.74rem',
-                cursor: 'pointer',
-              }}
-            >
-              Menu
-            </button>
-          </div>
-
-          <nav
-            aria-label="SuryaMed Navigation"
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 4,
-            }}
-          >
-            {navItems.map((item) => {
-              const isActive =
-                page === item.id ||
-                (item.id === 'specialties' && page === 'specialty-detail') ||
-                (item.id === 'doctors' && page === 'doctor-profile');
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => {
-                    onNavigate(item.id);
-                    setMobileMenuOpen(false);
-                  }}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    width: '100%',
-                    textAlign: 'left',
-                    padding: '9px 12px',
-                    borderRadius: 8,
-                    border: 'none',
-                    cursor: 'pointer',
-                    fontSize: '0.84rem',
-                    fontWeight: isActive ? 700 : 500,
-                    background: isActive ? '#0D9488' : 'transparent',
-                    color: isActive ? '#FFFFFF' : '#CBD5E1',
-                  }}
-                >
-                  <span>{item.label}</span>
-                  {item.badge && (
-                    <span
-                      style={{
-                        background: '#DC2626',
-                        color: '#FFFFFF',
-                        fontSize: '0.68rem',
-                        fontWeight: 700,
-                        padding: '2px 6px',
-                        borderRadius: 999,
-                      }}
-                    >
-                      {item.badge}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </nav>
-
-          <div
-            style={{
-              marginTop: 'auto',
-              background: '#1E293B',
-              border: '1px solid #334155',
-              borderRadius: 10,
-              padding: 12,
-              fontSize: '0.76rem',
-            }}
-          >
-            <div style={{ fontWeight: 700, color: '#5EEAD4', marginBottom: 4 }}>24×7 Ambulance Desk</div>
-            <div style={{ color: '#CBD5E1', marginBottom: 8 }}>GPS-tracked ACLS dispatch (Simulated Demo)</div>
-            <button
-              type="button"
-              onClick={() => onNavigate('appointments')}
-              style={{
-                width: '100%',
-                background: '#F59E0B',
-                color: '#0F172A',
-                border: 'none',
-                borderRadius: 7,
-                padding: '8px 10px',
-                fontWeight: 700,
-                fontSize: '0.8rem',
-                cursor: 'pointer',
-              }}
-            >
-              {t.bookAppointment}
-            </button>
-          </div>
-        </aside>
-
-        {/* Main Workspace */}
-        <div style={{ flex: '1 1 320px', minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+      {/* Main Workspace (NavigationShell renders the customizable nav bar/sidebar) */}
+      <div style={{ display: 'flex', flexDirection: 'column' }}>
           {/* Search & Quick Action Header */}
           <header
             style={{
@@ -392,31 +231,6 @@ export const SuryaShell: React.FC<SuryaShellProps> = ({
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-              {mobileMenuOpen && (
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, width: '100%' }}>
-                  {navItems.map((item) => (
-                    <button
-                      key={`mob-${item.id}`}
-                      type="button"
-                      onClick={() => {
-                        onNavigate(item.id);
-                        setMobileMenuOpen(false);
-                      }}
-                      style={{
-                        padding: '5px 10px',
-                        borderRadius: 6,
-                        border: '1px solid #CBD5E1',
-                        background: page === item.id ? '#0D9488' : '#F8FAFC',
-                        color: page === item.id ? '#FFFFFF' : '#0F172A',
-                        fontSize: '0.76rem',
-                        cursor: 'pointer',
-                      }}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
-                </div>
-              )}
               <button
                 type="button"
                 onClick={() => onNavigate('video-consult')}
@@ -552,7 +366,6 @@ export const SuryaShell: React.FC<SuryaShellProps> = ({
               </div>
             </div>
           </footer>
-        </div>
       </div>
     </div>
   );

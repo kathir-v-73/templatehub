@@ -181,3 +181,23 @@ Primary Branch: `main`
   - `src/templates/suryaMed/pages/SuryaCareAndPortal.tsx` (Appointments, Video Consult, Packages, Patient Portal, International, Emergency & Contact)
   - `src/templates/suryaMed/SuryaMedDashboardTemplate.tsx`
   - `src/templates/TemplateRenderer.tsx` (routed `hospital-dashboard` to `SuryaMedDashboardTemplate`)
+
+---
+
+## Release 15 — Navigation Fix on Templates 1–2 & Full 12-Page Upgrade of Hospital Templates 3, 4, and 5
+- **Problem Solved:**
+  1. **Eliminated Duplicate/Generic Navigation on Templates 1 & 2:** Updated `ApexMedicalCenterTemplate.tsx` and `SuryaMedDashboardTemplate.tsx` to pass each hospital's real brand name (`Apex Medical Center` / `SuryaMed Super Speciality`) and real hospital pages (`Home`, `About`, `Specialties`, `Find a Doctor`, `Appointments`, etc.) directly to `NavigationShell` (replacing `ApexCare Medical Center | Overview | Services | Doctor Finder | Reviews | FAQ`), and removed the redundant duplicate sidebar from `SuryaShell.tsx` so `NavigationShell` acts as the single customizable navigation switcher.
+  2. **Fixed Dark-Hero Contrast in Template 2:** Added `#surya-hero-title { color: #FFFFFF !important; }` in `SuryaHome.tsx` so the hero headline stays crisp white on the dark emerald gradient.
+  3. **Upgraded Hospital Templates 3, 4, and 5 (12 Pages Each + Distinct Special Features + 25 Unique Images Each):**
+     - **Template 3 (`hospital-editorial` — PranaCare Institute of Medical Sciences):** Editorial ivory/burgundy palette, Manipal-inspired **Doctor Availability (`Available Today`, `Next 3 Days`, `24x7 On-Call`) & Visit Type (`In-Person OPD`, `Video Consult`, `Home Visit`) filters with clickable time slots**, and `T3_IMAGES`.
+     - **Template 4 (`hospital-visual` — VedaMax Health City):** Bold navy/cyan/coral palette, Max-inspired **WhatsApp Booking Demo Modal + "Talk to a Doctor Now" Live Video Queue**, and `T4_IMAGES`.
+     - **Template 5 (`hospital-app-style` — NavaJeevan Health Network):** Mobile-first sky-blue/mint palette, Narayana Health-inspired **Overseas Patient Medical Report Upload** (file picker + demo MRI attach + triage tracker), and `T5_IMAGES`.
+- **Files Added / Changed:**
+  - `src/templates/apexMedical/ApexMedicalCenterTemplate.tsx`
+  - `src/templates/suryaMed/SuryaMedDashboardTemplate.tsx`
+  - `src/templates/suryaMed/SuryaShell.tsx`
+  - `src/templates/suryaMed/pages/SuryaHome.tsx`
+  - `src/templates/hospitalSuite/hospitalSuiteImages.ts` (added)
+  - `src/templates/hospitalSuite/hospitalSuiteData.ts` (added)
+  - `src/templates/hospitalSuite/HospitalSuiteTemplate.tsx` (added)
+  - `src/templates/TemplateRenderer.tsx` (routed `hospital-editorial`, `hospital-visual`, `hospital-app-style` to `HospitalSuiteTemplate`)
