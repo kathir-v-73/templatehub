@@ -6,6 +6,7 @@ import { STUDIO_ANIMATIONS } from '../data/studioPresets';
 import { NavigationShell } from './NavigationShell';
 import { SectionRenderer } from './sections/SectionRenderer';
 import { ApexMedicalCenterTemplate } from './apexMedical/ApexMedicalCenterTemplate';
+import { SuryaMedDashboardTemplate } from './suryaMed/SuryaMedDashboardTemplate';
 import { FashionTemplate } from './fashion/FashionTemplate';
 import { ManufacturingTemplate } from './manufacturing/ManufacturingTemplate';
 import { UniversalSiteTemplate } from './studio/UniversalSiteTemplate';
@@ -175,6 +176,8 @@ export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
       )}
       {doc.id === 'hospital-corporate' ? (
         <ApexMedicalCenterTemplate doc={doc} />
+      ) : doc.id === 'hospital-dashboard' ? (
+        <SuryaMedDashboardTemplate doc={doc} />
       ) : doc.domainId === 'fashion' ? (
         <FashionTemplate doc={doc} />
       ) : doc.categoryId === 'manufacturing' ? (

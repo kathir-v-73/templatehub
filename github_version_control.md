@@ -162,3 +162,22 @@ Primary Branch: `main`
   - `src/templates/apexMedical/pages/ApexAboutAndSpecialties.tsx` (added)
   - `src/templates/apexMedical/pages/ApexCareAndPortal.tsx` (added)
   - Removed obsolete `ApexCare.tsx`, `ApexResources.tsx`, `ApexPortal.tsx`
+
+---
+
+## Release 14 — Hospital Template 2 (`hospital-dashboard`): SuryaMed Super Speciality 12-Page Upgrade & EN/TA/HI Language Switcher
+- **Problem Solved:**
+  1. Upgraded `hospital-dashboard` (**SuryaMed Super Speciality**) into a 12-page clinical command-dashboard hospital website with a dark slate sidebar (`#0F172A`), emerald/teal clinical palette (`#064E3B` / `#0D9488`), and amber emergency accents (`#F59E0B`), completely distinct from Template 1.
+  2. Added the **Fortis-inspired Language Switcher** (`English`, `தமிழ்`, `हिन्दी`) in the top emergency utility bar, persisted in `localStorage` (`suryamed_lang_v1`), translating navigation, hero, quick actions, section headings, and demo banners.
+  3. Added 25 completely unique Unsplash images (`T2_IMAGES` in `suryaImages.ts`) with **0 overlap** against `T1_IMAGES` and **0 internal duplicates**.
+  4. Wired `NavigationShell` `activeNavId` and `onNavigate` in `SuryaMedDashboardTemplate.tsx` so both `NavigationShell` and `SuryaShell` route seamlessly across all 12 pages.
+- **Files Added / Changed:**
+  - `src/templates/suryaMed/suryaImages.ts` (25 unique images)
+  - `src/templates/suryaMed/suryaI18n.ts` (EN / TA / HI dictionary)
+  - `src/templates/suryaMed/suryaData.ts` (12-page sample data for SuryaMed)
+  - `src/templates/suryaMed/SuryaShell.tsx` (command sidebar, live search, language switcher, breadcrumbs, footer)
+  - `src/templates/suryaMed/pages/SuryaHome.tsx` (8-section Home)
+  - `src/templates/suryaMed/pages/SuryaAboutSpecialtiesDoctors.tsx` (About, Specialties, Specialty Detail, Find a Doctor, Doctor Profile)
+  - `src/templates/suryaMed/pages/SuryaCareAndPortal.tsx` (Appointments, Video Consult, Packages, Patient Portal, International, Emergency & Contact)
+  - `src/templates/suryaMed/SuryaMedDashboardTemplate.tsx`
+  - `src/templates/TemplateRenderer.tsx` (routed `hospital-dashboard` to `SuryaMedDashboardTemplate`)
