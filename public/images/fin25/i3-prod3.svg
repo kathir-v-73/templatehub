@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" aria-label="Veritas Shield Life · Core Plan 3">
+  <rect width="800" height="480" rx="20" fill="#FAFAF9"/>
+  <path d="M400 84 L488 122 V190 C488 242 400 286 400 286 C400 286 312 242 312 190 V122 Z" fill="#D4AF37" opacity="0.26" stroke="#D4AF37" stroke-width="5"/><polyline points="366,184 392,212 440,158" fill="none" stroke="#D4AF37" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="366" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" letter-spacing="2" fill="#3F3F46">VERITAS SHIELD LIFE · SAMPLE ASSET</text>
+  <text x="400" y="410" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-weight="700" fill="#0F172A">Veritas Shield Life · Core Plan 3</text>
+</svg>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" aria-label="ClearCover Protection · Core Plan 3">
+  <rect width="800" height="480" rx="20" fill="#0E7490"/>
+  <circle cx="240" cy="190" r="76" fill="none" stroke="#22D3EE" stroke-width="18"/><circle cx="240" cy="190" r="34" fill="#22D3EE"/><rect x="370" y="140" width="280" height="28" rx="9" fill="#22D3EE"/><rect x="370" y="186" width="220" height="20" rx="8" fill="#FFFFFF" opacity="0.25"/><rect x="370" y="222" width="170" height="20" rx="8" fill="#FFFFFF" opacity="0.16"/>
+  <text x="400" y="366" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" letter-spacing="2" fill="#22D3EE">CLEARCOVER PROTECTION · SAMPLE ASSET</text>
+  <text x="400" y="410" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-weight="700" fill="#FFFFFF">ClearCover Protection · Core Plan 3</text>
+</svg>

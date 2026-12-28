@@ -330,3 +330,28 @@ Primary Branch: `main`
   - `public/images/edu20/*` (`24` JPEGs + `136` XML-valid SVGs = `160` local assets)
   - `src/templates/eduSuite/eduTypes.ts`, `eduImages.ts`, `eduCollegeData.ts`, `eduCoursesData.ts`, `eduCoachingData.ts`, `eduPreschoolData.ts`, `EduSharedComponents.tsx`, `EduUniqueFeatures.tsx`, `EduSuiteTemplate.tsx`, `Edu20Entry.tsx`
   - `src/templates/TemplateRenderer.tsx`, `src/templates/styles/navigation.css`
+
+
+---
+
+## Release 23 — 25 Config-Driven High-Trust Finance Templates (`5 Bank`, `5 Insurance`, `5 Investment`, `5 Accounting`, `5 Loan`)
+- **Problem Solved:** Built all 25 high-trust Finance templates across Bank (`bank-*`), Insurance (`insurance-*`), Investment (`investment-*`), Accounting (`accounting-*`), and Loan Services (`loan-services-*`) from a single config-driven modular architecture (`FinSuiteTemplate`, `FinSharedComponents`, `FinUniqueFeatures`, `finMath`, `finTypes`) wrapped inside `NavigationShell`:
+  1. **10 Interconnected Pages & High-Trust Home Flow:** Every template implements `Home` (Header -> Hero -> Quick Actions -> Products -> Calculator Preview -> Unique Feature Preview -> Security & Trust -> How It Works -> Testimonials -> FAQs -> Footer), `About`, `Products`, `Product Detail`, `Calculator`, `Apply / Sign Up`, `Dashboard` (demo login/logout, notifications, security tips, simulated transaction log, downloadable sample `.txt` statement), `Unique Feature`, `Contact` (Branch/Locator & FAQs), and `Legal` (Privacy, Terms & Non-Advisory Disclosures).
+  2. **25 Distinct Domain Features (`localStorage` Persisted):**
+     - **Bank (5):** Spending Insights Chart (`bank-corporate`), Savings Goals (`bank-dashboard`), Card Freeze & Limits (`bank-editorial`), Bill Payment Scheduler (`bank-visual`), Senior-Friendly Mode w/ Large Text & EN/தமிழ்/हिन्दी Switcher (`bank-app-style`).
+     - **Insurance (5):** Premium Estimator (`insurance-corporate`), Plan Comparison (`insurance-dashboard`), Claim Tracker w/ Simulated Document Upload (`insurance-editorial`), Family Cover Planner (`insurance-visual`), Cashless Hospital & Garage Finder (`insurance-app-style`).
+     - **Investment (5):** Start-of-Month SIP Calculator (`investment-corporate`), Goal-Based Planner (`investment-dashboard`), Portfolio Allocation Charts (`investment-editorial`), Fund Comparison (`investment-visual`), Practice Trading w/ ₹1,00,000 Virtual Capital (`investment-app-style`).
+     - **Accounting (5):** GST Invoice w/ CGST/SGST/IGST Split (`accounting-corporate`), Quotation to Sales Conversion w/ ₹0 Received on Draft Quotes (`accounting-dashboard`), Stock & Low-Stock Alerts (`accounting-editorial`), Profit & Loss Dashboard (`accounting-visual`), Payment Due Reminders (`accounting-app-style`).
+     - **Loan Services (5):** EMI Calculator w/ Month-by-Month Repayment Schedule (`loan-services-corporate`), Eligibility Checker (`loan-services-dashboard`), Loan Comparison (`loan-services-editorial`), Document Checklist & Simulated Upload (`loan-services-visual`), Prepayment Savings Calculator (`loan-services-app-style`).
+  3. **Verified Exact Finance Math (`finMath.ts`):**
+     - EMI (`100000` at `12%` p.a. for `12` months) = **`₹8,884.88`** (`0%` interest = **`₹8,333.33`**).
+     - SIP (`5000` monthly, start of month, `12%` p.a. for `12` months) = **`₹64,046.64`**.
+     - GST (`1000` at `18%` intra-state) = **`CGST ₹90 + SGST ₹90, Total ₹1,180`**.
+  4. **150 Unique Brand-Free Local Assets (`6` per Template):** `150` XML-validated local SVGs in `public/images/fin25/` (`Fin25ImageRefs=150 Unique=150 Dups=0 Missing=0`), `0` real bank/company names, and strict safety notices (never requesting real Aadhaar, PAN, card numbers, OTP, or bank passwords).
+  5. **Browser QA Fixes Resolved & Re-Tested:**
+     - Fixed `FinApplyPanel` phone validation in `src/templates/finSuite/FinSharedComponents.tsx` to reject negative/non-phone strings (e.g. `"-12345678"`).
+     - Fixed `FinDashboardPanel` `txns` state to persist simulated transactions to `localStorage` (`th_fin_txns_${cfg.id}`) across `page.reload()`.
+- **Files Added / Changed:**
+  - `public/images/fin25/*` (`150` XML-valid local SVGs)
+  - `src/templates/finSuite/finMath.ts`, `finTypes.ts`, `finImages.ts`, `finBankData.ts`, `finInsuranceData.ts`, `finInvestmentData.ts`, `finAccountingData.ts`, `finLoanData.ts`, `FinSharedComponents.tsx`, `FinUniqueFeatures.tsx`, `FinSuiteTemplate.tsx`, `Fin25Entry.tsx`
+  - `src/templates/TemplateRenderer.tsx`, `github_version_control.md`
