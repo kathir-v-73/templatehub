@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="GMAT Focus Quant/DI">
+  <rect width="800" height="500" rx="22" fill="#701A75"/>
+  <path d="M120 265 L230 165 L350 225 L480 128 L660 190" fill="none" stroke="#E11D48" stroke-width="10" stroke-linecap="round"/><circle cx="230" cy="165" r="14" fill="#E11D48"/><circle cx="480" cy="128" r="14" fill="#FFFFFF"/><rect x="140" y="286" width="520" height="16" rx="8" fill="#FFFFFF" opacity="0.18"/>
+  <text x="400" y="376" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="800" letter-spacing="2" fill="#E11D48">CLEARSTEP CAT &amp; GMAT · PROG2</text>
+  <text x="400" y="424" text-anchor="middle" font-family="Georgia, serif" font-size="27" font-weight="700" fill="#FFFFFF">GMAT Focus Quant/DI</text>
+</svg>

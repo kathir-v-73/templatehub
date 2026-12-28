@@ -310,3 +310,23 @@ Primary Branch: `main`
   - `public/images/school/*` (`26` Wikimedia JPEGs + `54` bespoke XML-valid SVGs = `80` local files)
   - `src/templates/schoolSuite/schoolImages.ts`, `schoolI18n.ts`, `schoolData.ts`, `SchoolSignatureModules.tsx`, `SchoolPortalsSection.tsx`, `SchoolSuiteTemplate.tsx`
   - `src/engine/fontLoader.ts`, `src/templates/TemplateRenderer.tsx`, `src/templates/NavigationShell.tsx`, `src/templates/styles/navigation.css`
+
+---
+
+## Release 22 — 20 Config-Driven Education Templates (`5 College`, `5 Online Course`, `5 Coaching`, `5 Preschool`)
+- **Problem Solved:** Built all 20 templates across College (`college-*`), Online Courses (`online-courses-*`), Coaching (`coaching-center-*`), and Preschool (`preschool-*`) from a single config-driven modular architecture (`EduSuiteTemplate`, `EduSharedComponents`, `EduUniqueFeatures`, `eduTypes`) wrapped cleanly inside `NavigationShell`:
+  1. **Exact 8-Page + Gallery Multi-Page Structure & Ordered Home:** Every template implements `Home` (ordered Header -> Hero w/ 1 Main Button -> Search/Quick Enquiry -> Programs -> Why Us -> Unique Feature Preview -> Numbers -> Testimonials -> News -> FAQs -> Footer), `About`, `Programs`, `Program Detail`, `Apply / Enrol` (+ Cart & Simulated Payment w/ `localStorage` persistence), `Login Dashboard` (single-user isolation), `Unique Signature Feature`, `Gallery` (+ `Escape`-closable Lightbox), and `Contact` (+ SVG Campus Map, FAQs & Policy).
+  2. **20 Distinct Signature Features (`localStorage` Persisted):**
+     - **College (5):** Placement Tracker by Year & Company (`college-corporate`), Department & Course Explorer (`college-dashboard`), Hostel Room Booking (`college-editorial`), Alumni Directory & Mentor Request (`college-visual`), Scholarship Eligibility Checker (`college-app-style`).
+     - **Online Courses (5):** Video Lessons w/ Saved Progress (`online-courses-corporate`), Timed Quiz w/ Score & Explanations (`online-courses-dashboard`), Certificate Generator + Sample ID Verification (`online-courses-editorial`), Live Class Calendar + Reminders (`online-courses-visual`), Career Learning Path w/ Milestones (`online-courses-app-style`).
+     - **Coaching (5):** Timed Mock Test w/ Question Palette (`coaching-center-corporate`), Subject Rank Analysis Charts (`coaching-center-dashboard`), Batch Comparison & Seat Booking (`coaching-center-editorial`), Doubt Posting w/ Simulated Photo Upload (`coaching-center-visual`), Daily Target Study Planner (`coaching-center-app-style`).
+     - **Preschool (5):** Daily Activity Diary (`preschool-corporate`), Meal & Nap Log (`preschool-dashboard`), Authorised Pickup List (`preschool-editorial`), Child Milestone Journal (`preschool-visual`), School Visit Slot Booking (`preschool-app-style`).
+  3. **160 Unique Child-Safe Local Assets (`8` per Template):** `24` verified free-licence Wikimedia architectural/lab/workspace/book JPEGs (`0` real children) + `136` bespoke XML-validated local SVGs (`public/images/edu20/`), zero repeated images across all 20 templates (`Edu20ImageRefs=160 Unique=160 Dups=0 Missing=0`).
+  4. **QA Bugs Caught & Fixed Live:**
+     - Fixed `.th-nav-bottom` 5-column responsive grid + ellipsis text clamping in `src/templates/styles/navigation.css` to eliminate `360px` bottom bar clipping (`Cart / Pay` concise label).
+     - Fixed inline timer ticks on `Timed Quiz` & `Mock Test` and added `Retake Mock` reset control in `EduUniqueFeatures.tsx`.
+     - Fixed word/alias-aware `"AI"` quick search (`artificial intelligence`), aligned T2–T5 per-college program titles with SVG illustrations, eliminated duplicate `(Sample)` suffix on RankMetric charts, set instant `window.scrollTo(0, 0)` on route changes, and added `noValidate` so past-date `role="alert"` banners show uniformly.
+- **Files Added / Changed:**
+  - `public/images/edu20/*` (`24` JPEGs + `136` XML-valid SVGs = `160` local assets)
+  - `src/templates/eduSuite/eduTypes.ts`, `eduImages.ts`, `eduCollegeData.ts`, `eduCoursesData.ts`, `eduCoachingData.ts`, `eduPreschoolData.ts`, `EduSharedComponents.tsx`, `EduUniqueFeatures.tsx`, `EduSuiteTemplate.tsx`, `Edu20Entry.tsx`
+  - `src/templates/TemplateRenderer.tsx`, `src/templates/styles/navigation.css`

@@ -19,6 +19,7 @@ const PharmacySuiteTemplate = lazy(() => import('./pharmacySuite/PharmacySuiteTe
 const LabSuiteTemplate = lazy(() => import('./labSuite/LabSuiteTemplate').then((m) => ({ default: m.LabSuiteTemplate })));
 const TelemedSuiteTemplate = lazy(() => import('./telemedSuite/TelemedSuiteTemplate').then((m) => ({ default: m.TelemedSuiteTemplate })));
 const SchoolSuiteTemplate = lazy(() => import('./schoolSuite/SchoolSuiteTemplate').then((m) => ({ default: m.SchoolSuiteTemplate })));
+const Edu20Entry = lazy(() => import('./eduSuite/Edu20Entry').then((m) => ({ default: m.Edu20Entry })));
 const FashionTemplate = lazy(() => import('./fashion/FashionTemplate').then((m) => ({ default: m.FashionTemplate })));
 const ManufacturingTemplate = lazy(() => import('./manufacturing/ManufacturingTemplate').then((m) => ({ default: m.ManufacturingTemplate })));
 const UniversalSiteTemplate = lazy(() => import('./studio/UniversalSiteTemplate').then((m) => ({ default: m.UniversalSiteTemplate })));
@@ -203,6 +204,8 @@ export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
         <TelemedSuiteTemplate doc={doc} chainId={doc.id as TelemedTemplateId} />
       ) : doc.domainId === 'school' ? (
         <SchoolSuiteTemplate doc={doc} schoolId={doc.id as SchoolTemplateId} />
+      ) : doc.domainId === 'college' || doc.domainId === 'online-courses' || doc.domainId === 'coaching-center' || doc.domainId === 'preschool' ? (
+        <Edu20Entry doc={doc} />
       ) : doc.domainId === 'fashion' ? (
         <FashionTemplate doc={doc} />
       ) : doc.categoryId === 'manufacturing' ? (

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="INPhO Mechanics">
+  <rect width="800" height="500" rx="22" fill="#F7FEE7"/>
+  <path d="M120 265 L230 165 L350 225 L480 128 L660 190" fill="none" stroke="#65A30D" stroke-width="10" stroke-linecap="round"/><circle cx="230" cy="165" r="14" fill="#65A30D"/><circle cx="480" cy="128" r="14" fill="#0F172A"/><rect x="140" y="286" width="520" height="16" rx="8" fill="#0F172A" opacity="0.18"/>
+  <text x="400" y="376" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="800" letter-spacing="2" fill="#18181B">VELOCITY OLYMPIAD HUB · PROG3</text>
+  <text x="400" y="424" text-anchor="middle" font-family="Georgia, serif" font-size="27" font-weight="700" fill="#0F172A">INPhO Mechanics</text>
+</svg>
