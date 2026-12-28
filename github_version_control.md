@@ -144,3 +144,21 @@ Primary Branch: `main`
   - `src/components/editor/EditorToolbar.tsx`
   - `src/components/editor/PropertiesPanel.tsx`
   - `src/pages/EditorPage.tsx`
+
+---
+
+## Release 13 — Hospital Template 1 (`hospital-corporate`): 12-Page Indian Hospital Upgrade & Personal Health Record Timeline
+- **Problem Solved:**
+  1. Upgraded `hospital-corporate` (**Apex Medical Center**) to a full 12-page Indian tertiary-care hospital website: Home (8-section rhythm with emergency header, quick actions, key numbers, 8 specialties, health packages, featured doctors, patient stories, FAQs), About, Specialties (searchable), Specialty Detail, Find a Doctor (filters + sort), Doctor Profile, Book Appointment (demo slot booking + confirmation), Video Consultation, Health Packages (inclusions + comparison table), Patient Portal (sample reports, prescriptions, bills + **Apollo Prism-inspired Personal Health Record Timeline** with category filter & `+ Add (Demo)`), International Patients, and Emergency & Contact (ambulance simulation + campus map).
+  2. Fixed `NavigationShell` link routing by passing `activeNavId` and `onNavigate` in `ApexMedicalCenterTemplate.tsx` so both top/sidebar/mobile `NavigationShell` links and `ApexShell` menu links switch pages cleanly.
+  3. Replaced all duplicated images with 25 distinct, non-repeating Unsplash photos (`T1_IMAGES` in `apexImages.ts`) covering hospital building, reception, ward, operation theatre, lab, ambulance, nursing, patients, video consult, international desk, 6 unique doctors, and 8 specialties.
+  4. Labeled all doctors, prices, numbers, reviews, and accreditations as Sample Data, with on-screen demo notices for booking, video consult, payments, and health record additions.
+- **Files Added / Changed / Removed:**
+  - `src/templates/apexMedical/apexImages.ts` (added)
+  - `src/templates/apexMedical/apexData.ts` (rewritten for 12-page structure & Indian hospital sample data)
+  - `src/templates/apexMedical/ApexShell.tsx` (updated emergency header, live search, breadcrumbs, 12-page navigation & footer)
+  - `src/templates/apexMedical/ApexMedicalCenterTemplate.tsx` (wired `NavigationShell` `activeNavId`/`onNavigate` + 12-page router)
+  - `src/templates/apexMedical/pages/ApexHome.tsx` (8-section home page)
+  - `src/templates/apexMedical/pages/ApexAboutAndSpecialties.tsx` (added)
+  - `src/templates/apexMedical/pages/ApexCareAndPortal.tsx` (added)
+  - Removed obsolete `ApexCare.tsx`, `ApexResources.tsx`, `ApexPortal.tsx`

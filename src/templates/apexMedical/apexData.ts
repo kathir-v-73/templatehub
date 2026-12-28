@@ -1,27 +1,24 @@
+import { T1_IMAGES } from './apexImages';
+
 export type ApexPageId =
   | 'home'
+  | 'about'
+  | 'specialties'
+  | 'specialty-detail'
   | 'find-doctor'
   | 'doctor-profile'
-  | 'locations'
-  | 'departments'
   | 'appointments'
   | 'virtual-visits'
-  | 'second-opinion'
-  | 'urgent-care'
+  | 'health-packages'
   | 'myhealth'
-  | 'patients-visitors'
-  | 'billing-insurance'
-  | 'health-library'
-  | 'blog-podcasts'
-  | 'giving'
-  | 'careers'
-  | 'help-contact'
-  | 'legal-reference';
+  | 'international'
+  | 'emergency-contact';
 
 export interface ApexDoctor {
   id: string;
   name: string;
   credentials: string;
+  experience: string;
   specialty: string;
   departmentId: string;
   locationId: string;
@@ -61,8 +58,32 @@ export interface ApexDepartment {
   letter: string;
   summary: string;
   phone: string;
-  services: string[];
+  image: string;
+  conditions: string[];
+  treatments: string[];
   highlights: string[];
+  faqs: { q: string; a: string }[];
+}
+
+export interface ApexHealthPackage {
+  id: string;
+  name: string;
+  priceInr: string;
+  testsCount: number;
+  fasting: string;
+  recommendedFor: string;
+  highlighted?: boolean;
+  inclusions: string[];
+}
+
+export interface ApexPrismEvent {
+  id: string;
+  date: string;
+  type: 'Lab Report' | 'Prescription' | 'Imaging' | 'Consultation' | 'Vaccination';
+  title: string;
+  doctor: string;
+  summary: string;
+  status: string;
 }
 
 export interface ApexAppointment {
@@ -72,235 +93,132 @@ export interface ApexAppointment {
   doctorName: string;
   date: string;
   time: string;
-  visitType: 'In-Person' | 'Virtual';
+  visitType: 'In-Person' | 'Video';
   patientName: string;
   reason: string;
   status: 'Confirmed' | 'Checked In' | 'Rescheduled' | 'Cancelled';
 }
 
-export interface ApexLibraryArticle {
-  id: string;
-  letter: string;
-  category: 'Disease' | 'Symptom' | 'Treatment';
-  title: string;
-  summary: string;
-  readTime: string;
-  reviewedBy: string;
-  sections: { heading: string; body: string }[];
-}
-
-export interface ApexBlogPost {
-  id: string;
-  category: string;
-  title: string;
-  author: string;
-  date: string;
-  readTime: string;
-  excerpt: string;
-  body: string;
-}
-
-export interface ApexPodcastEpisode {
-  id: string;
-  number: string;
-  title: string;
-  guest: string;
-  duration: string;
-  summary: string;
-}
-
-export interface ApexJob {
-  id: string;
-  title: string;
-  department: string;
-  location: string;
-  type: 'Full-Time' | 'Part-Time' | 'Remote';
-  posted: string;
-  summary: string;
-  requirements: string[];
-}
-
 export const APEX_DOCTORS: ApexDoctor[] = [
   {
     id: 'dr-elena-rostova',
-    name: 'Dr. Elena Rostova',
-    credentials: 'MD, FACC',
+    name: 'Dr. Ananya Deshmukh',
+    credentials: 'MD, DM (Cardiology)',
+    experience: '18 Years Experience',
     specialty: 'Cardiology',
     departmentId: 'cardiology',
     locationId: 'main-campus',
-    locationName: 'Apex Main Campus',
+    locationName: 'Apex Flagship Hospital, Bengaluru',
     rating: 4.9,
     reviewCount: 284,
-    languages: ['English', 'Spanish'],
+    languages: ['English', 'Hindi', 'Kannada'],
     gender: 'Female',
     virtualVisit: true,
     nextAvailable: 'Today, 2:30 PM',
     availableTimes: ['09:30 AM', '11:00 AM', '02:30 PM', '04:15 PM'],
-    qualifications: ['MD, Johns Hopkins University', 'Fellowship in Interventional Cardiology', 'Board Certified, Cardiovascular Disease'],
-    bio: 'Specializes in structural heart care, preventive cardiology, and minimally invasive valve repair.',
-    image: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=500&q=80',
+    qualifications: ['MD (Internal Medicine), AIIMS New Delhi', 'DM Cardiology, CMC Vellore', 'Fellowship in Structural Heart Repair'],
+    bio: 'Senior Interventional Cardiologist specializing in complex angioplasty, TAVI valve repair, and preventive heart care.',
+    image: T1_IMAGES.doc1,
   },
   {
     id: 'dr-marcus-chen',
-    name: 'Dr. Marcus Chen',
-    credentials: 'MD, PhD',
+    name: 'Dr. Vikramaditya Rao',
+    credentials: 'MD, DM (Neurology)',
+    experience: '15 Years Experience',
     specialty: 'Neurology',
     departmentId: 'neurology',
     locationId: 'main-campus',
-    locationName: 'Apex Main Campus',
+    locationName: 'Apex Flagship Hospital, Bengaluru',
     rating: 4.8,
     reviewCount: 196,
-    languages: ['English', 'Mandarin'],
+    languages: ['English', 'Telugu', 'Hindi'],
     gender: 'Male',
     virtualVisit: true,
     nextAvailable: 'Tomorrow, 10:00 AM',
     availableTimes: ['10:00 AM', '01:30 PM', '03:45 PM'],
-    qualifications: ['MD/PhD, Stanford University', 'Residency in Neurology, Mass General', 'Board Certified, Vascular Neurology'],
-    bio: 'Leads stroke recovery and complex migraine therapeutics with neuro-imaging precision.',
-    image: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=500&q=80',
+    qualifications: ['MD, PGIMER Chandigarh', 'DM Neurology, NIMHANS Bengaluru', 'Stroke & Neuro-Intervention Cert.'],
+    bio: 'Leads 24/7 rapid stroke thrombolysis, epilepsy monitoring, and complex migraine therapeutics.',
+    image: T1_IMAGES.doc2,
   },
   {
     id: 'dr-priya-nair',
-    name: 'Dr. Priya Nair',
-    credentials: 'MD, FAAOS',
+    name: 'Dr. Meenakshi Iyer',
+    credentials: 'MS (Ortho), MCh',
+    experience: '14 Years Experience',
     specialty: 'Orthopedics',
     departmentId: 'orthopedics',
     locationId: 'westside-clinic',
-    locationName: 'Apex Westside Outpatient',
+    locationName: 'Apex Whitefield Specialty Clinic',
     rating: 4.9,
     reviewCount: 231,
-    languages: ['English', 'Hindi'],
+    languages: ['English', 'Tamil', 'Malayalam'],
     gender: 'Female',
     virtualVisit: false,
     nextAvailable: 'Tomorrow, 9:00 AM',
     availableTimes: ['09:00 AM', '11:30 AM', '02:00 PM'],
-    qualifications: ['MD, University of Michigan', 'Sports Medicine & Joint Reconstruction Fellowship', 'Board Certified, Orthopedic Surgery'],
-    bio: 'Focuses on robotic-assisted knee/hip preservation and athletic ligament reconstruction.',
-    image: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=500&q=80',
+    qualifications: ['MS Orthopedics, Madras Medical College', 'Robotic Joint Arthroplasty Fellowship, Munich'],
+    bio: 'Focuses on robotic-assisted knee/hip preservation and minimally invasive sports ligament reconstruction.',
+    image: T1_IMAGES.doc3,
   },
   {
     id: 'dr-david-okafor',
-    name: 'Dr. David Okafor',
-    credentials: 'MD, FAAP',
+    name: 'Dr. Arvind Krishnan',
+    credentials: 'MD, FIAP (Pediatrics)',
+    experience: '16 Years Experience',
     specialty: 'Pediatrics',
     departmentId: 'pediatrics',
     locationId: 'north-regional',
-    locationName: 'Apex North Regional',
+    locationName: 'Apex Chennai Regional Hospital',
     rating: 5.0,
     reviewCount: 312,
-    languages: ['English', 'French'],
+    languages: ['English', 'Tamil', 'Hindi'],
     gender: 'Male',
     virtualVisit: true,
     nextAvailable: 'Today, 4:00 PM',
     availableTimes: ['08:30 AM', '10:30 AM', '04:00 PM'],
-    qualifications: ['MD, Columbia University', 'Pediatric Chief Resident, Children’s National', 'Fellow, American Academy of Pediatrics'],
-    bio: 'Dedicated to preventive pediatric wellness, adolescent medicine, and childhood asthma care.',
-    image: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=500&q=80',
+    qualifications: ['MD Pediatrics, JIPMER Puducherry', 'Fellow, Indian Academy of Pediatrics'],
+    bio: 'Dedicated to newborn wellness, pediatric respiratory allergy, and childhood immunization schedules.',
+    image: T1_IMAGES.doc4,
   },
   {
     id: 'dr-sofia-alvarez',
-    name: 'Dr. Sofia Alvarez',
-    credentials: 'MD, FACP',
+    name: 'Dr. Kavita Kulkarni',
+    credentials: 'MD (Internal Medicine)',
+    experience: '11 Years Experience',
     specialty: 'Primary Care',
     departmentId: 'primary-care',
     locationId: 'express-downtown',
-    locationName: 'Apex Downtown Express',
+    locationName: 'Apex Indiranagar Express Care',
     rating: 4.7,
     reviewCount: 175,
-    languages: ['English', 'Spanish'],
+    languages: ['English', 'Hindi', 'Marathi'],
     gender: 'Female',
     virtualVisit: true,
     nextAvailable: 'Today, 1:15 PM',
     availableTimes: ['09:00 AM', '01:15 PM', '03:00 PM', '05:00 PM'],
-    qualifications: ['MD, UCSF School of Medicine', 'Board Certified, Internal Medicine', 'Lifestyle & Preventive Medicine Cert.'],
-    bio: 'Provides whole-person primary care, chronic metabolic management, and annual executive physicals.',
-    image: 'https://images.unsplash.com/photo-1527613426441-4da17471b66d?auto=format&fit=crop&w=500&q=80',
+    qualifications: ['MD General Medicine, KEM Mumbai', 'PGDip Diabetes & Preventive Care'],
+    bio: 'Provides comprehensive adult primary care, diabetes reversal programs, and executive health reviews.',
+    image: T1_IMAGES.doc5,
   },
   {
     id: 'dr-liam-kerr',
-    name: 'Dr. Liam Kerr',
-    credentials: 'MD, FACOG',
+    name: 'Dr.Siddharth Menon',
+    credentials: 'MD, DM (Medical Oncology)',
+    experience: '17 Years Experience',
     specialty: 'Oncology',
     departmentId: 'oncology',
     locationId: 'main-campus',
-    locationName: 'Apex Main Campus',
+    locationName: 'Apex Flagship Hospital, Bengaluru',
     rating: 4.9,
     reviewCount: 148,
-    languages: ['English'],
+    languages: ['English', 'Malayalam', 'Hindi'],
     gender: 'Male',
     virtualVisit: true,
     nextAvailable: 'In 2 Days, 11:00 AM',
     availableTimes: ['11:00 AM', '02:00 PM'],
-    qualifications: ['MD, Harvard Medical School', 'Medical Oncology Fellowship, Dana-Farber', 'Board Certified, Medical Oncology'],
-    bio: 'Leads precision immunotherapy trials and multidisciplinary tumor board care.',
-    image: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=500&q=80',
-  },
-];
-
-export const APEX_LOCATIONS: ApexLocation[] = [
-  {
-    id: 'main-campus',
-    name: 'Apex Main Campus & Heart Institute',
-    type: 'Main Campus',
-    address: '1000 Apex Medical Blvd',
-    city: 'Metro Center, OH 44106',
-    distanceMiles: 1.8,
-    phone: '(800) 555-0199',
-    hours: '24/7 Emergency & Inpatient · Clinics 7:00 AM – 7:00 PM',
-    services: ['24/7 Level-1 Trauma', 'Heart & Vascular', 'Neurology', 'Cancer Institute', 'Imaging'],
-    parking: 'Valet at Main Entrance ($8 flat) and Garage A–C with skybridge access.',
-    directions: 'Take I-90 Exit 173 toward Euclid Ave; follow blue Apex Medical Campus signage.',
-    visitorGuide: 'Visiting hours 8:00 AM – 9:00 PM daily. Cafeteria on Level 1; Quiet Chapel on Level 2.',
-    mapX: 48,
-    mapY: 46,
-  },
-  {
-    id: 'westside-clinic',
-    name: 'Apex Westside Outpatient & Ortho',
-    type: 'Outpatient Center',
-    address: '420 Westgate Pkwy',
-    city: 'Westlake, OH 44145',
-    distanceMiles: 6.4,
-    phone: '(800) 555-0240',
-    hours: 'Mon–Sat 7:30 AM – 6:00 PM',
-    services: ['Orthopedics', 'Sports Rehab', 'MRI & X-Ray', 'Outpatient Surgery'],
-    parking: 'Free surface lot directly in front of Building A & B.',
-    directions: '2 miles west of I-480 Crocker Rd exit.',
-    visitorGuide: 'Same-day surgical lounge with complimentary Wi-Fi and coffee bar.',
-    mapX: 22,
-    mapY: 58,
-  },
-  {
-    id: 'north-regional',
-    name: 'Apex North Regional Hospital',
-    type: 'Regional Hospital',
-    address: '890 Harborview Dr',
-    city: 'Lakewood, OH 44107',
-    distanceMiles: 4.2,
-    phone: '(800) 555-0312',
-    hours: '24/7 Emergency · Pediatrics & Maternity 24/7',
-    services: ['Emergency Room', 'Pediatrics', 'Women’s Health', 'Diagnostic Lab'],
-    parking: 'Visitor Garage North; first 30 minutes free.',
-    directions: 'Off Lake Ave & Harborview Dr.',
-    visitorGuide: 'Family birth center allows 24/7 support partners.',
-    mapX: 35,
-    mapY: 22,
-  },
-  {
-    id: 'express-downtown',
-    name: 'Apex Downtown Express & Urgent Care',
-    type: 'Express Care',
-    address: '150 Public Square, Suite 120',
-    city: 'Metro Center, OH 44114',
-    distanceMiles: 0.9,
-    phone: '(800) 555-0411',
-    hours: 'Daily 8:00 AM – 8:00 PM (Walk-Ins Welcome)',
-    services: ['Express Care', 'Urgent Care', 'Rapid Strep/Flu/COVID', 'Primary Care', 'Lab Draw'],
-    parking: 'Validated 2-hour parking at Tower Garage.',
-    directions: 'Street-level corner entrance across from Central Transit Hub.',
-    visitorGuide: 'Average walk-in wait under 14 minutes; online check-in available.',
-    mapX: 66,
-    mapY: 40,
+    qualifications: ['DM Medical Oncology, Tata Memorial Hospital', 'Precision Immunotherapy Lead'],
+    bio: 'Leads targeted precision oncology, tumor-board reviews, and gentle day-care infusion protocols.',
+    image: T1_IMAGES.doc6,
   },
 ];
 
@@ -309,222 +227,209 @@ export const APEX_DEPARTMENTS: ApexDepartment[] = [
     id: 'cardiology',
     name: 'Cardiology & Heart Institute',
     letter: 'C',
-    summary: 'Comprehensive cardiovascular diagnostics, valve repair, electrophysiology, and preventive heart health.',
-    phone: '(800) 555-0191',
-    services: ['Echocardiography & Stress Testing', 'Interventional Catheterization', 'Heart Rhythm Clinic', 'Preventive Lipid Clinic'],
-    highlights: ['99.1% Valve Repair Success', 'Same-Week Consultations'],
-  },
-  {
-    id: 'dermatology',
-    name: 'Dermatology & Skin Health',
-    letter: 'D',
-    summary: 'Medical dermatology, Mohs skin cancer surgery, and pediatric eczema care.',
-    phone: '(800) 555-0192',
-    services: ['Full-Body Skin Screenings', 'Mohs Micrographic Surgery', 'Allergy Patch Testing'],
-    highlights: ['Digital Dermoscopy', 'Teledermatology Follow-Ups'],
-  },
-  {
-    id: 'emergency',
-    name: 'Emergency & Trauma Medicine',
-    letter: 'E',
-    summary: '24/7 Level-1 trauma center with rapid stroke and chest pain protocols.',
-    phone: '911 / (800) 555-0911',
-    services: ['Level-1 Trauma Bays', 'Chest Pain Center', 'Pediatric Emergency'],
-    highlights: ['< 4 Min Triage', '24/7 Board-Certified EM Physicians'],
+    summary: '24/7 Cath Labs, TAVI valve repair, electrophysiology, and preventive cardiac care.',
+    phone: '+91 80 4000 1066',
+    image: T1_IMAGES.specCardiology,
+    conditions: ['Coronary Artery Disease', 'Heart Valve Stenosis', 'Arrhythmia & Atrial Fibrillation', 'Resistant Hypertension'],
+    treatments: ['Primary Angioplasty (< 30 min Door-to-Balloon)', 'Minimally Invasive Valve Replacement (TAVI)', '3D Cardiac Mapping & Ablation'],
+    highlights: ['99.1% Procedure Success (Sample Data)', '24/7 Cath Lab Ready'],
+    faqs: [{ q: 'Do I need a referral for a Cardiology consult?', a: 'No, you can book directly online or walk in for same-day ECG and echo.' }],
   },
   {
     id: 'neurology',
     name: 'Neurology & Spine Center',
     letter: 'N',
-    summary: 'Advanced care for stroke, epilepsy, memory disorders, migraines, and spine conditions.',
-    phone: '(800) 555-0193',
-    services: ['Comprehensive Stroke Center', 'Epilepsy Monitoring Unit', 'Headache & Migraine Clinic'],
-    highlights: ['3T Neuro-MRI', 'Multidisciplinary Rehab'],
-  },
-  {
-    id: 'oncology',
-    name: 'Oncology & Cancer Institute',
-    letter: 'O',
-    summary: 'Precision oncology, immunotherapy, radiation therapy, and integrative survivorship.',
-    phone: '(800) 555-0194',
-    services: ['Genomic Tumor Profiling', 'Infusion & Immunotherapy', 'Radiation Oncology'],
-    highlights: ['Nurse Navigators', '120+ Clinical Trials'],
+    summary: 'Stroke ICU, epilepsy monitoring, neuro-navigation spine surgery, and migraine care.',
+    phone: '+91 80 4000 1067',
+    image: T1_IMAGES.specNeurology,
+    conditions: ['Acute Ischemic Stroke', 'Cervical & Lumbar Disc Herniation', 'Refractory Migraine', 'Epilepsy'],
+    treatments: ['24/7 Mechanical Thrombectomy', 'Microscopic Keyhole Spine Decompression', 'Targeted CGRP Migraine Therapy'],
+    highlights: ['3T Silent Neuro-MRI', 'Dedicated Stroke ICU'],
+    faqs: [{ q: 'How fast is emergency stroke triage?', a: 'Our Code Stroke team targets CT scan within 12 minutes of ER arrival.' }],
   },
   {
     id: 'orthopedics',
-    name: 'Orthopedics & Sports Medicine',
+    name: 'Orthopedics & Joint Replacement',
     letter: 'O',
-    summary: 'Joint preservation, robotic knee/hip replacement, and athletic injury recovery.',
-    phone: '(800) 555-0195',
-    services: ['Robotic Joint Replacement', 'ACL & Meniscus Repair', 'Physical Therapy'],
-    highlights: ['Same-Day Joint Discharge', 'Pro-Grade Rehab Gym'],
+    summary: 'Robotic knee & hip replacement, sports arthroscopy, and physiotherapy.',
+    phone: '+91 80 4000 1068',
+    image: T1_IMAGES.specOrthopedics,
+    conditions: ['Osteoarthritis (Knee & Hip)', 'ACL / Meniscus Tears', 'Rotator Cuff Injury', 'Sports Fractures'],
+    treatments: ['Robotic Sub-Millimeter Knee Replacement', 'All-Inside Arthroscopic ACL Repair', 'Fast-Track Day-3 Ambulation'],
+    highlights: ['Walk Within 24h Post-Op (Sample)', 'Robotic Precision'],
+    faqs: [{ q: 'How long is hospital stay after knee replacement?', a: 'Most patients walk with support the next morning and discharge in 3–4 days.' }],
+  },
+  {
+    id: 'oncology',
+    name: 'Oncology & Cancer Care',
+    letter: 'O',
+    summary: 'Multidisciplinary tumor board, precision immunotherapy, and radiation oncology.',
+    phone: '+91 80 4000 1069',
+    image: T1_IMAGES.specOncology,
+    conditions: ['Breast & Gynecologic Cancers', 'Thoracic & GI Tumors', 'Hematologic Malignancies'],
+    treatments: ['Next-Gen Genomic Tumor Profiling', 'Day-Care Targeted Immunotherapy', 'IGRT / VMAT Precision Radiation'],
+    highlights: ['Dedicated Nurse Navigators', 'Weekly Tumor Board'],
+    faqs: [{ q: 'Can overseas patients get a second opinion first?', a: 'Yes, upload scan summaries on our International Patients page for a 72h tumor-board review.' }],
   },
   {
     id: 'pediatrics',
-    name: 'Pediatrics & Children’s Care',
+    name: 'Pediatrics & Neonatology',
     letter: 'P',
-    summary: 'Primary and specialty care from newborn wellness to adolescent medicine.',
-    phone: '(800) 555-0196',
-    services: ['Well-Child & Immunizations', 'Pediatric Asthma & Allergy', 'Developmental Care'],
-    highlights: ['Child-Friendly Clinics', '24/7 Nurse Triage Line'],
+    summary: 'Level-III NICU, pediatric allergy/asthma clinic, and child vaccination center.',
+    phone: '+91 80 4000 1070',
+    image: T1_IMAGES.specPediatrics,
+    conditions: ['Neonatal Prematurity', 'Childhood Asthma & Allergies', 'Pediatric Fevers & Infections'],
+    treatments: ['Level-III Neonatal Intensive Care', 'Painless Immunization Clinic', 'Pediatric Pulmonology'],
+    highlights: ['24/7 Pediatric ER', 'Child-Friendly Wards'],
+    faqs: [{ q: 'Are weekend immunization slots available?', a: 'Yes, Saturday & Sunday morning slots are open from 8:30 AM to 1:00 PM.' }],
+  },
+  {
+    id: 'dermatology',
+    name: 'Dermatology & Skin Sciences',
+    letter: 'D',
+    summary: 'Clinical dermatology, pediatric eczema, dermoscopy, and laser skin care.',
+    phone: '+91 80 4000 1071',
+    image: T1_IMAGES.specDermatology,
+    conditions: ['Atopic Dermatitis & Psoriasis', 'Acne & Scarring', 'Hair & Scalp Disorders'],
+    treatments: ['Biologic Immunomodulators', 'Digital Mole Mapping', 'Medical Laser Therapy'],
+    highlights: ['Teledermatology Follow-Ups', 'Patch Allergy Lab'],
+    faqs: [{ q: 'Can I book a video consult for skin rashes?', a: 'Yes, upload clear daylight photos during your Video Consultation booking.' }],
+  },
+  {
+    id: 'emergency',
+    name: 'Emergency & Trauma (24/7)',
+    letter: 'E',
+    summary: 'Level-1 Trauma bays, ACLS cardiac ambulances, and rapid triage.',
+    phone: '1066 / +91 80 4000 1911',
+    image: T1_IMAGES.specEmergency,
+    conditions: ['Polytrauma & Road Accidents', 'Chest Pain & Cardiac Arrest', 'Acute Stroke & Seizures'],
+    treatments: ['GPS-Tracked ACLS Ambulance Dispatch', 'Point-of-Care Bedside Ultrasound', '24/7 Trauma Surgical Team'],
+    highlights: ['< 4 Min Triage (Sample Data)', '1066 Helpline'],
+    faqs: [{ q: 'How do I request an ambulance?', a: 'Call 1066 or use the Emergency & Contact page for instant GPS dispatch simulation.' }],
   },
   {
     id: 'primary-care',
-    name: 'Primary & Preventive Medicine',
+    name: 'Preventive & Internal Medicine',
     letter: 'P',
-    summary: 'Your medical home for annual checkups, chronic condition care, and virtual visits.',
-    phone: '(800) 555-0197',
-    services: ['Annual Wellness Exams', 'Diabetes & Blood Pressure', 'Same-Day Sick Visits'],
-    highlights: ['Evening & Saturday Hours', 'MyHealth Messaging'],
+    summary: 'Master health checkups, diabetes & thyroid management, and senior wellness.',
+    phone: '+91 80 4000 1072',
+    image: T1_IMAGES.specPrimaryCare,
+    conditions: ['Type 2 Diabetes & Metabolic Syndrome', 'Hypothyroidism', 'Seasonal Viral Fevers'],
+    treatments: ['Same-Day Master Health Checkups', 'Continuous Glucose Monitoring', 'Adult Vaccination'],
+    highlights: ['Reports in 6 Hours (Sample)', 'Evening Clinics'],
+    faqs: [{ q: 'Is fasting required for preventive packages?', a: 'Yes, 10–12 hours overnight water-only fasting is recommended before morning blood draw.' }],
   },
 ];
 
-export const APEX_LIBRARY_ARTICLES: ApexLibraryArticle[] = [
+export const APEX_HEALTH_PACKAGES: ApexHealthPackage[] = [
   {
-    id: 'hypertension-guide',
-    letter: 'H',
-    category: 'Disease',
-    title: 'Hypertension (High Blood Pressure)',
-    summary: 'Causes, target numbers, DASH nutrition, and medication options explained clearly.',
-    readTime: '5 min read',
-    reviewedBy: 'Dr. Elena Rostova, MD',
-    sections: [
-      { heading: 'What Is Normal Blood Pressure?', body: 'A normal reading is below 120/80 mmHg. Elevated readings between 120–129 systolic warrant lifestyle adjustments and regular home monitoring.' },
-      { heading: 'Proven Daily Habits', body: 'Reducing sodium below 1,500–2,300 mg/day, brisk walking 150 minutes weekly, and prioritizing 7–8 hours of sleep lower systolic pressure by 5–11 mmHg.' },
-    ],
+    id: 'pkg-basic',
+    name: 'Apex Essential Wellness Check',
+    priceInr: '₹ 1,999 (Sample)',
+    testsCount: 42,
+    fasting: '10 Hours Fasting',
+    recommendedFor: 'Annual baseline for adults 20–35 yrs',
+    inclusions: ['Complete Blood Count (CBC)', 'Fasting Blood Sugar & HbA1c', 'Lipid Profile', 'Liver & Kidney Function', 'Physician Consultation'],
   },
   {
-    id: 'chest-pain-triage',
-    letter: 'C',
-    category: 'Symptom',
-    title: 'Chest Pain: When to Seek Emergency Care',
-    summary: 'Distinguishing cardiac warning signs from reflux or musculoskeletal strain.',
-    readTime: '4 min read',
-    reviewedBy: 'Dr. Elena Rostova, MD',
-    sections: [
-      { heading: 'Call 911 Immediately If', body: 'Chest pressure radiates to the jaw, neck, or left arm, or is paired with shortness of breath, cold sweats, or dizziness.' },
-      { heading: 'Non-Emergency Evaluation', body: 'Mild burning after meals or localized tenderness when pressing the ribs can be evaluated at Express Care or Primary Care.' },
-    ],
+    id: 'pkg-master',
+    name: 'Apex Comprehensive Master Health',
+    priceInr: '₹ 4,499 (Sample)',
+    testsCount: 74,
+    fasting: '12 Hours Fasting',
+    recommendedFor: 'Complete preventive screen for adults 35+',
+    highlighted: true,
+    inclusions: ['All 42 Essential Tests', 'Thyroid Complete (T3, T4, TSH)', 'Vitamin D & Vitamin B12', 'ECG + Chest X-Ray + Ultrasound Abdomen', 'Dietitian + Senior Physician Review'],
   },
   {
-    id: 'acl-reconstruction',
-    letter: 'A',
-    category: 'Treatment',
-    title: 'ACL Tear Recovery & Reconstruction',
-    summary: 'Timeline from injury and pre-hab to arthroscopic repair and return to sport.',
-    readTime: '6 min read',
-    reviewedBy: 'Dr. Priya Nair, MD',
-    sections: [
-      { heading: 'Surgical vs. Non-Surgical', body: 'Active pivoting athletes typically benefit from arthroscopic graft reconstruction, while lower-demand patients may succeed with structured rehab.' },
-      { heading: 'Recovery Milestones', body: 'Walking without crutches at 2–4 weeks, straight-line jogging at 3–4 months, and full return to cutting sports around 9 months.' },
-    ],
-  },
-  {
-    id: 'migraine-relief',
-    letter: 'M',
-    category: 'Disease',
-    title: 'Migraine Prevention & Targeted Therapies',
-    summary: 'Understanding aura triggers, CGRP inhibitors, and acute relief strategies.',
-    readTime: '5 min read',
-    reviewedBy: 'Dr. Marcus Chen, MD',
-    sections: [
-      { heading: 'Identifying Triggers', body: 'Dehydration, irregular sleep, barometric shifts, and skipped meals are common triggers tracked via a 30-day headache diary.' },
-      { heading: 'Modern Treatments', body: 'Targeted CGRP blockers offer monthly or oral prevention with minimal side effects compared to older therapies.' },
-    ],
+    id: 'pkg-cardiac',
+    name: 'Apex Executive Heart & Longevity',
+    priceInr: '₹ 7,999 (Sample)',
+    testsCount: 92,
+    fasting: '12 Hours Fasting',
+    recommendedFor: 'Executives & family cardiac history',
+    inclusions: ['All 74 Master Tests', '2D Echo + Treadmill Stress Test (TMT)', 'hs-CRP, ApoB & Lipoprotein(a)', 'Senior Cardiologist 1-on-1 Review'],
   },
 ];
 
-export const APEX_BLOG_POSTS: ApexBlogPost[] = [
+export const APEX_PRISM_TIMELINE: ApexPrismEvent[] = [
+  { id: 'pr-1', date: '22 Dec 2026', type: 'Lab Report', title: 'Comprehensive Lipid & HbA1c Panel', doctor: 'Dr. Ananya Deshmukh', summary: 'HbA1c 5.3% (Optimal) · LDL 88 mg/dL · Reports synced to Prism.', status: 'Normal (Sample)' },
+  { id: 'pr-2', date: '14 Nov 2026', type: 'Consultation', title: 'Cardiology Preventive Follow-up', doctor: 'Dr. Ananya Deshmukh', summary: 'BP 118/76 mmHg · Continue 30 min brisk walk & annual checkup.', status: 'Completed' },
+  { id: 'pr-3', date: '02 Oct 2026', type: 'Vaccination', title: 'Quadrivalent Influenza Vaccine (2026–27)', doctor: 'Dr. Kavita Kulkarni', summary: 'Lot #FLU-26B administered · Next booster due Oct 2027.', status: 'Verified' },
+  { id: 'pr-4', date: '18 Aug 2026', type: 'Imaging', title: '2D Echocardiogram & Chest X-Ray', doctor: 'Apex Radiology Wing', summary: 'LVEF 62% · Normal chamber dimensions and valve motion.', status: 'Normal (Sample)' },
+  { id: 'pr-5', date: '05 Jul 2026', type: 'Prescription', title: 'Rosuvastatin 5mg & Vitamin D3 60K', doctor: 'Dr. Kavita Kulkarni', summary: '30-day maintenance prescription · Refill available.', status: 'Active' },
+];
+
+export const APEX_LOCATIONS: ApexLocation[] = [
   {
-    id: 'heart-health-40s',
-    category: 'Heart Health',
-    title: '5 Heart Screenings Everyone Should Know After Age 35',
-    author: 'Dr. Elena Rostova, MD',
-    date: 'Dec 18, 2026',
-    readTime: '4 min',
-    excerpt: 'Beyond standard cholesterol: why ApoB, Lp(a), and blood pressure trends matter early.',
-    body: 'Preventive cardiology starts decades before symptoms appear. Ask your primary care clinician about a fasting lipid panel, HbA1c, and—if you have a family history—a one-time Lipoprotein(a) test.',
+    id: 'main-campus',
+    name: 'Apex Flagship Hospital (Bengaluru)',
+    type: 'Main Campus',
+    address: 'No. 100, Old Airport Road, HAL 2nd Stage',
+    city: 'Bengaluru, Karnataka 560008',
+    distanceMiles: 2.1,
+    phone: '+91 80 4000 1066',
+    hours: '24/7 Emergency, ICU & Trauma · OPD 8:00 AM – 8:00 PM',
+    services: ['24/7 Level-1 Trauma', 'Heart Institute', 'Neurosciences', 'Oncology', 'Robotic OT'],
+    parking: 'Multi-level basement parking + Valet at Tower A.',
+    directions: '500m east of Domlur Flyover on Old Airport Road.',
+    visitorGuide: 'Visiting hours 11 AM–1 PM & 5 PM–7 PM. Food court on Ground Floor.',
+    mapX: 48,
+    mapY: 46,
   },
   {
-    id: 'sleep-immunity',
-    category: 'Wellness',
-    title: 'How 7 Hours of Consistent Sleep Strengthens Immunity',
-    author: 'Dr. Sofia Alvarez, MD',
-    date: 'Dec 12, 2026',
-    readTime: '3 min',
-    excerpt: 'Simple circadian habits that improve deep sleep architecture without supplements.',
-    body: 'Morning outdoor light within 30 minutes of waking, a cool 65°F bedroom, and keeping wake times within a 45-minute window on weekends anchor your circadian rhythm.',
+    id: 'westside-clinic',
+    name: 'Apex Whitefield Specialty Clinic',
+    type: 'Outpatient Center',
+    address: 'ITPL Main Road, Brookefield',
+    city: 'Bengaluru, Karnataka 560037',
+    distanceMiles: 7.4,
+    phone: '+91 80 4000 2040',
+    hours: 'Mon–Sat 8:00 AM – 7:30 PM',
+    services: ['Orthopedics', 'Physiotherapy', 'MRI & CT', 'Health Checks'],
+    parking: 'Free surface parking for patients.',
+    directions: 'Adjacent to Kundalahalli Metro Station.',
+    visitorGuide: 'Express morning blood collection from 6:30 AM.',
+    mapX: 74,
+    mapY: 56,
   },
   {
-    id: 'pediatric-winter',
-    category: 'Pediatrics',
-    title: 'Winter Fever & Earache: Home Care vs. Urgent Care',
-    author: 'Dr. David Okafor, MD',
-    date: 'Dec 05, 2026',
-    readTime: '5 min',
-    excerpt: 'A calm parent guide to hydration, fever comfort, and when to book a same-day visit.',
-    body: 'Fever is the body’s natural immune response. Focus on your child’s comfort, wet diapers/hydration, and breathing effort rather than the thermometer number alone.',
+    id: 'north-regional',
+    name: 'Apex Chennai Regional Hospital',
+    type: 'Regional Hospital',
+    address: '21 Greams Lane, Off Greams Road',
+    city: 'Chennai, Tamil Nadu 600006',
+    distanceMiles: 4.5,
+    phone: '+91 44 4000 3012',
+    hours: '24/7 Emergency · Pediatrics & Women’s Care 24/7',
+    services: ['Emergency Room', 'Pediatrics & NICU', 'Dermatology', 'NABL Lab'],
+    parking: 'Dedicated Visitor Garage B.',
+    directions: '200m off Anna Salai near Thousand Lights Metro.',
+    visitorGuide: 'Dedicated International Patient Lounge on Level 1.',
+    mapX: 32,
+    mapY: 26,
+  },
+  {
+    id: 'express-downtown',
+    name: 'Apex Indiranagar Express Care',
+    type: 'Express Care',
+    address: '100 Feet Road, Indiranagar',
+    city: 'Bengaluru, Karnataka 560038',
+    distanceMiles: 1.2,
+    phone: '+91 80 4000 4011',
+    hours: 'Daily 7:30 AM – 9:30 PM (Walk-Ins Welcome)',
+    services: ['Walk-In Primary Care', 'Rapid Lab', 'Pharmacy', 'Vaccination'],
+    parking: 'Valet available at main entrance.',
+    directions: '2 mins from Indiranagar Metro Station.',
+    visitorGuide: 'Average walk-in wait under 12 minutes.',
+    mapX: 24,
+    mapY: 64,
   },
 ];
 
-export const APEX_PODCASTS: ApexPodcastEpisode[] = [
-  {
-    id: 'ep-42',
-    number: 'EP 42',
-    title: 'Understanding AI in Modern Radiology & Early Detection',
-    guest: 'Dr. Liam Kerr & Radiology Team',
-    duration: '28 min',
-    summary: 'How computer-assisted screening helps radiologists spot subtle findings faster while keeping physicians in full control.',
-  },
-  {
-    id: 'ep-41',
-    number: 'EP 41',
-    title: 'Knee Longevity: Protecting Cartilage in Your 30s, 40s & 50s',
-    guest: 'Dr. Priya Nair, MD',
-    duration: '24 min',
-    summary: 'Strength training, footwear, and low-impact conditioning habits that keep joints pain-free.',
-  },
-  {
-    id: 'ep-40',
-    number: 'EP 40',
-    title: 'Navigating Virtual Visits & Second Opinions',
-    guest: 'Dr. Sofia Alvarez, MD',
-    duration: '19 min',
-    summary: 'What can be safely diagnosed over HD video and how to prepare your medication list beforehand.',
-  },
-];
-
-export const APEX_JOBS: ApexJob[] = [
-  {
-    id: 'job-rn-icu',
-    title: 'Registered Nurse (RN) — Cardiac ICU',
-    department: 'Nursing',
-    location: 'Apex Main Campus',
-    type: 'Full-Time',
-    posted: '2 days ago',
-    summary: 'Deliver high-acuity post-operative cardiac care with a 1:2 nurse-to-patient ratio.',
-    requirements: ['Active RN License & BSN', '2+ years ICU/CCU experience', 'ACLS & BLS certified'],
-  },
-  {
-    id: 'job-pt-ortho',
-    title: 'Physical Therapist — Sports Rehab',
-    department: 'Allied Health',
-    location: 'Apex Westside Outpatient',
-    type: 'Full-Time',
-    posted: '5 days ago',
-    summary: 'Guide post-ACL and shoulder patients using force-plate biomechanics.',
-    requirements: ['DPT Degree & State Licensure', 'Orthopedic residency preferred'],
-  },
-  {
-    id: 'job-health-ux',
-    title: 'Senior Digital Health Product Designer',
-    department: 'Digital & IT',
-    location: 'Remote / Hybrid',
-    type: 'Remote',
-    posted: '1 week ago',
-    summary: 'Design accessible patient portal and telehealth experiences for 400K+ patients.',
-    requirements: ['4+ years healthcare or SaaS UX', 'WCAG 2.1 AA accessibility mastery'],
-  },
+export const APEX_PATIENT_STORIES = [
+  { name: 'Raghavendra S. (Sample Review)', city: 'Bengaluru', department: 'Cardiology', quote: 'From 1066 emergency pickup to angioplasty in 28 minutes—the cath lab team saved my father’s life.', image: T1_IMAGES.patientStory1 },
+  { name: 'Lakshmi Narayanan (Sample Review)', city: 'Chennai', department: 'Orthopedics', quote: 'After robotic knee replacement with Dr. Meenakshi, I was walking the corridor within 24 hours.', image: T1_IMAGES.patientStory2 },
 ];
 
 export const APEX_DEFAULT_APPOINTMENTS: ApexAppointment[] = [
@@ -532,12 +437,12 @@ export const APEX_DEFAULT_APPOINTMENTS: ApexAppointment[] = [
     id: 'APT-2041',
     department: 'Cardiology & Heart Institute',
     doctorId: 'dr-elena-rostova',
-    doctorName: 'Dr. Elena Rostova, MD',
+    doctorName: 'Dr. Ananya Deshmukh, MD, DM',
     date: '2026-12-29',
     time: '02:30 PM',
     visitType: 'In-Person',
-    patientName: 'Jordan Taylor (Demo)',
-    reason: 'Annual preventive heart checkup',
+    patientName: 'Aarav Sharma (Sample)',
+    reason: 'Annual preventive cardiac review',
     status: 'Confirmed',
   },
 ];

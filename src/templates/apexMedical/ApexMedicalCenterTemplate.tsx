@@ -4,24 +4,20 @@ import { NavigationShell } from '../NavigationShell';
 import { ApexPageId } from './apexData';
 import { ApexShell } from './ApexShell';
 import { ApexHome } from './pages/ApexHome';
+import { ApexAboutAndSpecialties } from './pages/ApexAboutAndSpecialties';
 import { ApexDoctors } from './pages/ApexDoctors';
-import { ApexCare } from './pages/ApexCare';
-import { ApexPortal } from './pages/ApexPortal';
-import { ApexResources } from './pages/ApexResources';
+import { ApexCareAndPortal } from './pages/ApexCareAndPortal';
 import './apex.css';
 
 interface ApexMedicalCenterTemplateProps {
   doc: TemplateDocument;
-  isThumbnail?: boolean;
 }
 
-export const ApexMedicalCenterTemplate: React.FC<ApexMedicalCenterTemplateProps> = ({
-  doc,
-  isThumbnail = false,
-}) => {
+export const ApexMedicalCenterTemplate: React.FC<ApexMedicalCenterTemplateProps> = ({ doc }) => {
   const [activePage, setActivePage] = useState<ApexPageId>('home');
   const [pagePayload, setPagePayload] = useState<string | undefined>(undefined);
   const [selectedDoctorId, setSelectedDoctorId] = useState<string>('dr-elena-rostova');
+  const [selectedDeptId, setSelectedDeptId] = useState<string>('cardiology');
 
   const handleNavigate = (page: ApexPageId, payload?: string) => {
     setActivePage(page);
@@ -29,31 +25,21 @@ export const ApexMedicalCenterTemplate: React.FC<ApexMedicalCenterTemplateProps>
     if (page === 'doctor-profile' && payload) {
       setSelectedDoctorId(payload);
     }
+    if (page === 'specialty-detail' && payload) {
+      setSelectedDeptId(payload);
+    }
   };
 
   const apexNavItems = [
     { id: 'home', label: 'Home', href: '#home', icon: 'home' },
-    { id: 'doctors', label: 'Find a Doctor', href: '#find-doctor', icon: 'stethoscope' },
-    { id: 'locations', label: 'Locations', href: '#locations', icon: 'globe' },
-    { id: 'departments', label: 'Departments', href: '#departments', icon: 'layers' },
-    { id: 'myhealth', label: 'MyHealth', href: '#myhealth', icon: 'shield' },
+    { id: 'about', label: 'About', href: '#about', icon: 'book' },
+    { id: 'specialties', label: 'Specialties', href: '#specialties', icon: 'layers' },
+    { id: 'find-doctor', label: 'Doctors', href: '#find-doctor', icon: 'stethoscope' },
+    { id: 'health-packages', label: 'Packages', href: '#health-packages', icon: 'heart' },
+    { id: 'myhealth', label: 'Prism Portal', href: '#myhealth', icon: 'shield' },
   ];
 
   const brandName = doc.brandName || 'Apex Medical Center';
-
-  if (isThumbnail) {
-    return (
-      <NavigationShell
-        navMode={doc.navMode}
-        brandName={brandName}
-        logoIcon={doc.logoIcon}
-        navItems={apexNavItems}
-        ctaLabel="Book Appointment"
-      >
-        <ApexHome brandName={brandName} onNavigate={handleNavigate} />
-      </NavigationShell>
-    );
-  }
 
   return (
     <NavigationShell
@@ -62,10 +48,25 @@ export const ApexMedicalCenterTemplate: React.FC<ApexMedicalCenterTemplateProps>
       logoIcon={doc.logoIcon}
       navItems={apexNavItems}
       ctaLabel={doc.ctaLabel || 'Book Appointment'}
+      activeNavId={activePage}
+      onNavigate={(id) => {
+        if (id === 'interactive') handleNavigate('appointments');
+        else handleNavigate(id as ApexPageId);
+      }}
     >
       <ApexShell brandName={brandName} activePage={activePage} onNavigate={handleNavigate}>
         {activePage === 'home' && (
           <ApexHome brandName={brandName} onNavigate={handleNavigate} />
+        )}
+
+        {(activePage === 'about' ||
+          activePage === 'specialties' ||
+          activePage === 'specialty-detail') && (
+          <ApexAboutAndSpecialties
+            page={activePage}
+            selectedDeptId={selectedDeptId}
+            onNavigate={handleNavigate}
+          />
         )}
 
         {(activePage === 'find-doctor' || activePage === 'doctor-profile') && (
@@ -77,28 +78,17 @@ export const ApexMedicalCenterTemplate: React.FC<ApexMedicalCenterTemplateProps>
           />
         )}
 
-        {(activePage === 'locations' ||
-          activePage === 'departments' ||
-          activePage === 'appointments' ||
+        {(activePage === 'appointments' ||
           activePage === 'virtual-visits' ||
-          activePage === 'second-opinion' ||
-          activePage === 'urgent-care') && (
-          <ApexCare page={activePage} payload={pagePayload} onNavigate={handleNavigate} />
-        )}
-
-        {(activePage === 'myhealth' ||
-          activePage === 'patients-visitors' ||
-          activePage === 'billing-insurance') && (
-          <ApexPortal page={activePage} onNavigate={handleNavigate} />
-        )}
-
-        {(activePage === 'health-library' ||
-          activePage === 'blog-podcasts' ||
-          activePage === 'giving' ||
-          activePage === 'careers' ||
-          activePage === 'help-contact' ||
-          activePage === 'legal-reference') && (
-          <ApexResources page={activePage} payload={pagePayload} />
+          activePage === 'health-packages' ||
+          activePage === 'myhealth' ||
+          activePage === 'international' ||
+          activePage === 'emergency-contact') && (
+          <ApexCareAndPortal
+            page={activePage}
+            payload={pagePayload}
+            onNavigate={handleNavigate}
+          />
         )}
       </ApexShell>
     </NavigationShell>
