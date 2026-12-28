@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ECFDF5"/><stop offset="100%" stop-color="#FFFFFF"/></linearGradient></defs>
+    <rect width="800" height="480" fill="url(#g)"/>
+    <circle cx="690" cy="84" r="54" fill="#059669" opacity="0.22"/>
+    <rect x="140" y="92" width="520" height="325" rx="16" fill="#0F172A"/>
+    <rect x="165" y="116" width="470" height="52" rx="8" fill="#0369A1"/>
+    <text x="400" y="150" fill="#FFFFFF" font-family="sans-serif" font-size="22" font-weight="800" text-anchor="middle">SMILEPULSE DENTAL CENTRE</text>
+    <rect x="180" y="192" width="68" height="32" rx="6" fill="#059669" opacity="0.38"/><rect x="272" y="192" width="68" height="32" rx="6" fill="#059669" opacity="0.38"/><rect x="364" y="192" width="68" height="32" rx="6" fill="#059669" opacity="0.38"/><rect x="456" y="192" width="68" height="32" rx="6" fill="#059669" opacity="0.38"/><rect x="548" y="192" width="68" height="32" rx="6" fill="#059669" opacity="0.38"/><rect x="180" y="244" width="68" height="32" rx="6" fill="#059669" opacity="0.38"/><rect x="272" y="244" width="68" height="32" rx="6" fill="#059669" opacity="0.38"/><rect x="364" y="244" width="68" height="32" rx="6" fill="#059669" opacity="0.38"/><rect x="456" y="244" width="68" height="32" rx="6" fill="#059669" opacity="0.38"/><rect x="548" y="244" width="68" height="32" rx="6" fill="#059669" opacity="0.38"/><rect x="180" y="296" width="68" height="32" rx="6" fill="#059669" opacity="0.38"/><rect x="272" y="296" width="68" height="32" rx="6" fill="#059669" opacity="0.38"/><rect x="364" y="296" width="68" height="32" rx="6" fill="#059669" opacity="0.38"/><rect x="456" y="296" width="68" height="32" rx="6" fill="#059669" opacity="0.38"/><rect x="548" y="296" width="68" height="32" rx="6" fill="#059669" opacity="0.38"/>
+    <rect x="335" y="340" width="130" height="77" rx="8" fill="#FFFFFF" opacity="0.92"/>
+    <text x="400" y="452" fill="#0F172A" font-family="sans-serif" font-size="18" font-weight="700" text-anchor="middle">SmilePulse Flagship Dental Centre</text>
+  </svg>

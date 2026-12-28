@@ -8,6 +8,8 @@ import { SectionRenderer } from './sections/SectionRenderer';
 import { ApexMedicalCenterTemplate } from './apexMedical/ApexMedicalCenterTemplate';
 import { SuryaMedDashboardTemplate } from './suryaMed/SuryaMedDashboardTemplate';
 import { HospitalSuiteTemplate } from './hospitalSuite/HospitalSuiteTemplate';
+import { DentalSuiteTemplate } from './dentalSuite/DentalSuiteTemplate';
+import { DentalTemplateId } from './dentalSuite/dentalImages';
 import { FashionTemplate } from './fashion/FashionTemplate';
 import { ManufacturingTemplate } from './manufacturing/ManufacturingTemplate';
 import { UniversalSiteTemplate } from './studio/UniversalSiteTemplate';
@@ -181,6 +183,8 @@ export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
         <SuryaMedDashboardTemplate doc={doc} />
       ) : doc.id === 'hospital-editorial' || doc.id === 'hospital-visual' || doc.id === 'hospital-app-style' ? (
         <HospitalSuiteTemplate doc={doc} suiteId={doc.id} />
+      ) : doc.domainId === 'dental-clinic' ? (
+        <DentalSuiteTemplate doc={doc} chainId={doc.id as DentalTemplateId} />
       ) : doc.domainId === 'fashion' ? (
         <FashionTemplate doc={doc} />
       ) : doc.categoryId === 'manufacturing' ? (
