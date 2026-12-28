@@ -141,6 +141,8 @@ export const EditorPage: React.FC = () => {
 
   const [selected, setSelected] = useState<SelectedElement | null>(null);
   const [viewport, setViewport] = useState<ViewportMode>('desktop');
+  const [zoom, setZoom] = useState<number>(100);
+  const [showGrid, setShowGrid] = useState<boolean>(false);
   const [showCssPanel, setShowCssPanel] = useState(false);
   const [showExport, setShowExport] = useState(false);
   const [justSaved, setJustSaved] = useState(false);
@@ -197,6 +199,27 @@ export const EditorPage: React.FC = () => {
     setTimeout(() => setJustSaved(false), 1600);
   };
 
+  // Figma-style keyboard shortcuts: Ctrl+Z, Ctrl+Y / Ctrl+Shift+Z, Ctrl+S, Escape
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const mod = e.ctrlKey || e.metaKey;
+      if (mod && e.key.toLowerCase() === 'z' && !e.shiftKey) {
+        e.preventDefault();
+        handleUndo();
+      } else if ((mod && e.key.toLowerCase() === 'y') || (mod && e.shiftKey && e.key.toLowerCase() === 'z')) {
+        e.preventDefault();
+        handleRedo();
+      } else if (mod && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        handleSave();
+      } else if (e.key === 'Escape') {
+        setSelected(null);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
   const handleReset = () => {
     deleteTemplateEdit(templateId);
     const fresh = getTemplateDocument(templateId);
@@ -230,12 +253,16 @@ export const EditorPage: React.FC = () => {
         canRedo={future.length > 0}
         viewport={viewport}
         navMode={doc.navMode}
+        zoom={zoom}
+        showGrid={showGrid}
         showCssPanel={showCssPanel}
         justSaved={justSaved}
         onUndo={handleUndo}
         onRedo={handleRedo}
         onViewportChange={setViewport}
         onNavModeChange={(navMode) => commitDoc((d) => ({ ...d, navMode }))}
+        onZoomChange={setZoom}
+        onToggleGrid={() => setShowGrid((g) => !g)}
         onToggleCssPanel={() => setShowCssPanel((s) => !s)}
         onSave={handleSave}
         onReset={handleReset}
@@ -297,8 +324,22 @@ export const EditorPage: React.FC = () => {
         <div className="flex-1 flex flex-col min-w-0">
           <div className="flex-1 overflow-auto p-4 sm:p-6 flex justify-center bg-slate-200/70 dark:bg-slate-950">
             <div
-              className={`${canvasWidthClass} max-w-full bg-white rounded-xl shadow-2xl border border-slate-300 dark:border-slate-800 overflow-hidden transition-all duration-300 h-fit`}
+              className={`${canvasWidthClass} max-w-full bg-white rounded-xl shadow-2xl border border-slate-300 dark:border-slate-800 overflow-hidden transition-all duration-300 h-fit relative`}
+              style={{
+                transform: zoom !== 100 ? `scale(${zoom / 100})` : undefined,
+                transformOrigin: 'top center',
+              }}
             >
+              {showGrid && (
+                <div
+                  className="pointer-events-none absolute inset-0 z-50"
+                  style={{
+                    backgroundImage:
+                      'linear-gradient(to right, rgba(255,95,46,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,95,46,0.12) 1px, transparent 1px)',
+                    backgroundSize: '24px 24px',
+                  }}
+                />
+              )}
               <TemplateRenderer
                 doc={doc}
                 viewport={viewport}

@@ -12,6 +12,7 @@ import {
   Tablet,
   Undo2,
   Check,
+  Grid3X3,
 } from 'lucide-react';
 import { NavMode } from '../../types/template';
 import { ViewportMode } from '../../types/editor';
@@ -24,12 +25,16 @@ interface EditorToolbarProps {
   canRedo: boolean;
   viewport: ViewportMode;
   navMode: NavMode;
+  zoom: number;
+  showGrid: boolean;
   showCssPanel: boolean;
   justSaved: boolean;
   onUndo: () => void;
   onRedo: () => void;
   onViewportChange: (v: ViewportMode) => void;
   onNavModeChange: (n: NavMode) => void;
+  onZoomChange: (z: number) => void;
+  onToggleGrid: () => void;
   onToggleCssPanel: () => void;
   onSave: () => void;
   onReset: () => void;
@@ -43,12 +48,16 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = ({
   canRedo,
   viewport,
   navMode,
+  zoom,
+  showGrid,
   showCssPanel,
   justSaved,
   onUndo,
   onRedo,
   onViewportChange,
   onNavModeChange,
+  onZoomChange,
+  onToggleGrid,
   onToggleCssPanel,
   onSave,
   onReset,
@@ -132,6 +141,31 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = ({
             </option>
           ))}
         </select>
+
+        <select
+          value={zoom}
+          onChange={(e) => onZoomChange(Number(e.target.value))}
+          title="Canvas Zoom"
+          className="hidden lg:block px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-mono font-semibold text-slate-700 dark:text-slate-200"
+        >
+          <option value={50}>50%</option>
+          <option value={75}>75%</option>
+          <option value={100}>100%</option>
+          <option value={125}>125%</option>
+        </select>
+
+        <button
+          type="button"
+          onClick={onToggleGrid}
+          title="Toggle Figma Alignment Grid"
+          className={`hidden lg:inline-flex p-1.5 rounded-lg border transition-colors ${
+            showGrid
+              ? 'bg-[#FF5F2E] text-white border-[#FF5F2E]'
+              : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+          }`}
+        >
+          <Grid3X3 className="w-3.5 h-3.5" />
+        </button>
       </div>
 
       {/* Right: Custom CSS, Save, Reset, Export */}

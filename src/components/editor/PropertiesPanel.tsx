@@ -1,5 +1,31 @@
 import React, { useMemo, useState } from 'react';
-import { Play, Sliders, Sparkles, Layers } from 'lucide-react';
+import { Check, Copy, Play, Sliders, Sparkles, Layers } from 'lucide-react';
+
+function hexToRgb(hex: string): [number, number, number] {
+  const clean = hex.replace('#', '');
+  if (clean.length !== 6) return [15, 23, 42];
+  return [
+    parseInt(clean.slice(0, 2), 16),
+    parseInt(clean.slice(2, 4), 16),
+    parseInt(clean.slice(4, 6), 16),
+  ];
+}
+
+function luminance(hex: string): number {
+  const [r, g, b] = hexToRgb(hex).map((v) => {
+    const s = v / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrastRatio(hexA: string, hexB: string): number {
+  const l1 = luminance(hexA);
+  const l2 = luminance(hexB);
+  const bright = Math.max(l1, l2);
+  const dark = Math.min(l1, l2);
+  return Number(((bright + 0.05) / (dark + 0.05)).toFixed(2));
+}
 import {
   AnimationSpeed,
   AnimationType,
@@ -46,6 +72,12 @@ export const PropertiesPanel: React.FC<PropertiesPanelProps> = ({
   const [tab, setTab] = useState<PanelTab>('design');
   const [animSearch, setAnimSearch] = useState('');
   const [animCat, setAnimCat] = useState<string>('all');
+  const [copiedTokenCss, setCopiedTokenCss] = useState(false);
+
+  const textContrast = useMemo(
+    () => contrastRatio(doc.theme.text, doc.theme.background),
+    [doc.theme.text, doc.theme.background]
+  );
 
   const activeSection = selected ? doc.sections.find((s) => s.id === selected.sectionId) : null;
   const elOverride = selected?.elementId ? doc.elementOverrides[selected.elementId] : undefined;
@@ -195,7 +227,21 @@ export const PropertiesPanel: React.FC<PropertiesPanelProps> = ({
 
           {/* Color Presets & Pickers */}
           <div className="space-y-3 pt-3 border-t border-slate-200 dark:border-slate-800">
-            <div className="font-bold text-slate-900 dark:text-white">Color Palette</div>
+            <div className="flex items-center justify-between">
+              <div className="font-bold text-slate-900 dark:text-white">Color Palette</div>
+              <span
+                className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+                  textContrast >= 7
+                    ? 'bg-emerald-500/15 text-emerald-500'
+                    : textContrast >= 4.5
+                    ? 'bg-amber-500/15 text-amber-500'
+                    : 'bg-rose-500/15 text-rose-500'
+                }`}
+                title="WCAG Contrast Ratio (Text vs Background)"
+              >
+                {textContrast}:1 {textContrast >= 7 ? 'AAA' : textContrast >= 4.5 ? 'AA' : 'Low'}
+              </span>
+            </div>
             <div className="flex flex-wrap gap-1.5">
               {COLOR_PALETTES.map((pal) => (
                 <button
@@ -309,6 +355,21 @@ export const PropertiesPanel: React.FC<PropertiesPanelProps> = ({
               />
             </div>
             <div>
+              <div className="flex justify-between mb-1 text-slate-600 dark:text-slate-300">
+                <span>Container Max-Width</span>
+                <span>{doc.theme.containerWidth}px</span>
+              </div>
+              <input
+                type="range"
+                min={880}
+                max={1440}
+                step={20}
+                value={doc.theme.containerWidth}
+                onChange={(e) => onUpdateTheme({ containerWidth: Number(e.target.value) })}
+                className="w-full accent-brand-500"
+              />
+            </div>
+            <div>
               <span className="block mb-1 text-slate-600 dark:text-slate-300">Card Shadow</span>
               <select
                 value={doc.theme.shadow}
@@ -321,6 +382,33 @@ export const PropertiesPanel: React.FC<PropertiesPanelProps> = ({
                 <option value="lg">Elevated</option>
                 <option value="glow">Primary Glow</option>
               </select>
+            </div>
+
+            {/* Reverse-Engineered CSS Inspector */}
+            <div className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="font-bold text-slate-900 dark:text-white">Reverse-Engineered CSS</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const snippet = `:root {\n  --th-primary: ${doc.theme.primary};\n  --th-accent: ${doc.theme.accent};\n  --th-bg: ${doc.theme.background};\n  --th-surface: ${doc.theme.surface};\n  --th-text: ${doc.theme.text};\n  --th-radius: ${doc.theme.radius}px;\n  --th-blur: ${doc.theme.glassBlur ?? 0}px;\n  --th-container: ${doc.theme.containerWidth}px;\n}`;
+                    navigator.clipboard?.writeText(snippet);
+                    setCopiedTokenCss(true);
+                    setTimeout(() => setCopiedTokenCss(false), 1500);
+                  }}
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded bg-[#FF5F2E] text-white text-[10px] font-bold"
+                >
+                  {copiedTokenCss ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                  <span>{copiedTokenCss ? 'Copied' : 'Copy CSS'}</span>
+                </button>
+              </div>
+              <pre className="p-2.5 rounded-lg bg-slate-950 text-emerald-300 font-mono text-[10px] overflow-x-auto">
+{`--th-primary: ${doc.theme.primary};
+--th-bg: ${doc.theme.background};
+--th-radius: ${doc.theme.radius}px;
+--th-blur: ${doc.theme.glassBlur ?? 0}px;
+--th-archetype: ${doc.theme.archetype || 'standard'};`}
+              </pre>
             </div>
           </div>
         </div>

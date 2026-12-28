@@ -131,3 +131,16 @@ Primary Branch: `main`
 - **Files Added / Changed:**
   - `src/templates/studio/domainWidgets.tsx` — Industry-specific interactive widgets (`technology`: Live Sandbox & Annual/Seat Pricing; `finance`: Transparent Scenario Simulator; `healthcare`: Symptom/Care Triage Wizard; `real-estate`: Instant Affordability & HOA Estimator; `food-restaurant`: Live Table Slot Picker; `fitness`: Daily Calorie & Goal Calculator; `travel`/`education`/`ecommerce`: Custom Package & Budget Planner).
   - `src/templates/studio/UniversalSiteTemplate.tsx` — Added 5 distinct Home hero architectures (`corporate` split hero, `dashboard` live ops workspace, `editorial` centered serif + 21:9 banner, `visual` full-bleed overlay hero, `app-style` instant search & pill-filter app) plus the HomePage-inspired 4-step domain workflow + `DomainInteractiveWidget`.
+
+---
+
+## Release 12 — Domain-Authentic 8-Page Navigation & Figma-Grade Editor Features
+- **Problem Solved:**
+  1. Replaced generic `Collections / Explore / Showcase / Help` labels across all templates with industry-authentic 8-page navigation labels (`domainNavConfig.ts` — e.g., Education: `Programs / Courses & Faculty / Campus Life / Our Academy / Admissions FAQ / Shortlist / Apply`; Finance: `Solutions / Rates & Plans / Client Stories / Trust & Security / Support / Watchlist / Open Account`; Health Care: `Specialties / Doctors & Care / Facilities / Our Care Team / Patient Help / Saved Doctors / Appointments`).
+  2. Added Figma-grade design & reverse-engineering tools to the Visual Editor: Canvas Zoom (`50%–125%`), 24px Alignment Grid overlay, Keyboard Shortcuts (`Ctrl+Z`, `Ctrl+Y`/`Ctrl+Shift+Z`, `Ctrl+S`, `Escape`), live WCAG Contrast Ratio Checker (`AAA` / `AA` / `Low`), Container Max-Width slider, and 1-click Reverse-Engineered CSS Inspector.
+- **Files Added / Changed:**
+  - `src/templates/studio/domainNavConfig.ts`
+  - `src/templates/studio/UniversalSiteTemplate.tsx`
+  - `src/components/editor/EditorToolbar.tsx`
+  - `src/components/editor/PropertiesPanel.tsx`
+  - `src/pages/EditorPage.tsx`

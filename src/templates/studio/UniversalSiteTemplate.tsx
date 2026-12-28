@@ -6,6 +6,7 @@ import { NavigationShell } from '../NavigationShell';
 import { SectionRenderer } from '../sections/SectionRenderer';
 import { LAYOUT_BRAND_THEMES } from './layoutThemes';
 import { DomainInteractiveWidget } from './domainWidgets';
+import { getDomainNavLabels } from './domainNavConfig';
 import './universalSite.css';
 
 type SitePageId =
@@ -45,6 +46,7 @@ export const UniversalSiteTemplate: React.FC<UniversalSiteTemplateProps> = ({ do
   const domain = getDomainById(doc.domainId);
   const layoutTheme = LAYOUT_BRAND_THEMES[doc.layoutId] || LAYOUT_BRAND_THEMES.corporate;
   const imgPool = CATEGORY_LAYOUT_IMAGES[doc.categoryId] || CATEGORY_LAYOUT_IMAGES.technology;
+  const labels = getDomainNavLabels(doc.categoryId);
 
   const savedKey = `th:saved:${doc.id}`;
   const bagKey = `th:bag:${doc.id}`;
@@ -250,12 +252,12 @@ export const UniversalSiteTemplate: React.FC<UniversalSiteTemplateProps> = ({ do
   } as React.CSSProperties;
 
   const navItems = [
-    { id: 'home', label: 'Home', href: '#home', icon: 'home' },
-    { id: 'collections', label: 'Collections', href: '#collections', icon: 'layers' },
-    { id: 'explore', label: 'Explore', href: '#explore', icon: 'sparkles' },
-    { id: 'showcase', label: 'Showcase', href: '#showcase', icon: 'star' },
-    { id: 'about', label: 'About', href: '#about', icon: 'book' },
-    { id: 'help', label: 'Help', href: '#help', icon: 'shield' },
+    { id: 'home', label: labels.home, href: '#home', icon: 'home' },
+    { id: 'collections', label: labels.collections, href: '#collections', icon: 'layers' },
+    { id: 'explore', label: labels.explore, href: '#explore', icon: 'sparkles' },
+    { id: 'showcase', label: labels.showcase, href: '#showcase', icon: 'star' },
+    { id: 'about', label: labels.about, href: '#about', icon: 'book' },
+    { id: 'help', label: labels.help, href: '#help', icon: 'shield' },
   ];
 
   const bagCount = bag.reduce((s, b) => s + b.qty, 0);
@@ -327,7 +329,7 @@ export const UniversalSiteTemplate: React.FC<UniversalSiteTemplateProps> = ({ do
       brandName={doc.brandName}
       logoIcon={doc.logoIcon}
       navItems={navItems}
-      ctaLabel={`${doc.ctaLabel} (${bagCount})`}
+      ctaLabel={`${labels.bag} (${bagCount})`}
       activeNavId={page}
       onNavigate={(id) => {
         if (id === 'interactive') setPage('bag');
@@ -614,10 +616,10 @@ export const UniversalSiteTemplate: React.FC<UniversalSiteTemplateProps> = ({ do
           <div className="th-u-container">
             <div style={{ marginBottom: 28 }}>
               <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--u-accent)', textTransform: 'uppercase' }}>
-                {doc.brandName} / Collections
+                {doc.brandName} / {labels.collections}
               </span>
-              <h1 style={{ fontSize: '2.3rem', fontWeight: 800, margin: '6px 0' }}>Collections &amp; Categories</h1>
-              <p style={{ color: 'var(--u-muted)' }}>Click any collection to filter and explore its offerings.</p>
+              <h1 style={{ fontSize: '2.3rem', fontWeight: 800, margin: '6px 0' }}>{labels.collectionsTitle}</h1>
+              <p style={{ color: 'var(--u-muted)' }}>Select any category below to filter and explore its offerings.</p>
             </div>
             <div className="th-u-grid-2">
               {collections.map((col) => (
@@ -649,10 +651,10 @@ export const UniversalSiteTemplate: React.FC<UniversalSiteTemplateProps> = ({ do
           <div className="th-u-container" style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
             <div>
               <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--u-accent)', textTransform: 'uppercase' }}>
-                {doc.brandName} / Explore
+                {doc.brandName} / {labels.explore}
               </span>
               <h1 style={{ fontSize: '2.2rem', fontWeight: 800, margin: '6px 0 18px' }}>
-                {selectedCategory === 'All' ? `All ${domain?.name} Offerings` : selectedCategory}
+                {selectedCategory === 'All' ? labels.exploreTitle : selectedCategory}
               </h1>
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 24, alignItems: 'center' }}>
@@ -733,7 +735,7 @@ export const UniversalSiteTemplate: React.FC<UniversalSiteTemplateProps> = ({ do
         {page === 'showcase' && (
           <div className="th-u-container" style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
             <div>
-              <h1 style={{ fontSize: '2.2rem', fontWeight: 800, marginBottom: 8 }}>Showcase &amp; Client Reviews</h1>
+              <h1 style={{ fontSize: '2.2rem', fontWeight: 800, marginBottom: 8 }}>{labels.showcaseTitle}</h1>
               <p style={{ color: 'var(--u-muted)', marginBottom: 24 }}>Real stories and highlights from {doc.brandName}.</p>
               <div className="th-u-grid-3">
                 {imgPool.slice(0, 3).map((src, idx) => (
@@ -805,7 +807,7 @@ export const UniversalSiteTemplate: React.FC<UniversalSiteTemplateProps> = ({ do
         {/* PAGE 7: HELP */}
         {page === 'help' && (
           <div className="th-u-container">
-            <h1 style={{ fontSize: '2.2rem', fontWeight: 800, marginBottom: 24 }}>Help &amp; Support</h1>
+            <h1 style={{ fontSize: '2.2rem', fontWeight: 800, marginBottom: 24 }}>{labels.helpTitle}</h1>
             <div className="th-u-grid-2">
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 {(faqSec?.content?.items || []).map((q: any, idx: number) => (
@@ -848,11 +850,11 @@ export const UniversalSiteTemplate: React.FC<UniversalSiteTemplateProps> = ({ do
         {/* PAGE 8: SAVED */}
         {page === 'saved' && (
           <div className="th-u-container">
-            <h1 style={{ fontSize: '2.2rem', fontWeight: 800, marginBottom: 24 }}>Saved Items ({savedIds.length})</h1>
+            <h1 style={{ fontSize: '2.2rem', fontWeight: 800, marginBottom: 24 }}>{labels.savedTitle} ({savedIds.length})</h1>
             {savedIds.length === 0 ? (
               <div className="th-u-card" style={{ padding: 40, textAlign: 'center' }}>
                 <p style={{ color: 'var(--u-muted)', marginBottom: 16 }}>No saved items yet.</p>
-                <button type="button" onClick={() => setPage('explore')} className="th-u-btn-primary">Explore Offerings</button>
+                <button type="button" onClick={() => setPage('explore')} className="th-u-btn-primary">{labels.bagEmptyCta}</button>
               </div>
             ) : (
               <div className="th-u-grid-3">
@@ -865,11 +867,11 @@ export const UniversalSiteTemplate: React.FC<UniversalSiteTemplateProps> = ({ do
         {/* PAGE 9: REQUEST / BOOKING BAG */}
         {page === 'bag' && (
           <div className="th-u-container">
-            <h1 style={{ fontSize: '2.2rem', fontWeight: 800, marginBottom: 24 }}>Your Requests ({bagCount})</h1>
+            <h1 style={{ fontSize: '2.2rem', fontWeight: 800, marginBottom: 24 }}>{labels.bagTitle} ({bagCount})</h1>
             {bag.length === 0 ? (
               <div className="th-u-card" style={{ padding: 40, textAlign: 'center' }}>
                 <p style={{ color: 'var(--u-muted)', marginBottom: 16 }}>No items or bookings added yet.</p>
-                <button type="button" onClick={() => setPage('explore')} className="th-u-btn-primary">Browse Offerings</button>
+                <button type="button" onClick={() => setPage('explore')} className="th-u-btn-primary">{labels.bagEmptyCta}</button>
               </div>
             ) : (
               <div className="th-u-grid-2" style={{ alignItems: 'start' }}>
@@ -920,14 +922,14 @@ export const UniversalSiteTemplate: React.FC<UniversalSiteTemplateProps> = ({ do
               <p style={{ color: 'var(--u-muted)', fontSize: '0.86rem', marginTop: 6 }}>{domain?.tagline}</p>
             </div>
             <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', fontSize: '0.86rem' }}>
-              {(['home', 'collections', 'explore', 'showcase', 'about', 'help'] as const).map((p) => (
+              {navItems.map((n) => (
                 <button
-                  key={p}
+                  key={n.id}
                   type="button"
-                  onClick={() => setPage(p)}
-                  style={{ background: 'none', border: 'none', color: 'var(--u-text)', cursor: 'pointer', textTransform: 'capitalize', fontWeight: 600 }}
+                  onClick={() => setPage(n.id as SitePageId)}
+                  style={{ background: 'none', border: 'none', color: 'var(--u-text)', cursor: 'pointer', fontWeight: 600 }}
                 >
-                  {p}
+                  {n.label}
                 </button>
               ))}
             </div>
