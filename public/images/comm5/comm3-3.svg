@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" width="500" height="320" role="img" aria-label="12-Seat Glass Pod">
+  <defs>
+    <linearGradient id="gc_comm3_2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEFCE8" />
+      <stop offset="100%" stop-color="#EAB308" stop-opacity="0.22" />
+    </linearGradient>
+  </defs>
+  <rect width="500" height="320" rx="16" fill="url(#gc_comm3_2)" />
+  <rect x="115" y="60" width="270" height="155" rx="10" fill="#EAB308" opacity="0.16" stroke="#EAB308" stroke-width="4" />
+  <rect x="160" y="95" width="80" height="100" rx="6" fill="#EAB308" opacity="0.8" />
+  <rect x="260" y="120" width="80" height="75" rx="6" fill="#1C1917" opacity="0.22" />
+  <rect x="24" y="252" width="452" height="44" rx="10" fill="#1C1917" opacity="0.1" />
+  <text x="38" y="279" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1C1917">12-Seat Glass Pod</text>
+  <text x="462" y="279" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="#EAB308">HIVEWORK COWORKING</text>
+</svg>

@@ -476,3 +476,22 @@ Primary Branch: `main`
   - `public/images/int5/*` (`32` unique bespoke `.svg` files)
   - `src/templates/interiorSuite/intTypes.ts`, `intAuthService.ts`, `intStore.ts`, `intUI.css`, `IntAuthAndPanels.tsx`, `IntUniqueFeatures.tsx`, `intData.ts`, `IntSuiteTemplate.tsx`, `Int5Entry.tsx`
   - `src/templates/TemplateRenderer.tsx`, `github_version_control.md`
+
+
+---
+
+## Release 30 — 5 Commercial Property Templates (`commercial-space-corporate`..`app-style`) + 4 Role Panels & Overlap-Safe Booking
+- **Problem Solved:** Built all 5 Commercial Property templates (`commercial-space-corporate` **Meridian Grade-A Offices** Navy/White Offices, `commercial-space-dashboard` **HighStreet Retail Grid** Black/Orange Retail, `commercial-space-editorial` **HiveWork Coworking Studios** Yellow/Charcoal Coworking, `commercial-space-visual` **IronDock Logistics Parks** Grey/Green Warehouses, `commercial-space-app-style` **VelvetHall Showrooms & Events** Plum/Gold Events/Showrooms) on a unified config-driven engine (`CommSuiteTemplate`, `CommAuthAndPanels`, `CommUniqueFeatures`, `commAuthService`, `commStore`, `commUI.css`) wrapped inside `NavigationShell`:
+  1. **All 12+ Pages & Transparent Commercial Breakdown:** `Home`, `Spaces` (filters for location, area, rent/sale, price & availability in Mobile Bottom Sheet + Simulated Map vs List view toggle), `Space Detail` (floor plans, gallery, parking bays, power kVA, clear height, loading dock, amenities), `Compare`, `Saved`, `Book Visit` (past-date guard), `Lease Enquiry/Booking`, `Cost Calculator` (term + annual escalation + deposit), `List Your Space` (submits Pending Admin Approval), `Contact` (with FAQs), `Login / Sign Up`, `404 Page Not Found`. Base rent, security deposit, and CAM maintenance are displayed separately across cards, details, comparisons, and calculators.
+  2. **5 Domain-Specific Unique Features:**
+     - **Offices (`commercial-space-corporate`):** Seat Capacity Calculator with editable area per person (sq ft) and circulation buffer.
+     - **Retail (`commercial-space-dashboard`):** Sample Footfall & Nearby-Business Comparison table.
+     - **Coworking (`commercial-space-editorial`):** Desk & Meeting Room Scheduler blocking past dates and overlapping reservations (zero double booking).
+     - **Warehouses (`commercial-space-visual`):** Warehouse Matcher filtering by minimum sq ft area, clear eaves height (ft), connected kVA power, and loading dock bays.
+     - **Events/Showrooms (`commercial-space-app-style`):** Hourly Event Calendar computing hourly rental pricing while blocking past dates and overlapping hour windows.
+  3. **Four Unified Panels & Strict RBAC (`Tenant`, `Owner`, `Agent`, `Admin`):** Tenant (lease enquiries, site visits, simulated demo invoices), Owner (listings & availability cycle, booking request Approve/Reject, income summary), Agent (leads & site visit toggle), Admin (listing approvals publishing submitted spaces, user account activation, portal reports), salted SHA-256 demo auth, `403` route/action guards (`assertCommRole`, `canAccessCommPanel`), and mobile bottom nav (`360px`–`390px`) with zero horizontal overflow.
+  4. **Assets (`30` local SVGs, `0` broken):** Unique SVG assets in `public/images/comm5/comm1..5-*.svg` (`Comm5PrimaryImages=15 Unique=15 Dups=0 Missing=0`, `SVGs=30 BadSVG=0`). External `image-generator` quota (`HTTP 429 RESOURCE_EXHAUSTED`) prevented photorealistic generation, so bespoke architectural SVGs were generated locally.
+- **Files Added / Changed:**
+  - `public/images/comm5/*` (`30` unique bespoke `.svg` files)
+  - `src/templates/commercialSuite/commTypes.ts`, `commAuthService.ts`, `commStore.ts`, `commUI.css`, `CommAuthAndPanels.tsx`, `CommUniqueFeatures.tsx`, `commData.ts`, `CommSuiteTemplate.tsx`, `Comm5Entry.tsx`
+  - `src/templates/TemplateRenderer.tsx`, `github_version_control.md`
