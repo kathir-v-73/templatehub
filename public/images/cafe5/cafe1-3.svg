@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs><linearGradient id="g1_3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4A2C1D"/><stop offset="100%" stop-color="#8B5A2B"/></linearGradient></defs>
+  <rect width="640" height="360" fill="url(#g1_3)"/>
+  <circle cx="275" cy="60" r="90" fill="#F5E6D3" opacity="0.12"/>
+  <ellipse cx="320" cy="175" rx="64" ry="16" fill="rgba(255,255,255,0.22)"/><rect x="272" y="110" width="96" height="65" rx="18" fill="rgba(255,255,255,0.92)"/><path d="M368 125 C392 125 392 158 368 158" fill="none" stroke="rgba(255,255,255,0.92)" stroke-width="9"/><path d="M300 94 Q306 76 300 62 M324 94 Q330 74 324 58 M346 94 Q352 78 346 64" fill="none" stroke="#F5E6D3" stroke-width="4" stroke-linecap="round"/>
+  <rect x="40" y="248" width="560" height="78" rx="12" fill="rgba(0,0,0,0.45)"/>
+  <text x="62" y="280" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#F5E6D3" letter-spacing="1.5">ROAST &amp; CRUMB COFFEE HOUSE</text>
+  <text x="62" y="308" font-family="system-ui,sans-serif" font-size="22" font-weight="800" fill="#FFFFFF">Single-Origin Espresso</text>
+</svg>

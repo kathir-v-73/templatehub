@@ -495,3 +495,22 @@ Primary Branch: `main`
   - `public/images/comm5/*` (`30` unique bespoke `.svg` files)
   - `src/templates/commercialSuite/commTypes.ts`, `commAuthService.ts`, `commStore.ts`, `commUI.css`, `CommAuthAndPanels.tsx`, `CommUniqueFeatures.tsx`, `commData.ts`, `CommSuiteTemplate.tsx`, `Comm5Entry.tsx`
   - `src/templates/TemplateRenderer.tsx`, `github_version_control.md`
+
+
+---
+
+## Release 31 — 5 Cafe Templates (`cafe-corporate`..`app-style`) + 3 Role Panels & Custom Cafe Tools
+- **Problem Solved:** Built all 5 Cafe templates (`cafe-corporate` **Roast & Crumb Coffee House** Brown/Cream, `cafe-dashboard` **DeskBrew Work Cafe** Teal/White, `cafe-editorial` **SugarBloom Patisserie & Bakery** Pink/Yellow, `cafe-visual` **Leaf & Spine Book Cafe** Green/Tan, `cafe-app-style` **BoltCup Quick Grab** Black/Orange) on a unified config-driven engine (`CafeSuiteTemplate`, `CafeAuthAndPanels`, `CafeUniqueFeatures`, `cafeAuthService`, `cafeStore`, `cafeUI.css`) wrapped inside `NavigationShell`:
+  1. **All 13+ Pages & Cafe Commerce:** `Home`, `Menu` (search, category, veg-only & allergen tags), `Item Detail` (sizes, add-ons, veg/non-veg marks, allergens, sold-out guard), `Cart` (qty `+/-`, remove, coupon codes `CAFE10` / `BREW50`), `Checkout` (Dine-In or Takeaway with past pickup time validation & simulated payment), `Order Tracking`, `Reserve a Seat` (past-date & double-booking guard), `Offers`, `Our Story` (hours & guest reviews), `Gallery & Events`, `Contact` (with FAQs & enquiry), `Login / Sign Up`, `404 Page Not Found`.
+  2. **5 Domain-Specific Unique Features:**
+     - **Coffee House (`cafe-corporate`):** Interactive Coffee Builder (bean, brew, size, milk, extra shot, syrup) with live ₹ total and one-click Add to Cart.
+     - **Work Cafe (`cafe-dashboard`):** Seat Booking with plug point & Wi-Fi Mbps specs, blocking past dates and double bookings.
+     - **Bakery (`cafe-editorial`):** Custom Cake Pre-Order enforcing a strict 48-hour minimum notice period.
+     - **Book Cafe (`cafe-visual`):** Filterable in-cafe Book Shelf + Literary Event Booking with past-date protection.
+     - **Quick Grab (`cafe-app-style`):** Order-ahead pickup window scheduler (blocking past times) + 8-stamp loyalty punch card.
+  3. **Three Unified Panels & Strict RBAC (`Customer`, `Staff`, `Admin`):** Customer (orders, bookings, favourites, loyalty stamps), Staff (live order queue status advance + sold-out switch syncing immediately to Menu/Cart), Admin (menu pricing controls, coupon manager, staff accounts, sales reports), `403` route/action guards, and sticky mobile cart bar (`<= 768px`) with zero horizontal overflow.
+  4. **Assets (`35` local SVGs, `0` broken):** Unique bespoke `.svg` assets in `public/images/cafe5/cafe1..5-*.svg` (`Cafe5MenuImages=20 UniqueMenu=20 TotalRefs=35 UniqueRefs=35 Dups=0 Missing=0`).
+- **Files Added / Changed:**
+  - `public/images/cafe5/*` (`35` unique bespoke `.svg` files)
+  - `src/templates/cafeSuite/cafeTypes.ts`, `cafeAuthService.ts`, `cafeStore.ts`, `cafeUI.css`, `CafeAuthAndPanels.tsx`, `CafeUniqueFeatures.tsx`, `cafeData.ts`, `CafeSuiteTemplate.tsx`, `Cafe5Entry.tsx`
+  - `src/templates/TemplateRenderer.tsx`, `github_version_control.md`
