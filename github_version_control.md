@@ -547,3 +547,24 @@ Primary Branch: `main`
   - `public/images/fd/*` (`108` unique bespoke `.svg` files)
   - `src/templates/foodDeliverySuite/fdTypes.ts`, `fdServerEngine.ts`, `fdAuthService.ts`, `fdData.ts`, `fdStore.ts`, `fdUI.css`, `FdAuthAndPanels.tsx`, `ZestDashApp.tsx`, `FdEntry.tsx`
   - `src/templates/TemplateRenderer.tsx`, `github_version_control.md`
+
+
+---
+
+## Release 34 — 5 Catering Booking Web Apps (`catering-corporate`..`app-style`) + 4 Role Panels & `₹85,290` Server Proof
+- **Problem Solved:** Built **SaffronLeaf Royal Catering** (`catering-corporate`, Cream/Deep Maroon/Gold flagship) plus **4 additional themed catering designs** sharing the same server-verified engine (`CateringSuiteTemplate`, `CateringAuthAndPanels`, `CateringSpecialFeatures`, `cateringServerEngine`, `cateringAuthService`, `cateringStore`, `cateringUI.css`) wired for `doc.domainId === 'catering'`:
+  1. **5 Distinct Designs & Special Features:**
+     - `catering-corporate` (**SaffronLeaf Royal Catering**, Cream/Maroon/Gold): Flagship Event Planner, Course Menu Builder, Tasting Request & Cancellation Rules.
+     - `catering-dashboard` (**Maharaja Heritage Weddings**, Ivory/Royal Indigo/Gold): **Multi-Day Wedding Planner** (Mehendi, Sangeet, Reception).
+     - `catering-editorial` (**Boardroom Table Corporate**, Slate/Emerald): **Recurring Corporate Meal Scheduler** (Mon–Fri / weekly cadence).
+     - `catering-visual` (**Confetti & Crumb Birthdays**, Warm White/Coral/Berry): **Birthday Theme Add-Ons Configurator** (Balloon Arch, Live Waffle Bar, Candy Cart, Hampers).
+     - `catering-app-style` (**GrihaBhojan Home Functions**, Sandalwood/Terracotta/Leaf Green): **Per-Plate Meal Box Builder** (Eco Banana-Leaf, Executive Thali, Puja Boxes).
+  2. **Server-Side-Style Engine & Strict Rules (`cateringServerEngine.ts`):**
+     - `calculateCateringServerBill`: `200 × ₹350 + ₹8,000 counter + ₹6,000 staff = ₹84,000`, `5%` discount (`-₹4,200`) = `₹79,800`, `5%` sample tax (`₹3,990`), untaxed transport (`₹1,500`) → **`₹85,290` Total, `₹25,587` (30% Advance), `₹59,703` (70% Balance)**.
+     - Enforces zero-guest rejection, past-date rejection, unavailable-date (`2027-01-26`) & daily capacity (`2027-02-20` `2/2`) rejection, expired-quotation (`EVT-EXP-99`) rejection, `₹0` received on quotations until accepted, and double-payment click lock.
+  3. **Four Unified Panels & Live Sync (`BroadcastChannel` + `localStorage`):** `Customer` (quotations, bookings, payments, messages), `Admin` (enquiries, menus/prices, packages, calendar/unavailable dates, daily capacity, staff, SVG revenue charts), `Kitchen Staff` (event sheets, scaled dish quantities, prep checklists, `Confirmed → Preparing → Delivered`), `Service Staff` (assigned venue/timing, `Delivered → Completed`).
+  4. **Assets (`40` local SVGs, `0` broken):** `CateringSVGs=40 Missing=0` in `public/images/catering5/ct1..5-*.svg`.
+- **Files Added / Changed:**
+  - `public/images/catering5/*` (`40` unique bespoke `.svg` files)
+  - `src/templates/cateringSuite/cateringTypes.ts`, `cateringServerEngine.ts`, `cateringAuthService.ts`, `cateringStore.ts`, `cateringData.ts`, `cateringUI.css`, `CateringAuthAndPanels.tsx`, `CateringSpecialFeatures.tsx`, `CateringSuiteTemplate.tsx`, `Catering5Entry.tsx`
+  - `src/templates/TemplateRenderer.tsx`, `github_version_control.md`
