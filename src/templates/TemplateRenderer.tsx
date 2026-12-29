@@ -29,6 +29,7 @@ const Int5Entry = lazy(() => import('./interiorSuite/Int5Entry').then((m) => ({ 
 const Comm5Entry = lazy(() => import('./commercialSuite/Comm5Entry').then((m) => ({ default: m.Comm5Entry })));
 const Cafe5Entry = lazy(() => import('./cafeSuite/Cafe5Entry').then((m) => ({ default: m.Cafe5Entry })));
 const Bakery5Entry = lazy(() => import('./bakerySuite/Bakery5Entry').then((m) => ({ default: m.Bakery5Entry })));
+const FdEntry = lazy(() => import('./foodDeliverySuite/FdEntry').then((m) => ({ default: m.FdEntry })));
 const ManufacturingTemplate = lazy(() => import('./manufacturing/ManufacturingTemplate').then((m) => ({ default: m.ManufacturingTemplate })));
 const UniversalSiteTemplate = lazy(() => import('./studio/UniversalSiteTemplate').then((m) => ({ default: m.UniversalSiteTemplate })));
 
@@ -232,6 +233,8 @@ export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
         <Cafe5Entry doc={doc} />
       ) : doc.domainId === 'bakery' ? (
         <Bakery5Entry doc={doc} />
+      ) : doc.domainId === 'food-delivery' ? (
+        <FdEntry doc={doc} />
       ) : doc.categoryId === 'manufacturing' ? (
         <ManufacturingTemplate doc={doc} />
       ) : !editable ? (

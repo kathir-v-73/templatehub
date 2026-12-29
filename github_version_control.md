@@ -533,3 +533,17 @@ Primary Branch: `main`
   - `public/images/bakery5/*` (`35` unique bespoke `.svg` files)
   - `src/templates/bakerySuite/bakeryTypes.ts`, `bakeryAuthService.ts`, `bakeryStore.ts`, `bakeryUI.css`, `BakeryAuthAndPanels.tsx`, `BakeryUniqueFeatures.tsx`, `bakeryData.ts`, `BakerySuiteTemplate.tsx`, `Bakery5Entry.tsx`
   - `src/templates/TemplateRenderer.tsx`, `github_version_control.md`
+
+
+---
+
+## Release 33 — ZestDash Food Delivery Web App (`food-delivery` + 12 Restaurants × 8 Dishes + Server Engine)
+- **Problem Solved:** Built **ZestDash**, a mobile-first food delivery web app (`#FFFBF7` warm white, `#EA3815` orange-red accent, `Plus Jakarta Sans`, `8px` spacing, skeleton loaders, 5-item mobile bottom bar, tablet 2-col and desktop 3-col grids) wired for `doc.domainId === 'food-delivery'`:
+  1. **Customer Flow:** `Home` (location selector, search, cuisine strip, filters, 12 restaurant cards including `CLOSED` state), `Restaurant` (sticky scrolling category tabs, veg/non-veg marks, bestseller badges, add-ons, sold-out/closed guards), `Cart` (single-restaurant replacement confirmation modal, qty controls, coupon codes `ZEST10` / `FEAST50`, server-calculated itemized bill), `Checkout` (saved addresses, instructions, simulated UPI/Card/COD, double-tap submit lock), `Tracking` (`Placed > Accepted > Preparing > Ready > Picked up > Delivered`, ETA, cancel-only-before-Accepted guard, clearly labeled Simulated Delivery Map), `Orders` (history, reorder, sample invoice modal, 5★ rating, help/refund request).
+  2. **Server-Side-Style Engine & Shared Live DB (`fdServerEngine.ts`, `fdStore.ts`, `BroadcastChannel`):** All bills (`calculateServerBill` with 5% tax on discounted subtotal + ₹40 delivery + ₹5 platform fee), status transitions (`transitionOrderStatus`), salted SHA-256 passwords (`fdAuthService.ts`), and role-filtered order views (`getVisibleOrdersForRole`) are enforced consistently across `Customer`, `Restaurant Partner`, `Delivery Partner`, and `Admin` (with SVG analytics chart & refunds).
+  3. **Data & Assets (`108` unique local SVGs, `0` broken):** `12` sample restaurants × `8` dishes (`96` dishes) + `12` restaurant hero SVGs (`public/images/fd/r1..12.svg` and `r*-d1..8.svg`, `DiskSVGs=108 Missing=0`).
+  4. **Verified Proofs:** Live Chromium QA confirmed exact `₹498.60` bill (`2 × 180 + 1 × 120 = 480`, `ZEST10` `-48` = `432`, `5%` tax `21.60`, delivery `40`, platform `5`), double-tap Pay lock (1 order created), full 4-role order lifecycle (`Placed` → `Delivered`), `403` RBAC, reload & Back button, and `360x800` / `768x900` / `1280x800` zero overflow.
+- **Files Added / Changed:**
+  - `public/images/fd/*` (`108` unique bespoke `.svg` files)
+  - `src/templates/foodDeliverySuite/fdTypes.ts`, `fdServerEngine.ts`, `fdAuthService.ts`, `fdData.ts`, `fdStore.ts`, `fdUI.css`, `FdAuthAndPanels.tsx`, `ZestDashApp.tsx`, `FdEntry.tsx`
+  - `src/templates/TemplateRenderer.tsx`, `github_version_control.md`
