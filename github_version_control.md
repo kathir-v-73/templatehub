@@ -514,3 +514,22 @@ Primary Branch: `main`
   - `public/images/cafe5/*` (`35` unique bespoke `.svg` files)
   - `src/templates/cafeSuite/cafeTypes.ts`, `cafeAuthService.ts`, `cafeStore.ts`, `cafeUI.css`, `CafeAuthAndPanels.tsx`, `CafeUniqueFeatures.tsx`, `cafeData.ts`, `CafeSuiteTemplate.tsx`, `Cafe5Entry.tsx`
   - `src/templates/TemplateRenderer.tsx`, `github_version_control.md`
+
+
+---
+
+## Release 32 — 5 Bakery Templates (`bakery-corporate`..`app-style`) + 3 Role Panels & Custom Bakery Tools
+- **Problem Solved:** Built all 5 Bakery templates (`bakery-corporate` **Velvet & Cocoa Cake Studio** Pink/Chocolate, `bakery-dashboard` **Golden Crumb Bread House** Wheat/Cream, `bakery-editorial` **Lavande Sweet Boutique** Lavender, `bakery-visual` **Oat & Olive Wholesome Bakery** Olive/Oat, `bakery-app-style` **Crimson Crown Bulk Orders** Red/Gold) on a unified config-driven engine (`BakerySuiteTemplate`, `BakeryAuthAndPanels`, `BakeryUniqueFeatures`, `bakeryAuthService`, `bakeryStore`, `bakeryUI.css`) wrapped inside `NavigationShell`:
+  1. **All 14+ Pages & Bakery Commerce:** `Home`, `Products` (category search, eggless filter, allergen & storage tags), `Product Detail` (weight, flavour, eggless, message on cake, allergens, storage advice, sold-out guard), `Custom Order` (48h minimum notice validation), `Cart` (qty `+/-`, remove, coupon codes `SWEET10` / `CAKE100`), `Checkout` (Delivery/Pickup date & time slot + past-date & minimum-notice validation + simulated payment), `Order Tracking`, `Offers`, `Our Story` (hours & reviews), `Gallery`, `Store Locator`, `Contact` (with FAQs & allergy confirmation banner), `Login / Sign Up`, `404 Page Not Found`.
+  2. **5 Domain-Specific Unique Features:**
+     - **Cake Studio (`bakery-corporate`):** Cake Designer with illustrative SVG live preview, weight/eggless live pricing, 2-day minimum notice check, and one-click Add to Cart.
+     - **Bread House (`bakery-dashboard`):** Daily Baking Schedule table + Sample Batch Alerts subscription.
+     - **Sweet Boutique (`bakery-editorial`):** 4/8/12-piece Gift Box Builder with custom ribbon message.
+     - **Healthy Bakery (`bakery-visual`):** Dietary Filters (`Vegan`, `Gluten-Free`, `Refined Sugar-Free`, `Eggless`) with full ingredient lists and allergy confirmation warning.
+     - **Bulk Orders (`bakery-app-style`):** Quantity Calculator & Quotation strictly recording `₹0 Received` (`Quotation (₹0 Received)`) until converted to an actual order in Admin/Staff panels.
+  3. **Three Unified Panels & Strict RBAC (`Customer`, `Staff`, `Admin`):** Customer (orders, custom requests, saved dates, tracking), Staff (live baking queue status updates + stock switch syncing immediately to Products/Cart), Admin (products & pricing, coupons, delivery slots, bulk quotation conversion, staff accounts, sales reports), `403` route/action guards, and sticky mobile cart bar (`<= 768px`) with zero horizontal overflow.
+  4. **Assets (`35` local SVGs, `0` broken):** Unique bespoke `.svg` assets in `public/images/bakery5/bk1..5-*.svg` (`Bakery5ProductImages=20 UniqueProducts=20 TotalRefs=35 UniqueRefs=35 Dups=0 Missing=0`).
+- **Files Added / Changed:**
+  - `public/images/bakery5/*` (`35` unique bespoke `.svg` files)
+  - `src/templates/bakerySuite/bakeryTypes.ts`, `bakeryAuthService.ts`, `bakeryStore.ts`, `bakeryUI.css`, `BakeryAuthAndPanels.tsx`, `BakeryUniqueFeatures.tsx`, `bakeryData.ts`, `BakerySuiteTemplate.tsx`, `Bakery5Entry.tsx`
+  - `src/templates/TemplateRenderer.tsx`, `github_version_control.md`
