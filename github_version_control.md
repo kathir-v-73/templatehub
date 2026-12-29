@@ -438,3 +438,22 @@ Primary Branch: `main`
   - `public/images/bld5/*` (`3` generated `.jpg` + `31` bespoke `.svg`)
   - `src/templates/builderSuite/bldTypes.ts`, `bldAuthService.ts`, `bldStore.ts`, `bldUI.css`, `BldAuthAndPanels.tsx`, `BldUniqueFeatures.tsx`, `bldData.ts`, `BldSuiteTemplate.tsx`, `Bld5Entry.tsx`
   - `src/templates/TemplateRenderer.tsx`, `github_version_control.md`
+
+
+---
+
+## Release 28 — 5 Property Rental Templates (`rentals-corporate`..`app-style`) + 4 Role Panels & Anti-Double-Booking Calendar
+- **Problem Solved:** Built all 5 Property Rental templates (`rentals-corporate` **NestLease Family** Family Homes, `rentals-dashboard` **HivePG Hostels** PG & Hostels, `rentals-editorial` **Kinship Co-Living** Co-living, `rentals-visual` **Coastline Stays** Vacation Stays, `rentals-app-style` **WorkSpace Lease** Commercial) on a unified config-driven engine (`RntSuiteTemplate`, `RntAuthAndPanels`, `RntUniqueFeatures`, `rntAuthService`, `rntStore`, `rntUI.css`) wrapped inside `NavigationShell`:
+  1. **All 13+ Pages & Transparent Pricing:** `Home`, `Listings` (location search + rent, type, furnishing & availability filters in a Mobile Bottom Sheet), `Property Detail` (gallery, amenities, itemized monthly rent + maintenance + utilities + security deposit + move-in total, house rules, cancellation policy), `Saved`, `Book Visit` (past-date guard), `Booking / Application`, `Agreement` (explicitly labeled sample/not legal advice), `Rent Payments` (simulated receipts), `Maintenance Requests`, `List Your Property` (submits Pending Admin Approval), `Help`, `Login / Sign Up`, `404 Page Not Found`.
+  2. **5 Domain-Specific Unique Features:**
+     - **Family Homes (`rentals-corporate`):** Sample nearby schools, hospitals & public transport.
+     - **PG & Hostels (`rentals-dashboard`):** Live bed availability & meal plan selector (`None`, `Veg Meals`, `All Meals`).
+     - **Co-living (`rentals-editorial`):** Roommate matching strictly by lifestyle preferences (sleep schedule & WFH habits—zero sensitive demographics).
+     - **Vacation Stays (`rentals-visual`):** Conflict-free Stay Calendar blocking past dates and overlapping reservations (zero double booking).
+     - **Commercial (`rentals-app-style`):** Commercial Lease & CAM Cost Calculator (`sq ft × (Base + CAM)`).
+  3. **Four Unified Panels & Strict RBAC (`Tenant`, `Owner`, `Staff`, `Admin`):** Tenant (applications, rent dues, simulated receipts, complaints), Owner (listings, tenant request approve/reject, income report), Staff (visits, maintenance updates), Admin (users/roles, listing approvals, disputes, `.txt` reports), salted SHA-256 demo auth, and logout + browser Back session guard.
+  4. **Assets (`34` local files, `0` broken):** `4` generated `.jpg` photos (`family-living.jpg`, `pg-twin.jpg`, `coliving-lounge.jpg`, `vacation-pool.jpg`) + `30` unique bespoke `.svg` files (`public/images/rnt5/*`, `Rnt5PrimaryImages=15 Unique=15 Dups=0 Missing=0`). (`1` `image-generator` Commercial Suite call hit `HTTP 429 RESOURCE_EXHAUSTED` and uses bespoke `rnt5-1.svg`.)
+- **Files Added / Changed:**
+  - `public/images/rnt5/*` (`4` generated `.jpg` + `30` bespoke `.svg`)
+  - `src/templates/rentalSuite/rntTypes.ts`, `rntAuthService.ts`, `rntStore.ts`, `rntUI.css`, `RntAuthAndPanels.tsx`, `RntUniqueFeatures.tsx`, `rntData.ts`, `RntSuiteTemplate.tsx`, `Rnt5Entry.tsx`
+  - `src/templates/TemplateRenderer.tsx`, `github_version_control.md`
