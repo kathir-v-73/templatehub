@@ -22,6 +22,7 @@ const SchoolSuiteTemplate = lazy(() => import('./schoolSuite/SchoolSuiteTemplate
 const Edu20Entry = lazy(() => import('./eduSuite/Edu20Entry').then((m) => ({ default: m.Edu20Entry })));
 const Fin25Entry = lazy(() => import('./finSuite/Fin25Entry').then((m) => ({ default: m.Fin25Entry })));
 const Ecom25Entry = lazy(() => import('./ecomSuite/Ecom25Entry').then((m) => ({ default: m.Ecom25Entry })));
+const Re5Entry = lazy(() => import('./realEstateSuite/Re5Entry').then((m) => ({ default: m.Re5Entry })));
 const ManufacturingTemplate = lazy(() => import('./manufacturing/ManufacturingTemplate').then((m) => ({ default: m.ManufacturingTemplate })));
 const UniversalSiteTemplate = lazy(() => import('./studio/UniversalSiteTemplate').then((m) => ({ default: m.UniversalSiteTemplate })));
 
@@ -211,6 +212,8 @@ export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
         <Fin25Entry doc={doc} />
       ) : doc.domainId === 'fashion' || doc.domainId === 'electronics' || doc.domainId === 'grocery' || doc.domainId === 'furniture' || doc.domainId === 'beauty' ? (
         <Ecom25Entry doc={doc} />
+      ) : doc.domainId === 'property-listings' ? (
+        <Re5Entry doc={doc} />
       ) : doc.categoryId === 'manufacturing' ? (
         <ManufacturingTemplate doc={doc} />
       ) : !editable ? (

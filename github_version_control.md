@@ -400,3 +400,22 @@ Primary Branch: `main`
   - `public/images/fashion-pro/f2-hero.jpg`, `f3-hero.jpg`, `f4-hero.jpg`, `f5-hero.jpg`
   - `public/images/ecom25/ec-f1..f5-prod5..8.svg` (`20` unique SVGs)
   - `src/templates/ecomSuite/ecomTypes.ts`, `ecomUI.css`, `EcomUniqueFeatures.tsx`, `EcomSuiteTemplate.tsx`, `ecomFashionData.ts`, `github_version_control.md`
+
+
+---
+
+## Release 26 — 5 Real Estate Property Listing Templates (`property-listings-corporate`..`app-style`) + 3 Role Panels & Simulated Maps
+- **Problem Solved:** Built all 5 Real Estate Property Listing templates (`property-listings-corporate` **Aurelia Estates** Luxury Villas, `property-listings-dashboard` **Skyline Metro Homes** City Apartments, `property-listings-editorial` **Verdant Rentals** Rental Homes, `property-listings-visual` **MetroCore Commercial** Commercial Spaces, `property-listings-app-style` **TerraForm Plots** Plots & Land) on a unified config-driven architecture (`ReSuiteTemplate`, `ReAuthAndPanels`, `ReUniqueFeatures`, `reAuthService`, `reStore`, `reUI.css`) wrapped inside `NavigationShell`:
+  1. **All 12+ Pages & Core Real Estate Flows:** `Home`, `Listings` (search by location, type, buy/rent, max price, min size, bedrooms, sort, List & Simulated Map views, Mobile Filter Bottom Sheet), `Property Detail` (gallery, amenities, agent profile, wishlist, enquiry form, site visit), `Compare`, `Saved Properties`, `Post Property` (submits Pending Admin Approval), `Book Site Visit`, `EMI Calculator`, `About`, `Contact`, `Login / Sign Up` (split-screen desktop / single card mobile), `404 Page Not Found`.
+  2. **5 Domain-Specific Themes & Unique Features:**
+     - **Luxury Villas (Black/Gold):** Virtual Tour room switcher (`Exterior Dusk`, `Double-Height Living`, `Chef Kitchen`, `Floor Plan`).
+     - **City Apartments (Blue/White):** Simulated Metro Commute Map with max-commute slider.
+     - **Rental Homes (Green):** Rent Affordability Checker (30% rule) + immediate visit booking.
+     - **Commercial Spaces (Neutral Grey):** Side-by-side comparison table with exact `₹/sq ft` calculation.
+     - **Plots & Land (Brown/Green):** Clickable interactive Plot Layout grid (`Available`, `Reserved`, `Sold`) with instant hold inquiry.
+  3. **Three Unified Panels & Strict RBAC (`User`, `Agent`, `Admin`):** Salted SHA-256 demo auth, public sign-up restricted to `customer`, Agent listing/leads/visits management (blocked `403` from Admin approvals/roles), Admin listing approvals (unapproved listings hidden publicly until approved), user/agent role manager, `.txt` report export, and logout + browser Back session guard.
+  4. **Unique Assets (`36` local files, `0` repeats):** `6` generated photorealistic property/interior/aerial `.jpg` files (`villa-ext.jpg`, `villa-living.jpg`, `apt-ext.jpg`, `rental-ext.jpg`, `comm-office.jpg`, `plots-aerial.jpg`) + `30` unique XML-valid architectural SVGs in `public/images/re5/` (`Re5PrimaryImages=20 Unique=20 Dups=0 Missing=0`).
+- **Files Added / Changed:**
+  - `public/images/re5/*` (`6` generated `.jpg` + `30` bespoke `.svg`)
+  - `src/templates/realEstateSuite/reTypes.ts`, `reAuthService.ts`, `reStore.ts`, `reUI.css`, `ReAuthAndPanels.tsx`, `ReUniqueFeatures.tsx`, `reData.ts`, `ReSuiteTemplate.tsx`, `Re5Entry.tsx`
+  - `src/templates/TemplateRenderer.tsx`, `github_version_control.md`
