@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" width="500" height="320" role="img" aria-label="After: White &amp; Oak Concept (Same Room Layout)">
+  <rect width="500" height="320" fill="#FAF8F5" />
+  <polygon points="0,0 500,0 430,70 70,70" fill="#F3ECE1" opacity="0.6" />
+  <rect x="70" y="70" width="360" height="175" fill="#F3ECE1" stroke="#64748B" stroke-width="2" />
+  <rect x="300" y="88" width="105" height="90" fill="#E0F2FE" stroke="#475569" stroke-width="3" />
+  <line x1="250" y1="0" x2="250" y2="55" stroke="#475569" stroke-width="3" />
+  <circle cx="250" cy="65" r="14" fill="#C59B27" />
+  <rect x="105" y="168" width="170" height="58" rx="10" fill="#D6B892" stroke="#334155" stroke-width="2" />
+  <rect x="118" y="150" width="144" height="22" rx="6" fill="#C59B27" opacity="0.85" />
+  <rect x="24" y="264" width="452" height="36" rx="8" fill="#0F172A" opacity="0.78" />
+  <text x="38" y="287" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">After: White &amp; Oak Concept (Same Room Layout)</text>
+</svg>

@@ -457,3 +457,22 @@ Primary Branch: `main`
   - `public/images/rnt5/*` (`4` generated `.jpg` + `30` bespoke `.svg`)
   - `src/templates/rentalSuite/rntTypes.ts`, `rntAuthService.ts`, `rntStore.ts`, `rntUI.css`, `RntAuthAndPanels.tsx`, `RntUniqueFeatures.tsx`, `rntData.ts`, `RntSuiteTemplate.tsx`, `Rnt5Entry.tsx`
   - `src/templates/TemplateRenderer.tsx`, `github_version_control.md`
+
+
+---
+
+## Release 29 — 5 Interior Design Templates (`interior-design-corporate`..`app-style`) + Quotation-to-Payment Lock & 3 Role Panels
+- **Problem Solved:** Built all 5 Interior Design templates (`interior-design-corporate` **Oakhouse Interiors** White/Oak Modern Home, `interior-design-dashboard` **Verdant Atelier** Green/Brass Luxury, `interior-design-editorial` **Terra Kitchens** White/Terracotta Modular Kitchen, `interior-design-visual` **SlateWork Studio** Slate/Blue Office, `interior-design-app-style` **PastelNest Makeover** Pastel Budget Makeover) on a unified config-driven engine (`IntSuiteTemplate`, `IntAuthAndPanels`, `IntUniqueFeatures`, `intAuthService`, `intStore`, `intUI.css`) wrapped inside `NavigationShell`:
+  1. **All 13+ Pages & Studio Workflows:** `Home` (with same-layout Before/After slider), `About`, `Services`, `Portfolio` (filters by room, style & budget in Mobile Bottom Sheet), `Project Detail` (materials palette & gallery), `Design Ideas` (save ideas), `Packages`, `Cost Estimate`, `Book Consultation` (with simulated floor plan upload), `Project Tracking`, `Contact` (with FAQs), `Login / Sign Up`, `404 Page Not Found`.
+  2. **5 Domain-Specific Unique Features:**
+     - **Modern Home (`interior-design-corporate`):** Room-wise Cost Estimator (Living, Kitchen, Bedroom) with editable sq ft and ₹/sq ft rates.
+     - **Luxury (`interior-design-dashboard`):** 360° Concept Walkthrough horizontal panner (`0°–360°`) with honest notice regarding `HTTP 429 RESOURCE_EXHAUSTED` on external panorama generation.
+     - **Modular Kitchen (`interior-design-editorial`):** Layout (`L-Shaped`, `Parallel Galley`, `Island`) & Finish (`Terracotta Matte`, `Warm White PU`, `Fluted Oak`) configurator.
+     - **Office (`interior-design-visual`):** Team-size Space Planner with acoustic focus pods.
+     - **Budget Makeover (`interior-design-app-style`):** Style Quiz & Mood Board generator (`Pastel Minimal`, `Warm Japandi`, `Playful Scandi`).
+  3. **Strict Quotation-to-Payment Rule & 3-Role RBAC (`Client`, `Designer`, `Admin`):** Quotations strictly record zero received amounts and zero payments until the Client clicks `Approve Design`, which unlocks the Stage 1 milestone payment schedule; Designer (leads, simulated concept upload, site updates) and Admin (projects, packages, clients, staff roles, `.txt` reports) protected with `403` guards and logout + browser Back protection.
+  4. **Assets (`32` local SVGs, `0` broken):** Unique living room, bedroom, kitchen, bathroom, office, and material concept SVGs (`public/images/int5/int1..5-*.svg`) plus same-layout Before/After pair (`int-ba-before.svg`, `int-ba-after.svg`), all clearly labeled as design concepts (not completed work).
+- **Files Added / Changed:**
+  - `public/images/int5/*` (`32` unique bespoke `.svg` files)
+  - `src/templates/interiorSuite/intTypes.ts`, `intAuthService.ts`, `intStore.ts`, `intUI.css`, `IntAuthAndPanels.tsx`, `IntUniqueFeatures.tsx`, `intData.ts`, `IntSuiteTemplate.tsx`, `Int5Entry.tsx`
+  - `src/templates/TemplateRenderer.tsx`, `github_version_control.md`

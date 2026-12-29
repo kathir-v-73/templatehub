@@ -25,6 +25,7 @@ const Ecom25Entry = lazy(() => import('./ecomSuite/Ecom25Entry').then((m) => ({ 
 const Re5Entry = lazy(() => import('./realEstateSuite/Re5Entry').then((m) => ({ default: m.Re5Entry })));
 const Bld5Entry = lazy(() => import('./builderSuite/Bld5Entry').then((m) => ({ default: m.Bld5Entry })));
 const Rnt5Entry = lazy(() => import('./rentalSuite/Rnt5Entry').then((m) => ({ default: m.Rnt5Entry })));
+const Int5Entry = lazy(() => import('./interiorSuite/Int5Entry').then((m) => ({ default: m.Int5Entry })));
 const ManufacturingTemplate = lazy(() => import('./manufacturing/ManufacturingTemplate').then((m) => ({ default: m.ManufacturingTemplate })));
 const UniversalSiteTemplate = lazy(() => import('./studio/UniversalSiteTemplate').then((m) => ({ default: m.UniversalSiteTemplate })));
 
@@ -220,6 +221,8 @@ export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
         <Bld5Entry doc={doc} />
       ) : doc.domainId === 'rentals' ? (
         <Rnt5Entry doc={doc} />
+      ) : doc.domainId === 'interior-design' ? (
+        <Int5Entry doc={doc} />
       ) : doc.categoryId === 'manufacturing' ? (
         <ManufacturingTemplate doc={doc} />
       ) : !editable ? (
