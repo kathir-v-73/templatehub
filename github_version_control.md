@@ -419,3 +419,22 @@ Primary Branch: `main`
   - `public/images/re5/*` (`6` generated `.jpg` + `30` bespoke `.svg`)
   - `src/templates/realEstateSuite/reTypes.ts`, `reAuthService.ts`, `reStore.ts`, `reUI.css`, `ReAuthAndPanels.tsx`, `ReUniqueFeatures.tsx`, `reData.ts`, `ReSuiteTemplate.tsx`, `Re5Entry.tsx`
   - `src/templates/TemplateRenderer.tsx`, `github_version_control.md`
+
+
+---
+
+## Release 27 — 5 Builder & Property Developer Templates (`builder-corporate`..`app-style`) + 3 Role Panels
+- **Problem Solved:** Built all 5 Builder & Property Developer templates (`builder-corporate` **Creststone Luxury** Black/Champagne, `builder-dashboard` **Verdant Township** Green, `builder-editorial` **Apex Steel Commercial** Navy/Steel, `builder-visual` **ForgeHome Builders** Orange, `builder-app-style` **Atelier Reno** Beige) on a shared config-driven engine (`BldSuiteTemplate`, `BldAuthAndPanels`, `BldUniqueFeatures`, `bldAuthService`, `bldStore`, `bldUI.css`) wrapped inside `NavigationShell`:
+  1. **All 15+ Pages & Developer Workflows:** `Home`, `About` (w/ architectural leadership team portrait), `Projects` (Ongoing, Completed, Upcoming filters, location search, max price), `Project Detail` (RERA approval IDs, amenities, specs, Home Loan EMI Estimator), `Floor Plans`, `Gallery` (all visualizations labeled `"Artist's impression"`), `Construction Progress`, `Services`, `Book Site Visit`, `Brochure Download` (`.txt` sample brochure), `Careers`, `Contact` (Enquiry/Callback form + FAQs), `Login / Sign Up`, `404 Page Not Found`.
+  2. **5 Domain-Specific Unique Features:**
+     - **Luxury (`builder-corporate`):** Unit Selector by Tower (`A/B/C`) and Floor (`5–36`) with unit booking link.
+     - **Township (`builder-dashboard`):** Clickable 4-Zone Master Plan (`Lake & Trails`, `Villa Cluster`, `Clubhouse`, `School & Retail`).
+     - **Commercial (`builder-editorial`):** Interactive Office Space Planner (headcount + meeting rooms -> sq ft floorplate).
+     - **Home Construction (`builder-visual`):** Construction Cost Calculator with editable structure & finish ₹/sq ft rates.
+     - **Renovation (`builder-app-style`):** Interactive Before/After comparison slider (`10%–90%`) + selectable `Essential`, `Signature`, and `Full Structural` packages with sample rates.
+  3. **Three Unified Panels & Strict RBAC:** Customer (`booking`, `payment schedule`, `sample documents`, `progress updates`), Staff (`leads`, `site visits`, `simulated progress photo upload`, blocked `403` from Admin), Admin (`projects & unit inventory`, `customers`, `staff & roles`, `.txt` reports), salted SHA-256 demo auth, and logout + browser Back protection.
+  4. **Assets (`34` local files, `0` broken):** `3` generated `.jpg` photos (`bld-construct-stage.jpg`, `bld-reno-after.jpg`, `bld-team.jpg`) + `31` unique local architectural `.svg` files (`public/images/bld5/*`), with XML ampersands escaped across all 5 affected SVGs. (`3` `image-generator` elevation calls hit upstream `503` capacity errors and use bespoke local architectural SVGs.)
+- **Files Added / Changed:**
+  - `public/images/bld5/*` (`3` generated `.jpg` + `31` bespoke `.svg`)
+  - `src/templates/builderSuite/bldTypes.ts`, `bldAuthService.ts`, `bldStore.ts`, `bldUI.css`, `BldAuthAndPanels.tsx`, `BldUniqueFeatures.tsx`, `bldData.ts`, `BldSuiteTemplate.tsx`, `Bld5Entry.tsx`
+  - `src/templates/TemplateRenderer.tsx`, `github_version_control.md`
