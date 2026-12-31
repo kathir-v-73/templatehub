@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" role="img" aria-label="Summit Competitive Prep (Visual)">
+  <defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#100D1B"/><stop offset="100%" stop-color="#1E293B"/></linearGradient></defs>
+  <rect width="1000" height="560" fill="url(#g)"/>
+  <circle cx="760" cy="240" r="150" fill="#d97706" fill-opacity="0.22"/>
+  <rect x="580" y="120" width="330" height="260" rx="20" fill="#FFFFFF" fill-opacity="0.1" stroke="#d97706" stroke-opacity="0.5" stroke-width="2"/>
+  <g transform="translate(56,72)">
+    <rect x="0" y="0" width="210" height="32" rx="16" fill="#d97706" fill-opacity="0.24"/>
+    <text x="16" y="21" fill="#d97706" font-family="system-ui, sans-serif" font-size="12" font-weight="700">EDUCATION</text>
+    <text x="0" y="96" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="34" font-weight="800">Summit Competitive Prep (V</text>
+    <text x="0" y="138" fill="#FFFFFF" fill-opacity="0.8" font-family="system-ui, sans-serif" font-size="17">Coaching Center ? Asset #2</text>
+    <text x="0" y="405" fill="#FFFFFF" fill-opacity="0.7" font-family="monospace" font-size="13">coaching-center-visual-img-2</text>
+  </g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" role="img" aria-label="Pharma catCardiac">
+  <defs>
+    <linearGradient id="g-ph5-catCardiac" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064E3B"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+    <radialGradient id="glow-ph5-catCardiac" cx="75%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1000" height="560" fill="url(#g-ph5-catCardiac)"/>
+  <rect width="1000" height="560" fill="url(#glow-ph5-catCardiac)"/>
+  <g opacity="0.12">
+    <path d="M0 140 H1000 M0 280 H1000 M0 420 H1000 M250 0 V560 M500 0 V560 M750 0 V560" stroke="#FFFFFF" stroke-width="1"/>
+  </g>
+  
+      <g opacity="0.92" transform="translate(520,85)">
+        <rect x="0" y="30" width="380" height="270" rx="22" fill="#FFFFFF" fill-opacity="0.09" stroke="#34D399" stroke-opacity="0.45" stroke-width="2"/>
+        <rect x="26" y="62" width="110" height="110" rx="18" fill="#34D399" fill-opacity="0.22"/>
+        <path d="M81 84 v66 M48 117 h66" stroke="#34D399" stroke-width="12" stroke-linecap="round"/>
+        <path d="M165 130 h35 l18 -46 l24 88 l22 -64 l16 22 h74" fill="none" stroke="#34D399" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="165" y="196" width="188" height="14" rx="7" fill="#FFFFFF" fill-opacity="0.22"/>
+        <rect x="165" y="224" width="132" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.14"/>
+        <circle cx="344" cy="64" r="10" fill="#34D399"/>
+      </g>
+  <g transform="translate(56,64)">
+    <rect x="0" y="0" width="150" height="34" rx="17" fill="#34D399" fill-opacity="0.22" stroke="#34D399" stroke-opacity="0.6"/>
+    <text x="18" y="22" fill="#34D399" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="1.4">PHARMACY</text>
+    <text x="0" y="96" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="36" font-weight="800">Pharma catCardiac</text>
+    <text x="0" y="138" fill="#FFFFFF" fill-opacity="0.78" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="500">Rx Network Edition #5</text>
+    <rect x="0" y="390" width="210" height="38" rx="10" fill="#FFFFFF" fill-opacity="0.1" stroke="#FFFFFF" stroke-opacity="0.2"/>
+    <text x="16" y="414" fill="#FFFFFF" fill-opacity="0.88" font-family="monospace" font-size="13" font-weight="600">ph5-catCardiac</text>
+  </g>
+</svg>

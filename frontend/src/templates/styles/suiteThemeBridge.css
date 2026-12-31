@@ -1,0 +1,165 @@
+/* ==========================================================================
+   Universal Live Customization Bridge (Scoped under .th-tpl[data-customized='true'])
+   Propagates all Visual Editor tokens (--th-*) into every dedicated industry suite.
+   ========================================================================== */
+
+.th-tpl[data-customized='true'] {
+  background: var(--th-bg) !important;
+  color: var(--th-text) !important;
+  font-family: var(--th-font-body) !important;
+  font-size: var(--th-font-size) !important;
+}
+
+.th-tpl[data-customized='true'] .th-bs,
+.th-tpl[data-customized='true'] .th-u,
+.th-tpl[data-customized='true'] .bk-root,
+.th-tpl[data-customized='true'] .cf-root,
+.th-tpl[data-customized='true'] .ct-root,
+.th-tpl[data-customized='true'] .fsh-root,
+.th-tpl[data-customized='true'] .th-apex {
+  --bs-bg: var(--th-bg);
+  --bs-surface: var(--th-surface);
+  --bs-text: var(--th-text);
+  --bs-muted: var(--th-muted);
+  --bs-primary: var(--th-primary);
+  --bs-accent: var(--th-accent);
+  --bs-border: var(--th-border);
+  --bs-heading: var(--th-font-heading);
+  --bs-body: var(--th-font-body);
+  --bs-radius: var(--th-radius);
+  --bs-shadow: var(--th-shadow);
+
+  --u-bg: var(--th-bg);
+  --u-surface: var(--th-surface);
+  --u-text: var(--th-text);
+  --u-muted: var(--th-muted);
+  --u-accent: var(--th-primary);
+  --u-border: var(--th-border);
+  --u-heading: var(--th-font-heading);
+  --u-body: var(--th-font-body);
+  --u-radius: var(--th-radius);
+
+  --bk-bg: var(--th-bg);
+  --bk-surface: var(--th-surface);
+  --bk-text: var(--th-text);
+  --bk-muted: var(--th-muted);
+  --bk-primary: var(--th-primary);
+  --bk-border: var(--th-border);
+  --bk-font: var(--th-font-body);
+  --bk-radius: var(--th-radius);
+
+  --cf-bg: var(--th-bg);
+  --cf-surface: var(--th-surface);
+  --cf-text: var(--th-text);
+  --cf-muted: var(--th-muted);
+  --cf-primary: var(--th-primary);
+  --cf-border: var(--th-border);
+  --cf-font: var(--th-font-body);
+  --cf-radius: var(--th-radius);
+
+  --ct-bg: var(--th-bg);
+  --ct-surface: var(--th-surface);
+  --ct-text: var(--th-text);
+  --ct-muted: var(--th-muted);
+  --ct-primary: var(--th-primary);
+  --ct-border: var(--th-border);
+  --ct-head-font: var(--th-font-heading);
+  --ct-body-font: var(--th-font-body);
+
+  --f-bg: var(--th-bg);
+  --f-surface: var(--th-surface);
+  --f-text: var(--th-text);
+  --f-muted: var(--th-muted);
+  --f-primary: var(--th-primary);
+  --f-accent: var(--th-accent);
+  --f-border: var(--th-border);
+  --f-heading: var(--th-font-heading);
+  --f-body: var(--th-font-body);
+  --f-radius: var(--th-radius);
+
+  background: var(--th-bg) !important;
+  color: var(--th-text) !important;
+  font-family: var(--th-font-body) !important;
+}
+
+.th-tpl[data-customized='true'] h1,
+.th-tpl[data-customized='true'] h2,
+.th-tpl[data-customized='true'] h3,
+.th-tpl[data-customized='true'] h4 {
+  font-family: var(--th-font-heading) !important;
+}
+
+.th-tpl[data-customized='true'] .th-bs-card,
+.th-tpl[data-customized='true'] .th-u-card,
+.th-tpl[data-customized='true'] .bk-card,
+.th-tpl[data-customized='true'] .cf-card,
+.th-tpl[data-customized='true'] .th-card {
+  background: var(--th-surface);
+  border-color: var(--th-border);
+  border-radius: var(--th-radius);
+  box-shadow: var(--th-shadow);
+}
+
+.th-tpl[data-customized='true'] .th-bs-btn-primary,
+.th-tpl[data-customized='true'] .th-u-btn-primary,
+.th-tpl[data-customized='true'] .bk-btn-primary,
+.th-tpl[data-customized='true'] .th-btn-primary {
+  background: var(--th-primary) !important;
+  border-radius: var(--th-radius) !important;
+}
+
+/* Morphism compatibility across all bespoke suite cards & buttons */
+.th-tpl[data-archetype='glass'] .th-bs-card,
+.th-tpl[data-archetype='glass'] .th-u-card,
+.th-tpl[data-archetype='glass'] .bk-card,
+.th-tpl[data-archetype='glass'] .cf-card {
+  background: color-mix(in srgb, var(--th-surface) 64%, transparent) !important;
+  backdrop-filter: blur(var(--th-blur, 16px)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--th-blur, 16px)) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+}
+
+.th-tpl[data-archetype='brutal'] .th-bs-card,
+.th-tpl[data-archetype='brutal'] .th-u-card,
+.th-tpl[data-archetype='brutal'] .bk-card,
+.th-tpl[data-archetype='brutal'] .cf-card,
+.th-tpl[data-archetype='brutal'] .th-bs-btn,
+.th-tpl[data-archetype='brutal'] .th-u-btn-primary {
+  border: 2.5px solid #0A0A0A !important;
+  border-radius: 4px !important;
+  box-shadow: 4px 4px 0px #0A0A0A !important;
+}
+
+.th-tpl[data-archetype='neon'] .th-bs-card,
+.th-tpl[data-archetype='neon'] .th-u-card,
+.th-tpl[data-archetype='neon'] .bk-card,
+.th-tpl[data-archetype='neon'] .cf-card {
+  border: 1px solid var(--th-primary) !important;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--th-primary) 28%, transparent) !important;
+}
+
+.th-tpl[data-archetype='clay'] .th-bs-card,
+.th-tpl[data-archetype='clay'] .th-u-card,
+.th-tpl[data-archetype='clay'] .bk-card,
+.th-tpl[data-archetype='clay'] .cf-card {
+  border-radius: 24px !important;
+  border: none !important;
+  box-shadow: 10px 12px 24px rgba(15, 23, 42, 0.14), inset -6px -6px 12px rgba(0, 0, 0, 0.10), inset 6px 6px 12px rgba(255, 255, 255, 0.35) !important;
+}
+
+.th-tpl[data-archetype='neumorphism'] .th-bs-card,
+.th-tpl[data-archetype='neumorphism'] .th-u-card,
+.th-tpl[data-archetype='neumorphism'] .bk-card,
+.th-tpl[data-archetype='neumorphism'] .cf-card {
+  border: none !important;
+  box-shadow: 7px 7px 14px rgba(0, 0, 0, 0.11), -7px -7px 14px rgba(255, 255, 255, 0.72) !important;
+}
+
+.th-tpl[data-archetype='swiss'] .th-bs-card,
+.th-tpl[data-archetype='swiss'] .th-u-card,
+.th-tpl[data-archetype='swiss'] .bk-card,
+.th-tpl[data-archetype='swiss'] .cf-card {
+  border-radius: 0px !important;
+  box-shadow: none !important;
+  border-top: 3px solid var(--th-primary) !important;
+}

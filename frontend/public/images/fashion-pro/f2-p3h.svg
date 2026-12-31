@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" role="img" aria-label="Atelier P3H">
+  <defs>
+    <linearGradient id="g-f2-p3h" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090B"/>
+      <stop offset="100%" stop-color="#18181B"/>
+    </linearGradient>
+    <radialGradient id="glow-f2-p3h" cx="75%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#D7FF00" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#D7FF00" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1000" height="560" fill="url(#g-f2-p3h)"/>
+  <rect width="1000" height="560" fill="url(#glow-f2-p3h)"/>
+  <g opacity="0.12">
+    <path d="M0 140 H1000 M0 280 H1000 M0 420 H1000 M250 0 V560 M500 0 V560 M750 0 V560" stroke="#FFFFFF" stroke-width="1"/>
+  </g>
+  
+      <g transform="translate(560,70)">
+        <rect x="20" y="10" width="280" height="330" rx="140" fill="#D7FF00" fill-opacity="0.16" stroke="#D7FF00" stroke-opacity="0.55" stroke-width="2"/>
+        <path d="M110 75 L160 115 L210 75 L245 140 L218 290 L102 290 L75 140 Z" fill="#FFFFFF" fill-opacity="0.15" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="2.5"/>
+        <circle cx="330" cy="110" r="24" fill="#D7FF00"/>
+        <circle cx="330" cy="172" r="24" fill="#FFFFFF" fill-opacity="0.45"/>
+        <circle cx="330" cy="234" r="24" fill="#FFFFFF" fill-opacity="0.2"/>
+      </g>
+  <g transform="translate(56,64)">
+    <rect x="0" y="0" width="184" height="34" rx="17" fill="#D7FF00" fill-opacity="0.22" stroke="#D7FF00" stroke-opacity="0.6"/>
+    <text x="18" y="22" fill="#D7FF00" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="1.4">FASHION STUDIO</text>
+    <text x="0" y="96" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="36" font-weight="800">Atelier P3H</text>
+    <text x="0" y="138" fill="#FFFFFF" fill-opacity="0.78" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="500">Fashion Brand #2</text>
+    <rect x="0" y="390" width="210" height="38" rx="10" fill="#FFFFFF" fill-opacity="0.1" stroke="#FFFFFF" stroke-opacity="0.2"/>
+    <text x="16" y="414" fill="#FFFFFF" fill-opacity="0.88" font-family="monospace" font-size="13" font-weight="600">f2-p3h</text>
+  </g>
+</svg>

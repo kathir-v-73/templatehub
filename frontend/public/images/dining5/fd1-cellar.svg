@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" role="img" aria-label="Maison Sorel">
+  <defs>
+    <linearGradient id="g-fd1-cellar" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E3A5F"/>
+    </linearGradient>
+    <radialGradient id="glow-fd1-cellar" cx="75%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#D97706" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#D97706" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1000" height="560" fill="url(#g-fd1-cellar)"/>
+  <rect width="1000" height="560" fill="url(#glow-fd1-cellar)"/>
+  <g opacity="0.12">
+    <path d="M0 140 H1000 M0 280 H1000 M0 420 H1000 M250 0 V560 M500 0 V560 M750 0 V560" stroke="#FFFFFF" stroke-width="1"/>
+  </g>
+  
+      <g transform="translate(690,235)">
+        <circle cx="0" cy="0" r="145" fill="#FFFFFF" fill-opacity="0.08" stroke="#D97706" stroke-opacity="0.55" stroke-width="2.5"/>
+        <circle cx="0" cy="0" r="102" fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="6 6"/>
+        <circle cx="0" cy="0" r="58" fill="#D97706" fill-opacity="0.24"/>
+        <ellipse cx="-18" cy="-8" rx="34" ry="18" transform="rotate(-1)" fill="#D97706" fill-opacity="0.65"/>
+        <circle cx="22" cy="14" r="16" fill="#FFFFFF" fill-opacity="0.35"/>
+        <path d="M-190 -90 v180 M-202 -90 v52 M-178 -90 v52 M190 -90 v180" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="4" stroke-linecap="round"/>
+      </g>
+  <g transform="translate(56,64)">
+    <rect x="0" y="0" width="154" height="34" rx="17" fill="#D97706" fill-opacity="0.22" stroke="#D97706" stroke-opacity="0.6"/>
+    <text x="18" y="22" fill="#D97706" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="1.4">FINE DINING</text>
+    <text x="0" y="96" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="36" font-weight="800">Maison Sorel</text>
+    <text x="0" y="138" fill="#FFFFFF" fill-opacity="0.78" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="500">Fine Dining ? cellar</text>
+    <rect x="0" y="390" width="210" height="38" rx="10" fill="#FFFFFF" fill-opacity="0.1" stroke="#FFFFFF" stroke-opacity="0.2"/>
+    <text x="16" y="414" fill="#FFFFFF" fill-opacity="0.88" font-family="monospace" font-size="13" font-weight="600">fd1-cellar</text>
+  </g>
+</svg>
