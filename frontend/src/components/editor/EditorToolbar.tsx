@@ -20,6 +20,7 @@ import { ViewportMode } from '../../types/editor';
 import { NAV_MODES } from '../../data/layouts';
 
 interface EditorToolbarProps {
+  templateId?: string;
   templateName: string;
   backUrl: string;
   canUndo: boolean;
@@ -39,11 +40,11 @@ interface EditorToolbarProps {
   onToggleCssPanel: () => void;
   onSave: () => void;
   onReset: () => void;
-  onOpenBrd?: () => void;
   onOpenExport: () => void;
 }
 
 export const EditorToolbar: React.FC<EditorToolbarProps> = ({
+  templateId,
   templateName,
   backUrl,
   canUndo,
@@ -63,7 +64,6 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = ({
   onToggleCssPanel,
   onSave,
   onReset,
-  onOpenBrd,
   onOpenExport,
 }) => {
   return (
@@ -171,18 +171,15 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = ({
         </button>
       </div>
 
-      {/* Right: BRD, Custom CSS, Save, Reset, Export */}
+      {/* Right: Design Studio, Custom CSS, Save, Reset, Export */}
       <div className="flex items-center gap-1.5">
-        {onOpenBrd && (
-          <button
-            type="button"
-            onClick={onOpenBrd}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
-            title="View Business Requirements Document"
+        {templateId && (
+          <Link
+            to={`/design-your-own-website?template=${templateId}`}
+            className="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FF5F2E] text-white text-xs font-bold hover:opacity-95"
           >
-            <FileText className="w-3.5 h-3.5 text-[#FF5F2E]" />
-            <span className="hidden lg:inline">BRD</span>
-          </button>
+            Design Studio
+          </Link>
         )}
         <button
           type="button"

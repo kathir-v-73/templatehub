@@ -7,7 +7,20 @@ import { EditionCatalogCard, EditionCatalogGrid, EditionHeroStage, EditionLiveTi
 import { FITNESS25_CONFIGS } from './fitnessData';
 import '../shared/bespokeSuite.css';
 
-type FitPage = 'home' | 'programs' | 'schedule' | 'calculator' | 'join' | 'portal' | 'saved';
+type FitPage =
+  | 'home'
+  | 'about'
+  | 'programs'
+  | 'program-detail'
+  | 'schedule'
+  | 'coaches'
+  | 'facilities'
+  | 'calculator'
+  | 'challenges'
+  | 'join'
+  | 'portal'
+  | 'contact'
+  | 'saved';
 type FitRole = 'member' | 'coach' | 'manager';
 
 interface FitMembershipRecord {
@@ -35,6 +48,9 @@ export const FitnessSuiteTemplate: React.FC<{ doc: TemplateDocument }> = ({ doc 
   const [memberEmail, setMemberEmail] = useState('');
   const [bookedSlot, setBookedSlot] = useState<string | null>(null);
   const [joinedMsg, setJoinedMsg] = useState<string | null>(null);
+  const [challengeJoined, setChallengeJoined] = useState<string | null>(null);
+  const [contactSent, setContactSent] = useState<string | null>(null);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const [members, setMembers] = useState<FitMembershipRecord[]>(() => {
     try {
@@ -95,16 +111,19 @@ export const FitnessSuiteTemplate: React.FC<{ doc: TemplateDocument }> = ({ doc 
 
   const navItems = [
     { id: 'home', label: 'Home', href: '#home', icon: 'home' },
+    { id: 'about', label: 'About', href: '#about', icon: 'book' },
     { id: 'programs', label: 'Programs', href: '#programs', icon: 'dumbbell' },
     { id: 'schedule', label: 'Schedule', href: '#schedule', icon: 'calendar' },
+    { id: 'coaches', label: 'Coaches', href: '#coaches', icon: 'users' },
     { id: 'calculator', label: 'Estimator', href: '#calculator', icon: 'chart' },
-    { id: 'join', label: 'Book / Join', href: '#join', icon: 'sparkles' },
-    { id: 'portal', label: 'Member Pass', href: '#portal', icon: 'shield' },
+    { id: 'join', label: 'Join', href: '#join', icon: 'sparkles' },
+    { id: 'portal', label: 'Pass', href: '#portal', icon: 'shield' },
   ];
 
   const handleNav = (id: string) => {
-    if (['home', 'programs', 'schedule', 'calculator', 'join', 'portal', 'saved'].includes(id)) setPage(id as FitPage);
-    else if (id === 'features') setPage('programs');
+    if (['home', 'about', 'programs', 'program-detail', 'schedule', 'coaches', 'facilities', 'calculator', 'challenges', 'join', 'portal', 'contact', 'saved'].includes(id)) {
+      setPage(id as FitPage);
+    } else if (id === 'features') setPage('programs');
     else if (id === 'interactive') setPage('calculator');
     else setPage('schedule');
   };
@@ -169,6 +188,28 @@ export const FitnessSuiteTemplate: React.FC<{ doc: TemplateDocument }> = ({ doc 
             onQuickAction={() => setPage('portal')}
           />
 
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 18 }}>
+            {([
+              ['home', 'Home'],
+              ['about', 'About Club'],
+              ['programs', 'Programs'],
+              ['program-detail', 'Plan Detail'],
+              ['schedule', 'Timetable'],
+              ['coaches', 'Coaches'],
+              ['facilities', 'Facilities & Gallery'],
+              ['calculator', 'Macro Estimator'],
+              ['challenges', '8-Week Challenges'],
+              ['join', 'Book / Join'],
+              ['portal', 'Member Pass'],
+              ['contact', 'Contact & FAQ'],
+              ['saved', `Saved (${savedIds.length})`],
+            ] as [FitPage, string][]).map(([pid, lbl]) => (
+              <button key={pid} type="button" className={`th-bs-pill ${page === pid ? 'is-active' : ''}`} onClick={() => setPage(pid)}>
+                {lbl}
+              </button>
+            ))}
+          </div>
+
           {page === 'home' && (
             <>
               <EditionHeroStage
@@ -205,15 +246,126 @@ export const FitnessSuiteTemplate: React.FC<{ doc: TemplateDocument }> = ({ doc 
                   highlights: [item.meta],
                   image: item.image,
                 }))}
-                actionLabel="Select Plan"
+                actionLabel="Inspect Plan"
                 savedIds={savedIds}
                 onToggleSave={toggleSave}
                 onSelect={(card) => {
                   setSelectedPlan(card.title);
-                  setPage('join');
+                  setPage('program-detail');
                 }}
               />
             </>
+          )}
+
+          {page === 'about' && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+              <div className="th-bs-grid-2">
+                <div className="th-bs-card" style={{ padding: 28, display: 'flex', flexDirection: 'column', gap: 12 }}>
+                  <span className="th-bs-badge">{cfg.badge}</span>
+                  <h2 style={{ fontSize: '1.8rem' }}>Training Culture at {activeBrand}</h2>
+                  <p style={{ color: 'var(--bs-muted)', lineHeight: 1.65 }}>{cfg.subheadline}</p>
+                  <p style={{ color: 'var(--bs-muted)', lineHeight: 1.65 }}>Capped class sizes, certified coaching staff, contrast recovery suites, and transparent month-to-month plans.</p>
+                  <div style={{ display: 'flex', gap: 10 }}>
+                    <button type="button" className="th-bs-btn th-bs-btn-primary" onClick={() => setPage('join')}>Claim Trial Pass</button>
+                    <button type="button" className="th-bs-btn th-bs-btn-outline" onClick={() => setPage('coaches')}>Meet Coaches</button>
+                  </div>
+                </div>
+                <div className="th-bs-card">
+                  <img src={cfg.showcaseImage} alt={activeBrand} style={{ width: '100%', height: '100%', minHeight: 300, objectFit: 'cover' }} />
+                </div>
+              </div>
+              <div className="th-bs-stats">
+                {cfg.stats.map((st) => (
+                  <div key={st.label} className="th-bs-card" style={{ padding: 18 }}>
+                    <div style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--bs-primary)' }}>{st.value}</div>
+                    <div style={{ fontSize: '0.82rem', color: 'var(--bs-muted)' }}>{st.label}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {page === 'program-detail' && (() => {
+            const item = cfg.offerings.find((o) => o.title === selectedPlan) || cfg.offerings[0];
+            return (
+              <div className="th-bs-grid-2">
+                <div className="th-bs-card">
+                  <img src={item.image} alt={item.title} style={{ width: '100%', height: '100%', minHeight: 320, objectFit: 'cover' }} />
+                </div>
+                <div className="th-bs-card" style={{ padding: 28, display: 'flex', flexDirection: 'column', gap: 14 }}>
+                  <span className="th-bs-badge">{item.category} · {item.meta}</span>
+                  <h2 style={{ fontSize: '1.8rem' }}>{item.title}</h2>
+                  <div style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--bs-primary)' }}>${item.price} {item.priceUnit}</div>
+                  <p style={{ color: 'var(--bs-muted)', lineHeight: 1.6 }}>{item.description}</p>
+                  <div style={{ display: 'flex', gap: 10, marginTop: 'auto' }}>
+                    <button type="button" className="th-bs-btn th-bs-btn-primary" onClick={() => setPage('join')}>Activate {item.title}</button>
+                    <button type="button" className="th-bs-btn th-bs-btn-outline" onClick={() => toggleSave(item.id)}>
+                      {savedIds.includes(item.id) ? '♥ Saved' : '♡ Save'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
+
+          {page === 'coaches' && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+              <h2 style={{ fontSize: '1.75rem' }}>Certified Coaching &amp; Specialist Team</h2>
+              <div className="th-bs-grid-3">
+                {cfg.schedule.map((s, idx) => (
+                  <div key={idx} className="th-bs-card" style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    <img src={cfg.offerings[idx % cfg.offerings.length].image} alt={s.coach} style={{ width: '100%', height: 170, objectFit: 'cover', borderRadius: 10 }} />
+                    <span className="th-bs-badge">{s.session}</span>
+                    <h3 style={{ fontSize: '1.15rem' }}>{s.coach}</h3>
+                    <p style={{ fontSize: '0.84rem', color: 'var(--bs-muted)', margin: 0 }}>CSCS / Certified Specialist · Next Live Slot: {s.time} ({s.spots})</p>
+                    <button type="button" className="th-bs-btn th-bs-btn-primary" style={{ marginTop: 'auto' }} onClick={() => setPage('schedule')}>Book With {s.coach.split(' ')[0]}</button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {page === 'facilities' && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+              <h2 style={{ fontSize: '1.75rem' }}>Facilities, Equipment &amp; Recovery Zones</h2>
+              <div className="th-bs-grid-2">
+                {cfg.offerings.map((o) => (
+                  <div key={o.id} className="th-bs-card">
+                    <img src={o.image} alt={o.title} style={{ width: '100%', height: 220, objectFit: 'cover' }} />
+                    <div style={{ padding: 16 }}>
+                      <strong>{o.title}</strong>
+                      <p style={{ fontSize: '0.84rem', color: 'var(--bs-muted)', margin: '6px 0 0' }}>{o.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {page === 'challenges' && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+              <h2 style={{ fontSize: '1.75rem' }}>8-Week Member Challenges &amp; Transformations</h2>
+              {challengeJoined && (
+                <div style={{ padding: 14, borderRadius: 12, border: '1px solid #10b981', background: 'rgba(16,185,129,0.08)', color: '#10b981', fontWeight: 700 }}>
+                  ✓ {challengeJoined}
+                </div>
+              )}
+              <div className="th-bs-grid-3">
+                {[
+                  { name: '8-Week Strength & Hypertrophy', meta: '4x/wk · Includes InBody Baseline' },
+                  { name: '30-Day Mobility & Breath Reset', meta: 'Daily 20m Studio + Recovery' },
+                  { name: 'Endurance & Conditioning Peak', meta: '3x/wk MetCon + Macro Guide' },
+                ].map((ch) => (
+                  <div key={ch.name} className="th-bs-card" style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    <span className="th-bs-badge">{ch.meta}</span>
+                    <h3 style={{ fontSize: '1.12rem' }}>{ch.name}</h3>
+                    <button type="button" className="th-bs-btn th-bs-btn-primary" style={{ marginTop: 'auto' }} onClick={() => setChallengeJoined(`Enrolled in ${ch.name} cohort (Demo)!`)}>
+                      Join Challenge
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
           )}
 
           {page === 'programs' && (
@@ -432,6 +584,39 @@ export const FitnessSuiteTemplate: React.FC<{ doc: TemplateDocument }> = ({ doc 
                   ))}
                 </div>
               )}
+            </div>
+          )}
+
+          {page === 'contact' && (
+            <div className="th-bs-grid-2">
+              <div className="th-bs-card" style={{ padding: 26, display: 'flex', flexDirection: 'column', gap: 12 }}>
+                <span className="th-bs-badge">Club Hours, Location &amp; FAQs</span>
+                <h2 style={{ fontSize: '1.6rem' }}>Visit {activeBrand}</h2>
+                {[
+                  { q: 'Can I pause or freeze my membership while traveling?', a: 'Yes, Club Manager and Member Pass allow instant pause/resume cycles.' },
+                  { q: 'Are towels, lockers, and recovery suites included?', a: 'All-Access and Coaching passes include towels, lockers, sauna, and cold plunge.' },
+                  { q: 'Do I get a complimentary movement screen?', a: 'Every new member receives a 30-min mobility & InBody baseline session.' },
+                ].map((f, idx) => (
+                  <div key={idx} style={{ border: '1px solid var(--bs-border)', borderRadius: 10, padding: 12 }}>
+                    <button type="button" onClick={() => setOpenFaq(openFaq === idx ? null : idx)} style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', color: 'inherit', fontWeight: 700, cursor: 'pointer' }}>
+                      {f.q}
+                    </button>
+                    {openFaq === idx && <p style={{ fontSize: '0.84rem', color: 'var(--bs-muted)', margin: '8px 0 0' }}>{f.a}</p>}
+                  </div>
+                ))}
+              </div>
+              <form
+                onSubmit={(e) => { e.preventDefault(); setContactSent(`Trial & club inquiry logged for ${activeBrand} (Demo).`); }}
+                className="th-bs-card"
+                style={{ padding: 26, display: 'flex', flexDirection: 'column', gap: 12 }}
+              >
+                <h3 style={{ fontSize: '1.3rem' }}>Book a Club Tour</h3>
+                <input required className="th-bs-input" placeholder="Full Name" />
+                <input required type="email" className="th-bs-input" placeholder="Email Address" />
+                <textarea required rows={4} className="th-bs-input" placeholder="Training goals, preferred time, or coach request..." />
+                <button type="submit" className="th-bs-btn th-bs-btn-primary">Request Tour (Demo)</button>
+                {contactSent && <div style={{ color: '#10b981', fontWeight: 700 }}>✓ {contactSent}</div>}
+              </form>
             </div>
           )}
         </div>

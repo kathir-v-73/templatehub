@@ -1,21 +1,20 @@
 import React, { useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { Search, ArrowLeft, Layers, Eye, Pencil, FileText, Globe, LayoutGrid, Maximize2 } from 'lucide-react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Search, ArrowLeft, Layers, Eye, Pencil, Globe, LayoutGrid, Maximize2 } from 'lucide-react';
 import { CATEGORIES, getCategoryById, getDomainById, getTemplatesForDomain } from '../data';
 import { BASE_LAYOUTS, NAV_MODES } from '../data/layouts';
 import { NavMode } from '../types/template';
 import { TemplateThumbnail } from '../templates/TemplateThumbnail';
 import { TemplateRenderer } from '../templates/TemplateRenderer';
-import { BrdViewerModal } from '../components/BrdViewerModal';
 
 export const VerticalsPage: React.FC = () => {
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState('');
   const [layoutFilter, setLayoutFilter] = useState<string>('all');
   const [viewMode, setViewMode] = useState<'grid' | 'website'>('grid');
   const [activeWebsiteId, setActiveWebsiteId] = useState<string>('');
   const [cardNavMode, setCardNavMode] = useState<Record<string, NavMode>>({});
-  const [brdTemplateId, setBrdTemplateId] = useState<string | null>(null);
 
   const selectedCategoryId = searchParams.get('category') || '';
   const selectedDomainId = searchParams.get('domain') || '';
@@ -210,13 +209,6 @@ export const VerticalsPage: React.FC = () => {
                         <option key={m.id} value={m.id} className="text-slate-900">Nav: {m.label}</option>
                       ))}
                     </select>
-                    <button
-                      type="button"
-                      onClick={() => setBrdTemplateId(currentDoc.id)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold"
-                    >
-                      <FileText className="w-3.5 h-3.5 text-[#FF5F2E]" /> BRD
-                    </button>
                     <Link
                       to={`/preview/${currentDoc.id}?nav=${activeNav}&full=1`}
                       className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white text-[#1B1934] text-xs font-bold"
@@ -247,14 +239,25 @@ export const VerticalsPage: React.FC = () => {
                   key={doc.id}
                   className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col"
                 >
-                  <Link to={`/preview/${doc.id}?nav=${activeNav}&full=1`} className="block relative group">
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => navigate(`/preview/${doc.id}?nav=${activeNav}&full=1`)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        navigate(`/preview/${doc.id}?nav=${activeNav}&full=1`);
+                      }
+                    }}
+                    className="block relative group cursor-pointer"
+                  >
                     <TemplateThumbnail doc={doc} height={260} />
                     <span className="opacity-0 group-hover:opacity-100 transition-opacity absolute inset-0 bg-slate-950/35 flex items-center justify-center">
                       <span className="px-3.5 py-2 rounded-xl bg-white text-[#1B1934] text-xs font-bold shadow-lg inline-flex items-center gap-1.5">
                         <Maximize2 className="w-3.5 h-3.5 text-[#FF5F2E]" /> Open Live Website
                       </span>
                     </span>
-                  </Link>
+                  </div>
                   <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                     <div>
                       <div className="flex items-center justify-between gap-2">
@@ -280,19 +283,13 @@ export const VerticalsPage: React.FC = () => {
                         </select>
                       </div>
                       <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white mt-2">
-                        {doc.brandName} ({meta.name})
+                        {doc.brandName}
                       </h3>
-                      <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">{meta.description}</p>
+                      <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
+                        {String(doc.sections.find((s) => s.type === 'hero')?.content?.subheadline || meta.description)}
+                      </p>
                     </div>
                     <div className="flex gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setBrdTemplateId(doc.id)}
-                        className="inline-flex items-center justify-center gap-1 px-2.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-[#FF5F2E]"
-                        title="View Template BRD & Project Spec"
-                      >
-                        <FileText className="w-3.5 h-3.5 text-[#FF5F2E]" /> BRD
-                      </button>
                       <button
                         type="button"
                         onClick={() => { setActiveWebsiteId(doc.id); setViewMode('website'); }}
@@ -301,10 +298,18 @@ export const VerticalsPage: React.FC = () => {
                         <Eye className="w-3.5 h-3.5" /> Full Site
                       </button>
                       <Link
-                        to={`/editor/${doc.id}?nav=${activeNav}`}
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold"
+                        to={`/design-your-own-website?template=${doc.id}`}
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#FF5F2E] hover:opacity-95 text-white text-xs font-semibold"
+                        title="Open & redesign in Penpot-powered Design Your Own Website studio"
                       >
-                        <Pencil className="w-3.5 h-3.5" /> Customize
+                        <Pencil className="w-3.5 h-3.5" /> Design Studio
+                      </Link>
+                      <Link
+                        to={`/editor/${doc.id}?nav=${activeNav}`}
+                        className="px-3 inline-flex items-center justify-center gap-1 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold"
+                        title="Quick Token Editor"
+                      >
+                        Edit
                       </Link>
                     </div>
                   </div>
@@ -410,7 +415,6 @@ export const VerticalsPage: React.FC = () => {
         </div>
       )}
 
-      {brdTemplateId && <BrdViewerModal templateId={brdTemplateId} onClose={() => setBrdTemplateId(null)} />}
     </div>
   );
 };

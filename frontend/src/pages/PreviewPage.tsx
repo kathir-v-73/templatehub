@@ -1,10 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, Monitor, Tablet, Smartphone, Pencil, FileText, Maximize2, Minimize2 } from 'lucide-react';
+import { ArrowLeft, Monitor, Tablet, Smartphone, Pencil, Maximize2, Minimize2 } from 'lucide-react';
 import { ALL_DOMAINS, getTemplateDocument } from '../data';
 import { loadTemplateEdit } from '../engine/storage';
 import { TemplateRenderer } from '../templates/TemplateRenderer';
-import { BrdViewerModal } from '../components/BrdViewerModal';
 import { BaseLayoutId, NavMode } from '../types/template';
 import { BASE_LAYOUTS, NAV_MODES } from '../data/layouts';
 import { ViewportMode } from '../types/editor';
@@ -19,7 +18,6 @@ export const PreviewPage: React.FC = () => {
   }, [templateId]);
 
   const [viewport, setViewport] = useState<ViewportMode>('desktop');
-  const [showBrd, setShowBrd] = useState(false);
   const [fullWebsiteMode, setFullWebsiteMode] = useState(searchParams.get('full') === '1');
   const [navOverride, setNavOverride] = useState<NavMode | null>(
     (searchParams.get('nav') as NavMode) || null
@@ -188,13 +186,12 @@ export const PreviewPage: React.FC = () => {
             <Maximize2 className="w-3.5 h-3.5 text-[#FF5F2E]" /> Full Website
           </button>
 
-          <button
-            type="button"
-            onClick={() => setShowBrd(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-[#FF5F2E]"
+          <Link
+            to={`/design-your-own-website?template=${doc.id}`}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FF5F2E] hover:opacity-95 text-white text-xs font-semibold"
           >
-            <FileText className="w-3.5 h-3.5 text-[#FF5F2E]" /> BRD
-          </button>
+            Design Studio
+          </Link>
 
           <Link
             to={`/editor/${doc.id}`}
@@ -214,7 +211,6 @@ export const PreviewPage: React.FC = () => {
         </div>
       </div>
 
-      {showBrd && <BrdViewerModal templateId={doc.id} onClose={() => setShowBrd(false)} />}
     </div>
   );
 };

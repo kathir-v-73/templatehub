@@ -9,6 +9,7 @@ import { AboutPage } from './pages/AboutPage';
 import { HelpPage } from './pages/HelpPage';
 import { PreviewPage } from './pages/PreviewPage';
 import { EditorPage } from './pages/EditorPage';
+import { DesignOwnWebsitePage } from './pages/DesignOwnWebsitePage';
 
 const AppLayout: React.FC<{ theme: 'light' | 'dark'; onToggleTheme: () => void }> = ({
   theme,
@@ -16,7 +17,9 @@ const AppLayout: React.FC<{ theme: 'light' | 'dark'; onToggleTheme: () => void }
 }) => {
   const location = useLocation();
   const isFullWorkspace =
-    location.pathname.startsWith('/editor/') || location.pathname.startsWith('/preview/');
+    location.pathname.startsWith('/editor/') ||
+    location.pathname.startsWith('/preview/') ||
+    location.pathname.startsWith('/design-your-own-website');
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F3EC] text-[#1B1934] dark:bg-[#1B1934] dark:text-[#F6F3EC]">
@@ -26,6 +29,7 @@ const AppLayout: React.FC<{ theme: 'light' | 'dark'; onToggleTheme: () => void }
           <Route path="/" element={<HomePage />} />
           <Route path="/home" element={<Navigate to="/" replace />} />
           <Route path="/verticals" element={<VerticalsPage />} />
+          <Route path="/design-your-own-website" element={<DesignOwnWebsitePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/help" element={<HelpPage />} />
           <Route path="/preview/:templateId" element={<PreviewPage />} />

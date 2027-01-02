@@ -6,7 +6,7 @@ import {
   TemplateThemeTokens,
 } from '../types/template';
 import { getLayoutMeta } from '../data/layouts';
-import { CATEGORY_LAYOUT_IMAGES } from '../data/presets';
+import { getTemplateVariantIdentity } from '../data/templateIdentities';
 
 const DEFAULT_TOKENS: TemplateThemeTokens = {
   primary: '#0284c7',
@@ -86,11 +86,13 @@ export function buildTemplateDocument(
 ): TemplateDocument {
   const layoutMeta = getLayoutMeta(layoutId);
   const layoutTokens = getLayoutTokenOverrides(layoutId);
+  const variant = getTemplateVariantIdentity(domain.id, layoutId);
 
   const theme: TemplateThemeTokens = {
     ...DEFAULT_TOKENS,
     ...domain.defaultTheme,
     ...layoutTokens,
+    ...variant.themeOverrides,
   };
 
   // Preserve domain's heading font if editorial/visual don't override intentionally,
@@ -99,15 +101,7 @@ export function buildTemplateDocument(
     theme.fontHeading = "'Playfair Display', Georgia, serif";
   }
 
-  const pool = CATEGORY_LAYOUT_IMAGES[domain.categoryId] || [];
-  const layoutIdx = ['corporate', 'dashboard', 'editorial', 'visual', 'app-style'].indexOf(layoutId);
-  const domainHash = domain.id.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
-  const uniqueHeroImage =
-    layoutIdx === 0
-      ? domain.hero.image
-      : pool.length > 0
-      ? pool[(domainHash + layoutIdx) % pool.length]
-      : domain.hero.image;
+  const uniqueHeroImage = variant.heroImage || domain.hero.image;
 
   const baseSections: TemplateSection[] = [
     {
@@ -116,7 +110,12 @@ export function buildTemplateDocument(
       label: 'Hero Banner',
       visible: true,
       variant: layoutId,
-      content: { ...domain.hero, image: uniqueHeroImage },
+      content: {
+        ...domain.hero,
+        headline: variant.headline,
+        subheadline: variant.tagline,
+        image: uniqueHeroImage,
+      },
     },
     {
       id: 'sec-stats',
@@ -132,8 +131,8 @@ export function buildTemplateDocument(
       visible: true,
       content: {
         eyebrow: 'Why Choose Us',
-        title: `Built for Modern ${domain.name}`,
-        subtitle: domain.tagline,
+        title: `Built for ${variant.brandName}`,
+        subtitle: variant.tagline,
         items: domain.features,
       },
     },
@@ -181,7 +180,7 @@ export function buildTemplateDocument(
       label: 'Footer',
       visible: true,
       content: {
-        brandName: domain.brandName,
+        brandName: variant.brandName,
         ...domain.footer,
       },
     },
@@ -204,9 +203,9 @@ export function buildTemplateDocument(
     categoryId: domain.categoryId,
     domainId: domain.id,
     layoutId,
-    name: `${domain.name} — ${layoutMeta.name}`,
+    name: variant.brandName,
     navMode: layoutMeta.defaultNavMode,
-    brandName: domain.brandName,
+    brandName: variant.brandName,
     logoIcon: domain.logoIcon,
     navItems: domain.navItems.map((n) => ({ ...n })),
     ctaLabel: domain.ctaLabel,

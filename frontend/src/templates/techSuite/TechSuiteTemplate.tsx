@@ -7,7 +7,20 @@ import { EditionCatalogCard, EditionCatalogGrid, EditionHeroStage, EditionLiveTi
 import { TECH25_CONFIGS } from './techData';
 import '../shared/bespokeSuite.css';
 
-type TechPage = 'home' | 'plans' | 'sandbox' | 'architecture' | 'demo' | 'portal';
+type TechPage =
+  | 'home'
+  | 'about'
+  | 'solutions'
+  | 'plans'
+  | 'plan-detail'
+  | 'sandbox'
+  | 'architecture'
+  | 'docs'
+  | 'customers'
+  | 'security'
+  | 'demo'
+  | 'portal'
+  | 'contact';
 type TechRole = 'workspace' | 'developer' | 'admin';
 
 interface TechTicket {
@@ -39,6 +52,8 @@ export const TechSuiteTemplate: React.FC<{ doc: TemplateDocument }> = ({ doc }) 
   const [workEmail, setWorkEmail] = useState('');
   const [companyName, setCompanyName] = useState('');
   const [demoDone, setDemoDone] = useState<string | null>(null);
+  const [contactSent, setContactSent] = useState<string | null>(null);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [apiKey, setApiKey] = useState(() => `sk_live_${cfg.domainId.replace(/-/g, '')}_9f42a8c1e`);
 
   const [tickets, setTickets] = useState<TechTicket[]>(() => {
@@ -71,16 +86,19 @@ export const TechSuiteTemplate: React.FC<{ doc: TemplateDocument }> = ({ doc }) 
 
   const navItems = [
     { id: 'home', label: 'Overview', href: '#home', icon: 'home' },
-    { id: 'sandbox', label: 'Live Sandbox', href: '#sandbox', icon: 'cpu' },
-    { id: 'plans', label: 'Pricing', href: '#plans', icon: 'layers' },
-    { id: 'architecture', label: 'SLA & Status', href: '#architecture', icon: 'shield' },
+    { id: 'about', label: 'About', href: '#about', icon: 'book' },
+    { id: 'solutions', label: 'Solutions', href: '#solutions', icon: 'layers' },
+    { id: 'sandbox', label: 'Sandbox', href: '#sandbox', icon: 'cpu' },
+    { id: 'plans', label: 'Pricing', href: '#plans', icon: 'chart' },
+    { id: 'docs', label: 'API Docs', href: '#docs', icon: 'book' },
     { id: 'demo', label: 'Book Demo', href: '#demo', icon: 'calendar' },
     { id: 'portal', label: 'Dev Portal', href: '#portal', icon: 'lock' },
   ];
 
   const handleNav = (id: string) => {
-    if (['home', 'plans', 'sandbox', 'architecture', 'demo', 'portal'].includes(id)) setPage(id as TechPage);
-    else if (id === 'features') setPage('architecture');
+    if (['home', 'about', 'solutions', 'plans', 'plan-detail', 'sandbox', 'architecture', 'docs', 'customers', 'security', 'demo', 'portal', 'contact'].includes(id)) {
+      setPage(id as TechPage);
+    } else if (id === 'features') setPage('architecture');
     else if (id === 'interactive') setPage('sandbox');
     else setPage('plans');
   };
@@ -146,6 +164,28 @@ export const TechSuiteTemplate: React.FC<{ doc: TemplateDocument }> = ({ doc }) 
             onQuickAction={() => setPage('portal')}
           />
 
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 18 }}>
+            {([
+              ['home', 'Home'],
+              ['about', 'About & Roadmap'],
+              ['solutions', 'Solutions'],
+              ['sandbox', 'Live Sandbox'],
+              ['plans', 'Pricing'],
+              ['plan-detail', 'Plan Detail'],
+              ['architecture', 'SLA & Regions'],
+              ['docs', 'API & Integrations'],
+              ['customers', 'Case Studies'],
+              ['security', 'Security & Trust'],
+              ['demo', 'Book Demo'],
+              ['portal', 'Dev Portal'],
+              ['contact', 'Support & FAQ'],
+            ] as [TechPage, string][]).map(([pid, lbl]) => (
+              <button key={pid} type="button" className={`th-bs-pill ${page === pid ? 'is-active' : ''}`} onClick={() => setPage(pid)}>
+                {lbl}
+              </button>
+            ))}
+          </div>
+
           {page === 'home' && (
             <>
               <EditionHeroStage
@@ -182,13 +222,142 @@ export const TechSuiteTemplate: React.FC<{ doc: TemplateDocument }> = ({ doc }) 
                   highlights: plan.specs,
                   image: plan.image,
                 }))}
-                actionLabel="Select Plan"
+                actionLabel="Inspect Plan"
                 onSelect={(card) => {
                   setSelectedPlan(card.title);
-                  setPage('demo');
+                  setPage('plan-detail');
                 }}
               />
             </>
+          )}
+
+          {page === 'about' && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+              <div className="th-bs-grid-2">
+                <div className="th-bs-card" style={{ padding: 28, display: 'flex', flexDirection: 'column', gap: 12 }}>
+                  <span className="th-bs-badge">{cfg.badge}</span>
+                  <h2 style={{ fontSize: '1.8rem' }}>Engineering Mission at {activeBrand}</h2>
+                  <p style={{ color: 'var(--bs-muted)', lineHeight: 1.65 }}>{cfg.subheadline}</p>
+                  <p style={{ color: 'var(--bs-muted)', lineHeight: 1.65 }}>Built for engineering velocity, strict data residency, and predictable usage economics across global edge regions.</p>
+                  <div style={{ display: 'flex', gap: 10 }}>
+                    <button type="button" className="th-bs-btn th-bs-btn-primary" onClick={() => setPage('sandbox')}>Open Live Sandbox</button>
+                    <button type="button" className="th-bs-btn th-bs-btn-outline" onClick={() => setPage('security')}>Trust Center</button>
+                  </div>
+                </div>
+                <div className="th-bs-card">
+                  <img src={cfg.showcaseImage} alt={activeBrand} style={{ width: '100%', height: '100%', minHeight: 300, objectFit: 'cover' }} />
+                </div>
+              </div>
+              <div className="th-bs-stats">
+                {cfg.stats.map((st) => (
+                  <div key={st.label} className="th-bs-card" style={{ padding: 18 }}>
+                    <div style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--bs-primary)' }}>{st.value}</div>
+                    <div style={{ fontSize: '0.82rem', color: 'var(--bs-muted)' }}>{st.label}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {page === 'solutions' && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+              <h2 style={{ fontSize: '1.75rem' }}>Industry Solutions &amp; Core Capabilities</h2>
+              <div className="th-bs-grid-2">
+                {cfg.plans.map((p) => (
+                  <div key={p.id} className="th-bs-card" style={{ padding: 20, display: 'flex', gap: 14, alignItems: 'center' }}>
+                    <img src={p.image} alt={p.name} style={{ width: 120, height: 100, borderRadius: 10, objectFit: 'cover', flexShrink: 0 }} />
+                    <div>
+                      <span className="th-bs-badge" style={{ marginBottom: 4 }}>{p.tierBadge}</span>
+                      <h3 style={{ fontSize: '1.1rem', marginBottom: 4 }}>{p.name}</h3>
+                      <p style={{ fontSize: '0.84rem', color: 'var(--bs-muted)', margin: '0 0 8px' }}>{p.summary}</p>
+                      <button type="button" className="th-bs-pill is-active" onClick={() => { setSelectedPlan(p.name); setPage('plan-detail'); }}>Inspect Specs →</button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {page === 'plan-detail' && (() => {
+            const p = cfg.plans.find((x) => x.name === selectedPlan) || cfg.plans[0];
+            return (
+              <div className="th-bs-grid-2">
+                <div className="th-bs-card">
+                  <img src={p.image} alt={p.name} style={{ width: '100%', height: '100%', minHeight: 320, objectFit: 'cover' }} />
+                </div>
+                <div className="th-bs-card" style={{ padding: 28, display: 'flex', flexDirection: 'column', gap: 14 }}>
+                  <span className="th-bs-badge">{p.tierBadge}</span>
+                  <h2 style={{ fontSize: '1.8rem' }}>{p.name}</h2>
+                  <div style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--bs-primary)' }}>{p.monthlyPrice === 0 ? 'Free Tier' : `$${p.monthlyPrice} / mo`}</div>
+                  <p style={{ color: 'var(--bs-muted)' }}>{p.summary}</p>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                    {p.specs.map((s) => <span key={s} className="th-bs-pill">{s}</span>)}
+                  </div>
+                  <div style={{ display: 'flex', gap: 10, marginTop: 'auto' }}>
+                    <button type="button" className="th-bs-btn th-bs-btn-primary" onClick={() => setPage('demo')}>Provision {p.name}</button>
+                    <button type="button" className="th-bs-btn th-bs-btn-outline" onClick={() => setPage('plans')}>Compare All Plans</button>
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
+
+          {page === 'docs' && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+              <h2 style={{ fontSize: '1.75rem' }}>REST &amp; SDK API Reference</h2>
+              <div className="th-bs-grid-2">
+                {[
+                  { method: 'POST', path: '/v2/execute', desc: 'Execute real-time telemetry, inference, or workflow pipeline with idempotency key.' },
+                  { method: 'GET', path: '/v2/workspaces/{id}/metrics', desc: 'Retrieve p50/p95 latency histograms and token/event quotas.' },
+                  { method: 'POST', path: '/v2/webhooks/verify', desc: 'Verify HMAC-SHA256 webhook payload signatures from edge nodes.' },
+                  { method: 'PUT', path: '/v2/policies/rbac', desc: 'Sync SAML 2.0 / SCIM team roles and rotation rules programmatically.' },
+                ].map((ep) => (
+                  <div key={ep.path} className="th-bs-card" style={{ padding: 20 }}>
+                    <span className="th-bs-badge">{ep.method}</span>
+                    <div style={{ fontFamily: 'monospace', fontWeight: 700, fontSize: '0.95rem', marginBottom: 6 }}>{ep.path}</div>
+                    <p style={{ fontSize: '0.84rem', color: 'var(--bs-muted)', margin: 0 }}>{ep.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {page === 'customers' && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+              <h2 style={{ fontSize: '1.75rem' }}>Customer Case Studies &amp; Benchmarks</h2>
+              <div className="th-bs-grid-3">
+                {[
+                  { org: 'Northstar FinTech', metric: '42% Faster Releases', quote: `${activeBrand} unified our telemetry and security policies in one weekend.` },
+                  { org: 'Veloce Robotics', metric: '99.99% Global SLA', quote: 'Zero cold starts across US, EU, and Singapore edge regions.' },
+                  { org: 'KitePay Commerce', metric: '$48K/yr Saved', quote: 'Replaced 4 legacy vendors while improving p95 API latency.' },
+                ].map((cs) => (
+                  <div key={cs.org} className="th-bs-card" style={{ padding: 22 }}>
+                    <span className="th-bs-badge">{cs.metric}</span>
+                    <h3 style={{ fontSize: '1.15rem', marginBottom: 8 }}>{cs.org}</h3>
+                    <p style={{ fontSize: '0.88rem', color: 'var(--bs-muted)', margin: 0 }}>&ldquo;{cs.quote}&rdquo;</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {page === 'security' && (
+            <div className="th-bs-card" style={{ padding: 26, display: 'flex', flexDirection: 'column', gap: 16 }}>
+              <span className="th-bs-badge"><ShieldCheck size={14} /> Trust &amp; Compliance Center</span>
+              <h2 style={{ fontSize: '1.7rem' }}>Zero-Trust Architecture &amp; Audits</h2>
+              <div className="th-bs-grid-3">
+                {[
+                  { title: 'SOC 2 Type II', desc: 'Continuous automated control monitoring and annual independent CPA audit.' },
+                  { title: 'ISO 27001 & GDPR', desc: 'Strict EU/US/APAC data residency pinning with automatic PII redaction.' },
+                  { title: 'TLS 1.3 & AES-256', desc: 'Customer-managed KMS encryption keys and hardware-backed secret rotation.' },
+                ].map((sec) => (
+                  <div key={sec.title} style={{ padding: 16, borderRadius: 12, border: '1px solid var(--bs-border)', background: 'var(--bs-bg)' }}>
+                    <strong>{sec.title}</strong>
+                    <p style={{ fontSize: '0.84rem', color: 'var(--bs-muted)', margin: '6px 0 0' }}>{sec.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           )}
 
           {page === 'sandbox' && (
@@ -406,6 +575,39 @@ export const TechSuiteTemplate: React.FC<{ doc: TemplateDocument }> = ({ doc }) 
                   ))}
                 </div>
               )}
+            </div>
+          )}
+
+          {page === 'contact' && (
+            <div className="th-bs-grid-2">
+              <div className="th-bs-card" style={{ padding: 26, display: 'flex', flexDirection: 'column', gap: 12 }}>
+                <span className="th-bs-badge">Support &amp; Technical FAQs</span>
+                <h2 style={{ fontSize: '1.6rem' }}>Engineering Help &amp; SLAs</h2>
+                {[
+                  { q: 'How fast can we rotate API keys without downtime?', a: 'Dual-key grace periods let you roll keys in Dev Portal with zero dropped traffic.' },
+                  { q: 'Do you support SAML 2.0 SSO and SCIM?', a: 'Yes, Enterprise plans include Okta, Azure AD, and Google Workspace SCIM sync.' },
+                  { q: 'Can we self-host or pin EU data residency?', a: 'Yes, choose us-east-1, eu-central-1, or ap-southeast-1 at workspace creation.' },
+                ].map((f, idx) => (
+                  <div key={idx} style={{ border: '1px solid var(--bs-border)', borderRadius: 10, padding: 12 }}>
+                    <button type="button" onClick={() => setOpenFaq(openFaq === idx ? null : idx)} style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', color: 'inherit', fontWeight: 700, cursor: 'pointer' }}>
+                      {f.q}
+                    </button>
+                    {openFaq === idx && <p style={{ fontSize: '0.84rem', color: 'var(--bs-muted)', margin: '8px 0 0' }}>{f.a}</p>}
+                  </div>
+                ))}
+              </div>
+              <form
+                onSubmit={(e) => { e.preventDefault(); setContactSent(`Support ticket opened for ${activeBrand}. Solutions architect assigned (Demo).`); }}
+                className="th-bs-card"
+                style={{ padding: 26, display: 'flex', flexDirection: 'column', gap: 12 }}
+              >
+                <h3 style={{ fontSize: '1.3rem' }}>Contact Solutions Engineering</h3>
+                <input required className="th-bs-input" placeholder="Name" />
+                <input required type="email" className="th-bs-input" placeholder="Work Email" />
+                <textarea required rows={4} className="th-bs-input" placeholder="Architecture question, volume estimate, or security questionnaire..." />
+                <button type="submit" className="th-bs-btn th-bs-btn-primary">Submit Ticket (Demo)</button>
+                {contactSent && <div style={{ color: '#10b981', fontWeight: 700 }}>✓ {contactSent}</div>}
+              </form>
             </div>
           )}
         </div>

@@ -1,5 +1,6 @@
 import { BaseLayoutId, CategoryConfig, DomainConfig, TemplateDocument } from '../types/template';
 import { BASE_LAYOUTS } from './layouts';
+import { getTemplateVariantIdentity } from './templateIdentities';
 import { buildTemplateDocument } from '../engine/templateBuilder';
 
 import { healthcareCategory } from './categories/healthcare';
@@ -42,17 +43,20 @@ export interface TemplateCatalogEntry {
 
 export const ALL_TEMPLATES_META: TemplateCatalogEntry[] = ALL_DOMAINS.flatMap((domain) => {
   const category = CATEGORIES.find((c) => c.id === domain.categoryId)!;
-  return BASE_LAYOUTS.map((layout) => ({
-    id: `${domain.id}-${layout.id}`,
-    categoryId: category.id,
-    categoryName: category.name,
-    domainId: domain.id,
-    domainName: domain.name,
-    layoutId: layout.id,
-    layoutName: layout.name,
-    brandName: domain.brandName,
-    tagline: domain.tagline,
-  }));
+  return BASE_LAYOUTS.map((layout) => {
+    const variant = getTemplateVariantIdentity(domain.id, layout.id);
+    return {
+      id: `${domain.id}-${layout.id}`,
+      categoryId: category.id,
+      categoryName: category.name,
+      domainId: domain.id,
+      domainName: domain.name,
+      layoutId: layout.id,
+      layoutName: layout.name,
+      brandName: variant.brandName,
+      tagline: variant.tagline,
+    };
+  });
 });
 
 export function getCategoryById(id: string): CategoryConfig | undefined {

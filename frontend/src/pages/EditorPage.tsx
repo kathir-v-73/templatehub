@@ -11,7 +11,6 @@ import { PropertiesPanel } from '../components/editor/PropertiesPanel';
 import { CustomCssPanel } from '../components/editor/CustomCssPanel';
 import { MediaIconPickerModal } from '../components/editor/MediaIconPickerModal';
 import { ExportModal } from '../components/editor/ExportModal';
-import { BrdViewerModal } from '../components/BrdViewerModal';
 
 function setByPath(obj: any, path: string, value: any): any {
   const parts = path.split('.');
@@ -146,7 +145,6 @@ export const EditorPage: React.FC = () => {
   const [showGrid, setShowGrid] = useState<boolean>(false);
   const [showCssPanel, setShowCssPanel] = useState(false);
   const [showExport, setShowExport] = useState(false);
-  const [showBrd, setShowBrd] = useState(false);
   const [justSaved, setJustSaved] = useState(false);
   const [mediaPicker, setMediaPicker] = useState<{
     sectionId: string;
@@ -249,6 +247,7 @@ export const EditorPage: React.FC = () => {
   return (
     <div className="h-screen flex flex-col bg-slate-100 dark:bg-slate-950 overflow-hidden">
       <EditorToolbar
+        templateId={doc.id}
         templateName={doc.name}
         backUrl={`/verticals?category=${doc.categoryId}&domain=${doc.domainId}`}
         canUndo={past.length > 0}
@@ -268,7 +267,6 @@ export const EditorPage: React.FC = () => {
         onToggleCssPanel={() => setShowCssPanel((s) => !s)}
         onSave={handleSave}
         onReset={handleReset}
-        onOpenBrd={() => setShowBrd(true)}
         onOpenExport={() => setShowExport(true)}
       />
 
@@ -447,7 +445,6 @@ export const EditorPage: React.FC = () => {
         />
       )}
 
-      {showBrd && <BrdViewerModal templateId={doc.id} onClose={() => setShowBrd(false)} />}
       {showExport && <ExportModal doc={doc} onClose={() => setShowExport(false)} />}
     </div>
   );

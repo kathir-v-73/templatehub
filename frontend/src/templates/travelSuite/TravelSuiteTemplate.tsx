@@ -7,7 +7,19 @@ import { EditionCatalogCard, EditionCatalogGrid, EditionHeroStage, EditionLiveTi
 import { TRAVEL25_CONFIGS, TravelCatalogItem } from './travelData';
 import '../shared/bespokeSuite.css';
 
-type TravelPage = 'home' | 'explore' | 'planner' | 'itinerary' | 'book' | 'portal' | 'saved';
+type TravelPage =
+  | 'home'
+  | 'about'
+  | 'explore'
+  | 'detail'
+  | 'destinations'
+  | 'planner'
+  | 'itinerary'
+  | 'deals'
+  | 'book'
+  | 'portal'
+  | 'contact'
+  | 'saved';
 type TravelRole = 'traveler' | 'concierge' | 'admin';
 
 interface TravelBooking {
@@ -40,6 +52,8 @@ export const TravelSuiteTemplate: React.FC<{ doc: TemplateDocument }> = ({ doc }
   const [guestEmail, setGuestEmail] = useState('');
   const [departDate, setDepartDate] = useState('2027-02-14');
   const [bookingRef, setBookingRef] = useState<string | null>(null);
+  const [contactSent, setContactSent] = useState<string | null>(null);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const [bookings, setBookings] = useState<TravelBooking[]>(() => {
     try {
@@ -118,16 +132,19 @@ export const TravelSuiteTemplate: React.FC<{ doc: TemplateDocument }> = ({ doc }
 
   const navItems = [
     { id: 'home', label: 'Home', href: '#home', icon: 'home' },
+    { id: 'about', label: 'About', href: '#about', icon: 'book' },
     { id: 'explore', label: 'Explore', href: '#explore', icon: 'globe' },
-    { id: 'planner', label: 'Trip Estimator', href: '#planner', icon: 'chart' },
-    { id: 'itinerary', label: 'Itinerary & Reviews', href: '#itinerary', icon: 'calendar' },
+    { id: 'destinations', label: 'Guides', href: '#guides', icon: 'compass' },
+    { id: 'planner', label: 'Estimator', href: '#planner', icon: 'chart' },
+    { id: 'deals', label: 'Deals', href: '#deals', icon: 'sparkles' },
     { id: 'book', label: 'Reserve', href: '#book', icon: 'plane' },
-    { id: 'portal', label: 'Trips Portal', href: '#portal', icon: 'shield' },
+    { id: 'portal', label: 'Portal', href: '#portal', icon: 'shield' },
   ];
 
   const handleNav = (id: string) => {
-    if (['home', 'explore', 'planner', 'itinerary', 'book', 'portal', 'saved'].includes(id)) setPage(id as TravelPage);
-    else if (id === 'features') setPage('explore');
+    if (['home', 'about', 'explore', 'detail', 'destinations', 'planner', 'itinerary', 'deals', 'book', 'portal', 'contact', 'saved'].includes(id)) {
+      setPage(id as TravelPage);
+    } else if (id === 'features') setPage('explore');
     else if (id === 'interactive') setPage('planner');
     else setPage('itinerary');
   };
@@ -192,6 +209,27 @@ export const TravelSuiteTemplate: React.FC<{ doc: TemplateDocument }> = ({ doc }
             onQuickAction={() => setPage('portal')}
           />
 
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 18 }}>
+            {([
+              ['home', 'Home'],
+              ['about', 'About & Safety'],
+              ['explore', 'Explore'],
+              ['detail', 'Package Detail'],
+              ['destinations', 'Travel Guides'],
+              ['planner', 'Trip Estimator'],
+              ['itinerary', 'Itinerary & Reviews'],
+              ['deals', 'Seasonal Deals'],
+              ['book', 'Reserve'],
+              ['portal', 'Trips Portal'],
+              ['contact', 'Contact & FAQ'],
+              ['saved', `Saved (${savedIds.length})`],
+            ] as [TravelPage, string][]).map(([pid, lbl]) => (
+              <button key={pid} type="button" className={`th-bs-pill ${page === pid ? 'is-active' : ''}`} onClick={() => setPage(pid)}>
+                {lbl}
+              </button>
+            ))}
+          </div>
+
           {page === 'home' && (
             <>
               <EditionHeroStage
@@ -238,16 +276,111 @@ export const TravelSuiteTemplate: React.FC<{ doc: TemplateDocument }> = ({ doc }
                   highlights: item.highlights,
                   image: item.image,
                 }))}
-                actionLabel="Select & Book"
+                actionLabel="Inspect Details"
                 savedIds={savedIds}
                 onToggleSave={toggleSave}
                 onSelect={(card) => {
                   const found = cfg.items.find((x) => x.id === card.id) || cfg.items[0];
                   setSelectedItem(found);
-                  setPage('book');
+                  setPage('detail');
                 }}
               />
             </>
+          )}
+
+          {page === 'about' && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+              <div className="th-bs-grid-2">
+                <div className="th-bs-card" style={{ padding: 28, display: 'flex', flexDirection: 'column', gap: 12 }}>
+                  <span className="th-bs-badge">{cfg.badge}</span>
+                  <h2 style={{ fontSize: '1.8rem' }}>Why Travelers Trust {activeBrand}</h2>
+                  <p style={{ color: 'var(--bs-muted)', lineHeight: 1.65 }}>{cfg.subheadline}</p>
+                  <p style={{ color: 'var(--bs-muted)', lineHeight: 1.65 }}>24/7 multilingual concierge dispatch, verified local hosts, transparent all-in quotes, and flexible cancellation protection.</p>
+                  <div style={{ display: 'flex', gap: 10 }}>
+                    <button type="button" className="th-bs-btn th-bs-btn-primary" onClick={() => setPage('explore')}>Explore Departures</button>
+                    <button type="button" className="th-bs-btn th-bs-btn-outline" onClick={() => setPage('contact')}>24/7 Concierge Desk</button>
+                  </div>
+                </div>
+                <div className="th-bs-card">
+                  <img src={cfg.showcaseImage} alt={activeBrand} style={{ width: '100%', height: '100%', minHeight: 300, objectFit: 'cover' }} />
+                </div>
+              </div>
+              <div className="th-bs-stats">
+                {cfg.stats.map((st) => (
+                  <div key={st.label} className="th-bs-card" style={{ padding: 18 }}>
+                    <div style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--bs-primary)' }}>{st.value}</div>
+                    <div style={{ fontSize: '0.82rem', color: 'var(--bs-muted)' }}>{st.label}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {page === 'detail' && (
+            <div className="th-bs-grid-2">
+              <div className="th-bs-card">
+                <img src={selectedItem.image} alt={selectedItem.title} style={{ width: '100%', height: '100%', minHeight: 340, objectFit: 'cover' }} />
+              </div>
+              <div className="th-bs-card" style={{ padding: 28, display: 'flex', flexDirection: 'column', gap: 14 }}>
+                <span className="th-bs-badge">{selectedItem.category} · {selectedItem.meta}</span>
+                <h2 style={{ fontSize: '1.8rem' }}>{selectedItem.title}</h2>
+                <p style={{ color: 'var(--bs-muted)', margin: 0 }}>{selectedItem.subtitle}</p>
+                <div style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--bs-primary)' }}>
+                  ${selectedItem.price.toLocaleString()} <span style={{ fontSize: '0.85rem', fontWeight: 500, color: 'var(--bs-muted)' }}>{selectedItem.priceUnit}</span>
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                  {selectedItem.highlights.map((h) => (
+                    <span key={h} className="th-bs-pill">{h}</span>
+                  ))}
+                </div>
+                <div style={{ display: 'flex', gap: 10, marginTop: 'auto' }}>
+                  <button type="button" className="th-bs-btn th-bs-btn-primary" onClick={() => setPage('book')}>Reserve Now</button>
+                  <button type="button" className="th-bs-btn th-bs-btn-outline" onClick={() => setPage('planner')}>Customize Quote</button>
+                  <button type="button" className="th-bs-btn th-bs-btn-outline" onClick={() => toggleSave(selectedItem.id)}>
+                    {savedIds.includes(selectedItem.id) ? '♥ Saved' : '♡ Save'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {page === 'destinations' && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+              <h2 style={{ fontSize: '1.75rem' }}>Regional Guides, Seasonality &amp; Entry Checklist</h2>
+              <div className="th-bs-grid-2">
+                {cfg.items.map((item) => (
+                  <div key={item.id} className="th-bs-card" style={{ padding: 20, display: 'flex', gap: 16, alignItems: 'center' }}>
+                    <img src={item.image} alt={item.title} style={{ width: 130, height: 110, borderRadius: 10, objectFit: 'cover', flexShrink: 0 }} />
+                    <div style={{ flex: 1 }}>
+                      <span className="th-bs-badge" style={{ marginBottom: 6 }}>{item.category}</span>
+                      <h3 style={{ fontSize: '1.08rem', marginBottom: 4 }}>{item.title}</h3>
+                      <p style={{ fontSize: '0.84rem', color: 'var(--bs-muted)', margin: '0 0 10px' }}>Highlights: {item.highlights.join(' · ')}</p>
+                      <button type="button" className="th-bs-pill is-active" onClick={() => { setSelectedItem(item); setPage('detail'); }}>Open Full Guide →</button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {page === 'deals' && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+              <h2 style={{ fontSize: '1.75rem' }}>Seasonal Passes &amp; Early-Bird Offers</h2>
+              <div className="th-bs-grid-3">
+                {[
+                  { title: 'Early-Bird 60+ Day Lock', code: 'EARLY15', desc: 'Save 15% on curated routes and suite bookings confirmed 60 days ahead.' },
+                  { title: 'Small Group / Family Bundle', code: 'GROUP4', desc: 'Complimentary airport VIP transfers for parties of 4 or more.' },
+                  { title: 'Zero-Fee Flexible Reschedule', code: 'FLEX2027', desc: 'Unlimited date changes up to 14 days prior to departure.' },
+                ].map((d) => (
+                  <div key={d.code} className="th-bs-card" style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    <span className="th-bs-badge">{d.code}</span>
+                    <h3 style={{ fontSize: '1.15rem' }}>{d.title}</h3>
+                    <p style={{ color: 'var(--bs-muted)', fontSize: '0.86rem', margin: 0 }}>{d.desc}</p>
+                    <button type="button" className="th-bs-btn th-bs-btn-outline" style={{ marginTop: 'auto' }} onClick={() => setPage('book')}>Apply on Booking →</button>
+                  </div>
+                ))}
+              </div>
+            </div>
           )}
 
           {page === 'explore' && (
@@ -503,6 +636,39 @@ export const TravelSuiteTemplate: React.FC<{ doc: TemplateDocument }> = ({ doc }
                   ))}
                 </div>
               )}
+            </div>
+          )}
+
+          {page === 'contact' && (
+            <div className="th-bs-grid-2">
+              <div className="th-bs-card" style={{ padding: 26, display: 'flex', flexDirection: 'column', gap: 12 }}>
+                <span className="th-bs-badge"><MapPin size={13} /> 24/7 Travel Support &amp; FAQs</span>
+                <h2 style={{ fontSize: '1.6rem' }}>{activeBrand} Concierge Desk</h2>
+                {[
+                  { q: 'Are airport transfers and local taxes included?', a: 'Yes, itemized quotes in Trip Estimator show transparent inclusions before confirmation.' },
+                  { q: 'How does the 24-hour free hold work?', a: 'Lock your selected departure or suite rate for 24 hours without upfront payment.' },
+                  { q: 'Can I modify traveler counts after booking?', a: 'Yes, use the Trips Portal or contact our concierge desk up to 14 days prior.' },
+                ].map((f, idx) => (
+                  <div key={idx} style={{ border: '1px solid var(--bs-border)', borderRadius: 10, padding: 12 }}>
+                    <button type="button" onClick={() => setOpenFaq(openFaq === idx ? null : idx)} style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', color: 'inherit', fontWeight: 700, cursor: 'pointer' }}>
+                      {f.q}
+                    </button>
+                    {openFaq === idx && <p style={{ fontSize: '0.84rem', color: 'var(--bs-muted)', margin: '8px 0 0' }}>{f.a}</p>}
+                  </div>
+                ))}
+              </div>
+              <form
+                onSubmit={(e) => { e.preventDefault(); setContactSent(`Travel desk ticket logged for ${activeBrand}. Concierge will respond in < 15 mins (Demo).`); }}
+                className="th-bs-card"
+                style={{ padding: 26, display: 'flex', flexDirection: 'column', gap: 12 }}
+              >
+                <h3 style={{ fontSize: '1.3rem' }}>Message Travel Specialist</h3>
+                <input required className="th-bs-input" placeholder="Your Name" />
+                <input required type="email" className="th-bs-input" placeholder="Email Address" />
+                <textarea required rows={4} className="th-bs-input" placeholder="Destination dates, group size, visa or flight preferences..." />
+                <button type="submit" className="th-bs-btn th-bs-btn-primary">Send Message (Demo)</button>
+                {contactSent && <div style={{ color: '#10b981', fontWeight: 700 }}>✓ {contactSent}</div>}
+              </form>
             </div>
           )}
         </div>

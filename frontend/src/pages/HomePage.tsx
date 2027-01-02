@@ -135,18 +135,25 @@ export const HomePage: React.FC = () => {
 
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
-                to="/verticals"
+                to="/design-your-own-website"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl a2-gradient text-white font-semibold shadow-lg shadow-[#FF5F2E]/25 hover:opacity-95 transition-all"
               >
-                <span>Explore Templates</span>
-                <ArrowRight className="w-4 h-4" />
+                <Sparkles className="w-4 h-4" />
+                <span>Design Your Own Website</span>
+              </Link>
+              <Link
+                to="/verticals"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-[#1B1934]/20 dark:border-[#C9C6D8]/25 bg-white dark:bg-[#1B1934]/60 hover:border-[#FF5F2E] text-[#1B1934] dark:text-[#F6F3EC] font-semibold transition-all"
+              >
+                <span>Explore 250 Templates</span>
+                <ArrowRight className="w-4 h-4 text-[#FF5F2E]" />
               </Link>
               <Link
                 to={`/editor/${heroDomain}-${heroLayout}`}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-[#1B1934]/20 dark:border-[#C9C6D8]/25 bg-white dark:bg-[#1B1934]/60 hover:border-[#FF5F2E] text-[#1B1934] dark:text-[#F6F3EC] font-semibold transition-all"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-[#1B1934]/20 dark:border-[#C9C6D8]/25 bg-white/70 dark:bg-[#1B1934]/40 hover:border-[#FF5F2E] text-[#1B1934] dark:text-[#F6F3EC] font-semibold transition-all"
               >
                 <Sliders className="w-4 h-4 text-[#FF5F2E]" />
-                <span>Open Visual Editor</span>
+                <span>Quick Editor</span>
               </Link>
             </div>
           </motion.div>

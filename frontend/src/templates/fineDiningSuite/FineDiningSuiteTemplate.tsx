@@ -7,7 +7,19 @@ import { EditionCatalogCard, EditionCatalogGrid, EditionHeroStage, EditionLiveTi
 import { FINE_DINING_CONFIGS, FineDiningTemplateId } from './fineDiningData';
 import '../shared/bespokeSuite.css';
 
-type DiningPage = 'home' | 'menu' | 'pairing' | 'reserve' | 'story' | 'portal' | 'saved';
+type DiningPage =
+  | 'home'
+  | 'about'
+  | 'menu'
+  | 'course-detail'
+  | 'pairing'
+  | 'private-dining'
+  | 'reserve'
+  | 'gallery'
+  | 'story'
+  | 'portal'
+  | 'contact'
+  | 'saved';
 type DiningRole = 'guest' | 'sommelier' | 'maitre';
 
 interface DiningReservation {
@@ -30,6 +42,12 @@ export const FineDiningSuiteTemplate: React.FC<{ doc: TemplateDocument }> = ({ d
   const [role, setRole] = useState<DiningRole>('guest');
   const [catFilter, setCatFilter] = useState<string>('All');
   const [dietFilter, setDietFilter] = useState<string>('All');
+  const [activeCourse, setActiveCourse] = useState(cfg.courses[0]);
+  const [privateGuests, setPrivateGuests] = useState<number>(18);
+  const [privateEventType, setPrivateEventType] = useState('Chef’s Table Tasting');
+  const [privateSent, setPrivateSent] = useState<string | null>(null);
+  const [contactSent, setContactSent] = useState<string | null>(null);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [guests, setGuests] = useState<number>(2);
   const [includePairing, setIncludePairing] = useState<boolean>(true);
   const [resDate, setResDate] = useState('2027-01-24');
@@ -90,6 +108,7 @@ export const FineDiningSuiteTemplate: React.FC<{ doc: TemplateDocument }> = ({ d
 
   useEffect(() => {
     setResArea(cfg.seatingAreas[0]);
+    setActiveCourse(cfg.courses[0]);
     setPage('home');
     setConfirmed(null);
   }, [cfg.id]);
@@ -120,15 +139,17 @@ export const FineDiningSuiteTemplate: React.FC<{ doc: TemplateDocument }> = ({ d
 
   const navItems = [
     { id: 'home', label: 'Home', href: '#home', icon: 'home' },
+    { id: 'about', label: 'About', href: '#about', icon: 'book' },
     { id: 'menu', label: 'Tasting Menu', href: '#menu', icon: 'utensils' },
-    { id: 'pairing', label: 'Cellar & Vouchers', href: '#pairing', icon: 'sparkles' },
-    { id: 'reserve', label: 'Reserve Table', href: '#reserve', icon: 'calendar' },
-    { id: 'story', label: 'Chef & Reviews', href: '#story', icon: 'star' },
-    { id: 'portal', label: 'Guest & Ops Portal', href: '#portal', icon: 'shield' },
+    { id: 'pairing', label: 'Cellar', href: '#pairing', icon: 'sparkles' },
+    { id: 'private-dining', label: 'Private Dining', href: '#private', icon: 'users' },
+    { id: 'reserve', label: 'Reserve', href: '#reserve', icon: 'calendar' },
+    { id: 'portal', label: 'Portal', href: '#portal', icon: 'shield' },
+    { id: 'contact', label: 'Contact & FAQ', href: '#contact', icon: 'phone' },
   ];
 
   const handleNav = (id: string) => {
-    if (['home', 'menu', 'pairing', 'reserve', 'story', 'portal', 'saved'].includes(id)) {
+    if (['home', 'about', 'menu', 'course-detail', 'pairing', 'private-dining', 'reserve', 'gallery', 'story', 'portal', 'contact', 'saved'].includes(id)) {
       setPage(id as DiningPage);
     } else if (id === 'features') setPage('menu');
     else if (id === 'interactive') setPage('reserve');
@@ -206,6 +227,27 @@ export const FineDiningSuiteTemplate: React.FC<{ doc: TemplateDocument }> = ({ d
             onQuickAction={() => setPage('portal')}
           />
 
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 18 }}>
+            {([
+              ['home', 'Home'],
+              ['about', 'About & Chef'],
+              ['menu', 'Tasting Menu'],
+              ['course-detail', 'Course Detail'],
+              ['pairing', 'Cellar & Vouchers'],
+              ['private-dining', 'Private Events'],
+              ['reserve', 'Reserve Table'],
+              ['gallery', 'Gallery'],
+              ['story', 'Press & Reviews'],
+              ['portal', 'Guest Portal'],
+              ['contact', 'Contact & FAQ'],
+              ['saved', `Saved (${savedIds.length})`],
+            ] as [DiningPage, string][]).map(([pid, lbl]) => (
+              <button key={pid} type="button" className={`th-bs-pill ${page === pid ? 'is-active' : ''}`} onClick={() => setPage(pid)}>
+                {lbl}
+              </button>
+            ))}
+          </div>
+
           {page === 'home' && (
             <>
               <EditionHeroStage
@@ -252,12 +294,71 @@ export const FineDiningSuiteTemplate: React.FC<{ doc: TemplateDocument }> = ({ d
                   highlights: course.dietary,
                   image: course.image,
                 }))}
-                actionLabel="Reserve"
+                actionLabel="Inspect & Reserve"
                 savedIds={savedIds}
                 onToggleSave={toggleSave}
-                onSelect={() => setPage('reserve')}
+                onSelect={(card) => {
+                  const found = cfg.courses.find((c) => c.id === card.id);
+                  if (found) {
+                    setActiveCourse(found);
+                    setPage('course-detail');
+                  } else {
+                    setPage('reserve');
+                  }
+                }}
               />
             </>
+          )}
+
+          {page === 'about' && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+              <div className="th-bs-grid-2">
+                <div className="th-bs-card" style={{ padding: 28, display: 'flex', flexDirection: 'column', gap: 12 }}>
+                  <span className="th-bs-badge">Heritage &amp; Culinary Craft</span>
+                  <h2 style={{ fontSize: '1.8rem' }}>Inside {activeBrand}</h2>
+                  <p style={{ color: 'var(--bs-muted)', lineHeight: 1.65 }}>{cfg.subheadline}</p>
+                  <p style={{ color: 'var(--bs-muted)', lineHeight: 1.65 }}>{cfg.sommelierNotes}</p>
+                  <div style={{ display: 'flex', gap: 10, marginTop: 8 }}>
+                    <button type="button" className="th-bs-btn th-bs-btn-primary" onClick={() => setPage('menu')}>View Tasting Menu</button>
+                    <button type="button" className="th-bs-btn th-bs-btn-outline" onClick={() => setPage('gallery')}>View Gallery</button>
+                  </div>
+                </div>
+                <div className="th-bs-card">
+                  <img src={cfg.showcaseImage} alt={activeBrand} style={{ width: '100%', height: '100%', minHeight: 320, objectFit: 'cover' }} />
+                </div>
+              </div>
+              <div className="th-bs-stats">
+                {cfg.stats.map((st) => (
+                  <div key={st.label} className="th-bs-card" style={{ padding: 18 }}>
+                    <div style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--bs-primary)' }}>{st.value}</div>
+                    <div style={{ fontSize: '0.82rem', color: 'var(--bs-muted)' }}>{st.label}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {page === 'course-detail' && (
+            <div className="th-bs-grid-2">
+              <div className="th-bs-card">
+                <img src={activeCourse.image} alt={activeCourse.name} style={{ width: '100%', height: '100%', minHeight: 340, objectFit: 'cover' }} />
+              </div>
+              <div className="th-bs-card" style={{ padding: 28, display: 'flex', flexDirection: 'column', gap: 14 }}>
+                <span className="th-bs-badge">{activeCourse.category} · ${activeCourse.price}</span>
+                <h2 style={{ fontSize: '1.85rem' }}>{activeCourse.name}</h2>
+                <p style={{ color: 'var(--bs-muted)', lineHeight: 1.65 }}>{activeCourse.description}</p>
+                <div style={{ padding: 14, borderRadius: 10, border: '1px solid var(--bs-border)', background: 'var(--bs-bg)' }}>
+                  <div><strong>Sommelier Pairing:</strong> {activeCourse.pairing}</div>
+                  <div style={{ marginTop: 4 }}><strong>Dietary Notes:</strong> {activeCourse.dietary.join(', ') || 'Chef Signature'}</div>
+                </div>
+                <div style={{ display: 'flex', gap: 10, marginTop: 'auto' }}>
+                  <button type="button" className="th-bs-btn th-bs-btn-primary" onClick={() => setPage('reserve')}>Reserve Tasting Table</button>
+                  <button type="button" className="th-bs-btn th-bs-btn-outline" onClick={() => toggleSave(activeCourse.id)}>
+                    {savedIds.includes(activeCourse.id) ? '♥ Saved' : '♡ Save Course'}
+                  </button>
+                </div>
+              </div>
+            </div>
           )}
 
           {page === 'menu' && (
@@ -560,6 +661,95 @@ export const FineDiningSuiteTemplate: React.FC<{ doc: TemplateDocument }> = ({ d
                   ))}
                 </div>
               )}
+            </div>
+          )}
+
+          {page === 'private-dining' && (
+            <div className="th-bs-grid-2">
+              <div className="th-bs-card" style={{ padding: 26, display: 'flex', flexDirection: 'column', gap: 14 }}>
+                <span className="th-bs-badge">Private Salons &amp; Chef’s Table</span>
+                <h2 style={{ fontSize: '1.65rem' }}>Host an Exclusive Evening at {activeBrand}</h2>
+                <p style={{ color: 'var(--bs-muted)', margin: 0 }}>Custom printed tasting menus, dedicated sommelier service, and private dining salons for 8 to 48 guests.</p>
+                <select className="th-bs-select" value={privateEventType} onChange={(e) => setPrivateEventType(e.target.value)}>
+                  <option>Chef’s Table Tasting (8–14 Guests)</option>
+                  <option>Private Cellar Salon (14–28 Guests)</option>
+                  <option>Full Dining Room Buyout (28–48 Guests)</option>
+                </select>
+                <div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.84rem', fontWeight: 700 }}>
+                    <span>Guest Count</span><strong>{privateGuests} Guests</strong>
+                  </div>
+                  <input type="range" min={8} max={48} value={privateGuests} onChange={(e) => setPrivateGuests(Number(e.target.value))} style={{ width: '100%', accentColor: 'var(--bs-primary)' }} />
+                </div>
+                <div style={{ padding: 14, borderRadius: 10, background: 'color-mix(in srgb, var(--bs-primary) 12%, transparent)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span>Estimated Private Event Minimum</span>
+                  <strong style={{ fontSize: '1.35rem', color: 'var(--bs-primary)' }}>${(privateGuests * (basePerGuest + 65)).toLocaleString()}</strong>
+                </div>
+                <button
+                  type="button"
+                  className="th-bs-btn th-bs-btn-primary"
+                  onClick={() => setPrivateSent(`Private Dining Proposal #PD-${Math.floor(1000 + Math.random() * 8999)} generated for ${privateGuests} guests (${privateEventType}).`)}
+                >
+                  Request Private Salon Proposal (Demo)
+                </button>
+                {privateSent && <div style={{ color: '#10b981', fontWeight: 700 }}>✓ {privateSent}</div>}
+              </div>
+              <div className="th-bs-card">
+                <img src={cfg.cellarImage} alt="Private Salon" style={{ width: '100%', height: '100%', minHeight: 320, objectFit: 'cover' }} />
+              </div>
+            </div>
+          )}
+
+          {page === 'gallery' && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+              <h2 style={{ fontSize: '1.75rem' }}>Culinary &amp; Dining Room Gallery</h2>
+              <div className="th-bs-grid-3">
+                {[
+                  { title: 'Signature Dining Stage', img: activeHeroImage },
+                  { title: 'Chef Showcase & Plating', img: cfg.showcaseImage },
+                  { title: 'Sommelier Cellar Vault', img: cfg.cellarImage },
+                  ...cfg.courses.map((c) => ({ title: c.name, img: c.image })),
+                ].map((g, i) => (
+                  <div key={i} className="th-bs-card">
+                    <img src={g.img} alt={g.title} style={{ width: '100%', height: 210, objectFit: 'cover' }} />
+                    <div style={{ padding: 12, fontWeight: 700, fontSize: '0.9rem' }}>{g.title}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {page === 'contact' && (
+            <div className="th-bs-grid-2">
+              <div className="th-bs-card" style={{ padding: 26, display: 'flex', flexDirection: 'column', gap: 14 }}>
+                <span className="th-bs-badge"><MapPin size={13} /> Concierge &amp; FAQs</span>
+                <h2 style={{ fontSize: '1.6rem' }}>Visit {activeBrand}</h2>
+                <p style={{ color: 'var(--bs-muted)', margin: 0 }}>{cfg.address} · {cfg.hours}</p>
+                {[
+                  { q: 'What is the dress code?', a: 'Smart elegant attire is requested across the main dining room and Chef’s Counter.' },
+                  { q: 'Can you accommodate allergies or vegan tasting menus?', a: 'Yes, please note dietary preferences at least 24 hours prior to your seating.' },
+                  { q: 'Is valet parking available?', a: 'Complimentary evening valet is provided at the main courtyard entrance.' },
+                ].map((faq, idx) => (
+                  <div key={idx} style={{ border: '1px solid var(--bs-border)', borderRadius: 10, padding: 12 }}>
+                    <button type="button" onClick={() => setOpenFaq(openFaq === idx ? null : idx)} style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', color: 'inherit', fontWeight: 700, cursor: 'pointer' }}>
+                      {faq.q}
+                    </button>
+                    {openFaq === idx && <p style={{ fontSize: '0.84rem', color: 'var(--bs-muted)', margin: '8px 0 0' }}>{faq.a}</p>}
+                  </div>
+                ))}
+              </div>
+              <form
+                onSubmit={(e) => { e.preventDefault(); setContactSent(`Concierge inquiry received for ${activeBrand}. Reply sent shortly (Demo).`); }}
+                className="th-bs-card"
+                style={{ padding: 26, display: 'flex', flexDirection: 'column', gap: 12 }}
+              >
+                <h3 style={{ fontSize: '1.3rem' }}>Message the Maitre d’</h3>
+                <input required className="th-bs-input" placeholder="Your Name" />
+                <input required type="email" className="th-bs-input" placeholder="Email Address" />
+                <textarea required rows={4} className="th-bs-input" placeholder="Dietary request, seating inquiry, or wine pairing question..." />
+                <button type="submit" className="th-bs-btn th-bs-btn-primary">Send Concierge Message</button>
+                {contactSent && <div style={{ color: '#10b981', fontWeight: 700 }}>✓ {contactSent}</div>}
+              </form>
             </div>
           )}
         </div>

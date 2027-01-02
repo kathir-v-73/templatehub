@@ -11,6 +11,7 @@ interface AppNavbarProps {
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
   { to: '/verticals', label: 'Verticals' },
+  { to: '/design-your-own-website', label: 'Design Your Own Website' },
   { to: '/about', label: 'About' },
   { to: '/help', label: 'Help' },
 ];

@@ -7,7 +7,19 @@ import { getManufacturingConfig, MfgCatalogItem } from './manufacturingData';
 import '../studio/universalSite.css';
 import '../shared/bespokeSuite.css';
 
-type MfgPageId = 'home' | 'catalog' | 'specs' | 'rfq' | 'detail' | 'quality' | 'saved' | 'quote-bag';
+type MfgPageId =
+  | 'home'
+  | 'about'
+  | 'catalog'
+  | 'detail'
+  | 'specs'
+  | 'capabilities'
+  | 'quality'
+  | 'rfq'
+  | 'portal'
+  | 'contact'
+  | 'saved'
+  | 'quote-bag';
 
 interface MfgBagEntry {
   sku: string;
@@ -50,6 +62,8 @@ export const ManufacturingTemplate: React.FC<ManufacturingTemplateProps> = ({ do
   const [rfqEmail, setRfqEmail] = useState('');
   const [rfqNotes, setRfqNotes] = useState('');
   const [rfqSubmitted, setRfqSubmitted] = useState('');
+  const [contactSent, setContactSent] = useState('');
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [mfgRole, setMfgRole] = useState<'buyer' | 'qa' | 'plant'>('buyer');
   const [rfqLedger, setRfqLedger] = useState<{ id: string; company: string; email: string; type: string; status: 'Quoted' | 'QA Approved' | 'In Production' }[]>(() => {
     try {
@@ -183,10 +197,13 @@ export const ManufacturingTemplate: React.FC<ManufacturingTemplateProps> = ({ do
 
   const navItems = [
     { id: 'home', label: 'Home', href: '#home', icon: 'home' },
+    { id: 'about', label: 'Plant', href: '#about', icon: 'book' },
     { id: 'catalog', label: 'Catalog', href: '#catalog', icon: 'layers' },
+    { id: 'capabilities', label: 'Capabilities', href: '#capabilities', icon: 'cpu' },
     { id: 'specs', label: 'Spec Matrix', href: '#specs', icon: 'chart' },
     { id: 'rfq', label: data.interactiveToolTitle.split(' ')[0] + ' Desk', href: '#rfq', icon: 'factory' },
     { id: 'quality', label: 'QA & Certs', href: '#quality', icon: 'shield' },
+    { id: 'portal', label: 'Ops Portal', href: '#portal', icon: 'users' },
   ];
 
   const bagCount = bag.reduce((s, b) => s + b.qty, 0);
@@ -300,6 +317,32 @@ export const ManufacturingTemplate: React.FC<ManufacturingTemplateProps> = ({ do
             quickActionLabel="Open RFQ Desk"
             onQuickAction={() => setPage('rfq')}
           />
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 12 }}>
+            {([
+              ['home', 'Home'],
+              ['about', 'Plant & Story'],
+              ['catalog', 'Industrial Catalog'],
+              ['detail', 'SKU Datasheet'],
+              ['capabilities', 'Machinery & Lines'],
+              ['specs', 'Spec Matrix'],
+              ['quality', 'QA & Certs'],
+              ['rfq', data.interactiveToolTitle],
+              ['portal', 'B2B Ops Portal'],
+              ['contact', 'Export & FAQ'],
+              ['saved', `Saved (${savedSkus.length})`],
+              ['quote-bag', `RFQ Bag (${bagCount})`],
+            ] as [MfgPageId, string][]).map(([pid, lbl]) => (
+              <button
+                key={pid}
+                type="button"
+                onClick={() => setPage(pid)}
+                className={`th-u-nav-btn ${page === pid ? 'is-active' : ''}`}
+                style={{ border: '1px solid var(--u-border)', fontSize: '0.78rem', padding: '6px 12px' }}
+              >
+                {lbl}
+              </button>
+            ))}
+          </div>
         </div>
 
         {toast && (
@@ -828,6 +871,142 @@ export const ManufacturingTemplate: React.FC<ManufacturingTemplateProps> = ({ do
           </div>
         )}
 
+        {/* PAGE 9: PLANT OVERVIEW & ABOUT */}
+        {page === 'about' && (
+          <div className="th-u-container" style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+            <div className="th-u-grid-2" style={{ alignItems: 'center' }}>
+              <div className="th-u-card" style={{ padding: 28, display: 'flex', flexDirection: 'column', gap: 12 }}>
+                <span style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--u-accent)', textTransform: 'uppercase' }}>{data.certBadge}</span>
+                <h1 style={{ fontSize: '2rem', margin: 0 }}>Inside {data.brandName}</h1>
+                <p style={{ color: 'var(--u-muted)', lineHeight: 1.65 }}>{data.heroSubheadline}</p>
+                <div style={{ display: 'flex', gap: 10 }}>
+                  <button type="button" onClick={() => setPage('capabilities')} className="th-u-btn-primary">Production Lines</button>
+                  <button type="button" onClick={() => setPage('rfq')} className="th-u-btn-outline">Request Plant Audit</button>
+                </div>
+              </div>
+              <div className="th-u-hero-media">
+                <img src={data.heroImage} alt={data.brandName} />
+              </div>
+            </div>
+            <div className="th-u-grid-4">
+              {data.stats.map((st) => (
+                <div key={st.label} className="th-u-card" style={{ padding: 20 }}>
+                  <div style={{ fontSize: '1.65rem', fontWeight: 800, color: 'var(--u-accent)' }}>{st.value}</div>
+                  <div style={{ fontSize: '0.82rem', color: 'var(--u-muted)' }}>{st.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* PAGE 10: MACHINERY & ENGINEERING CAPABILITIES */}
+        {page === 'capabilities' && (
+          <div className="th-u-container">
+            <h1 style={{ fontSize: '2.2rem', fontWeight: 800, marginBottom: 18 }}>Production Capabilities &amp; Tooling Lines</h1>
+            <div className="th-u-grid-2">
+              {data.items.map((it) => (
+                <div key={it.sku} className="th-u-card" style={{ padding: 20, display: 'flex', gap: 16, alignItems: 'center' }}>
+                  <img src={it.image} alt={it.name} style={{ width: 128, height: 112, borderRadius: 10, objectFit: 'cover', flexShrink: 0 }} />
+                  <div>
+                    <span style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--u-accent)' }}>{it.specBadge} · {it.toleranceOrGrade}</span>
+                    <h3 style={{ margin: '4px 0', fontSize: '1.08rem' }}>{it.name}</h3>
+                    <p style={{ fontSize: '0.84rem', color: 'var(--u-muted)', margin: '0 0 10px' }}>{it.description}</p>
+                    <button type="button" onClick={() => { setActiveItem(it); setPage('detail'); }} className="th-u-btn-outline" style={{ padding: '6px 12px', fontSize: '0.78rem' }}>
+                      Open Datasheet →
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* PAGE 11: DEDICATED B2B OPS PORTAL */}
+        {page === 'portal' && (
+          <div className="th-u-container">
+            <div className="th-u-card" style={{ padding: 26 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 18 }}>
+                <div>
+                  <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--u-accent)', textTransform: 'uppercase' }}>Live B2B Control Plane</span>
+                  <h1 style={{ fontSize: '1.8rem', margin: '4px 0 0' }}>{data.brandName} Role Operations Portal</h1>
+                </div>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  {([
+                    ['buyer', 'Buyer RFQs'],
+                    ['qa', 'QA Lab & PPAP'],
+                    ['plant', 'Plant Ops Admin'],
+                  ] as const).map(([r, label]) => (
+                    <button key={r} type="button" onClick={() => setMfgRole(r)} className={`th-u-nav-btn ${mfgRole === r ? 'is-active' : ''}`} style={{ border: '1px solid var(--u-border)' }}>
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                {rfqLedger.map((entry) => (
+                  <div key={entry.id} style={{ padding: 14, borderRadius: 'var(--u-radius)', border: '1px solid var(--u-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+                    <div>
+                      <strong>{entry.id} · {entry.company}</strong>
+                      <div style={{ fontSize: '0.82rem', color: 'var(--u-muted)' }}>{entry.email} · {entry.type}</div>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <span style={{ padding: '4px 10px', borderRadius: 999, fontSize: '0.74rem', fontWeight: 700, background: 'color-mix(in srgb, var(--u-accent) 16%, transparent)', color: 'var(--u-accent)' }}>
+                        {entry.status}
+                      </span>
+                      {mfgRole === 'qa' && entry.status === 'Quoted' && (
+                        <button type="button" className="th-u-btn-primary" style={{ padding: '6px 12px', fontSize: '0.75rem' }} onClick={() => setRfqLedger((prev) => prev.map((x) => x.id === entry.id ? { ...x, status: 'QA Approved' } : x))}>
+                          Approve PPAP/COA
+                        </button>
+                      )}
+                      {mfgRole === 'plant' && entry.status !== 'In Production' && (
+                        <button type="button" className="th-u-btn-primary" style={{ padding: '6px 12px', fontSize: '0.75rem' }} onClick={() => setRfqLedger((prev) => prev.map((x) => x.id === entry.id ? { ...x, status: 'In Production' } : x))}>
+                          Release to Floor
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* PAGE 12: EXPORT DESK, CONTACT & TECHNICAL FAQS */}
+        {page === 'contact' && (
+          <div className="th-u-container">
+            <div className="th-u-grid-2">
+              <div className="th-u-card" style={{ padding: 26, display: 'flex', flexDirection: 'column', gap: 12 }}>
+                <span style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--u-accent)', textTransform: 'uppercase' }}>Export &amp; Technical FAQs</span>
+                <h2 style={{ fontSize: '1.6rem', margin: 0 }}>{data.brandName} Global Desk</h2>
+                {[
+                  { q: 'Are PPAP Level 3, Mill Test Certificates, or SDS/COA included?', a: 'Yes, every production batch ships with lot-traceable inspection & compliance packs.' },
+                  { q: 'What Incoterms and export ports are supported?', a: 'FOB, CIF, and DDP air/sea freight schedules are available for OEM partners.' },
+                  { q: 'Can we order pilot/first-article samples before full MOQ?', a: 'Yes, submit a Sample / Pilot Request in the RFQ Desk for 7-day dispatch.' },
+                ].map((f, idx) => (
+                  <div key={idx} style={{ border: '1px solid var(--u-border)', borderRadius: 10, padding: 12 }}>
+                    <button type="button" onClick={() => setOpenFaq(openFaq === idx ? null : idx)} style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', color: 'inherit', fontWeight: 700, cursor: 'pointer' }}>
+                      {f.q}
+                    </button>
+                    {openFaq === idx && <p style={{ fontSize: '0.84rem', color: 'var(--u-muted)', margin: '8px 0 0' }}>{f.a}</p>}
+                  </div>
+                ))}
+              </div>
+              <form
+                onSubmit={(e) => { e.preventDefault(); setContactSent(`Export engineering inquiry sent to ${data.brandName} (Demo).`); }}
+                className="th-u-card"
+                style={{ padding: 26, display: 'flex', flexDirection: 'column', gap: 12 }}
+              >
+                <h3 style={{ fontSize: '1.3rem', margin: 0 }}>Contact Export Engineering</h3>
+                <input required className="th-u-input" placeholder="Company Name" />
+                <input required type="email" className="th-u-input" placeholder="Procurement Email" />
+                <textarea required rows={4} className="th-u-input" placeholder="Shipping destination, annual volume, or compliance requirements..." />
+                <button type="submit" className="th-u-btn-primary">Send Technical Inquiry</button>
+                {contactSent && <div style={{ color: 'var(--u-accent)', fontWeight: 700 }}>✓ {contactSent}</div>}
+              </form>
+            </div>
+          </div>
+        )}
+
         <footer style={{ background: 'var(--u-surface)', borderTop: '1px solid var(--u-border)', padding: '44px 24px', marginTop: 40 }}>
           <div style={{ maxWidth: 1240, margin: '0 auto', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 24 }}>
             <div>
@@ -835,7 +1014,7 @@ export const ManufacturingTemplate: React.FC<ManufacturingTemplateProps> = ({ do
               <p style={{ color: 'var(--u-muted)', fontSize: '0.84rem', marginTop: 6 }}>{data.certBadge}</p>
             </div>
             <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', fontSize: '0.86rem' }}>
-              {(['home', 'catalog', 'specs', 'rfq', 'quality'] as const).map((p) => (
+              {(['home', 'about', 'catalog', 'capabilities', 'specs', 'rfq', 'quality', 'portal', 'contact'] as const).map((p) => (
                 <button
                   key={p}
                   type="button"
